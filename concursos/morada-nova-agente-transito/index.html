@@ -82,19 +82,9 @@
         
         <div class="section-title">Módulo Básico (Comum aos cargos)</div>
         <div class="menu-grid">
-            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Morada Nova')">Conhec. Morada Nova (Livre)</button>
-            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Língua Portuguesa')">Língua Portuguesa (Livre)</button>
-            <button class="btn btn-locked" onclick="alertaBloqueio()">Matemática e Raciocínio Lógico 🔒</button>
-            <button class="btn btn-locked" onclick="alertaBloqueio()">Noções de Informática 🔒</button>
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Morada Nova')">Conhec. Morada Nova</button>
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Língua Portuguesa')">Língua Portuguesa</button>
         </div>
-
-        <div class="section-title">Módulos Específicos</div>
-        <div class="menu-grid">
-            <button class="btn btn-locked" onclick="alertaBloqueio()">Específicas - Guarda Municipal 🔒</button>
-            <button class="btn btn-locked" onclick="alertaBloqueio()">Específicas - Agente de Trânsito 🔒</button>
-        </div>
-
-        <button class="btn btn-premium" onclick="window.open('COLE_SEU_LINK_KIWIFY_AQUI', '_blank')">⭐ SEJA MEMBRO PREMIUM ⭐<br><span style="font-size: 0.8rem; font-weight: normal;">Desbloqueie o edital completo com 300 perguntas</span></button>
     </div>
 
     <div id="screen-quiz" class="screen">
@@ -121,8 +111,6 @@
         <p style="color: #ccc; margin-bottom: 10px; text-align: center; font-size: 0.85rem;">(Pontuação Banca Consulpam)</p>
         
         <p id="final-message" style="margin-bottom: 25px; text-align: center; font-size: 1.2rem; font-weight: bold;"></p>
-        
-        <button class="btn btn-premium" onclick="window.open('COLE_SEU_LINK_KIWIFY_AQUI', '_blank')">⭐ ASSINE E LIBERE AS 300 PERGUNTAS ⭐</button>
         <button class="btn btn-voltar" onclick="voltarInicio()">🔙 Voltar ao Menu</button>
     </div>
 
@@ -159,10 +147,6 @@
     const audioBg = document.getElementById('audio-bg');
     const audioCorrect = document.getElementById('audio-correct');
     const audioWrong = document.getElementById('audio-wrong');
-
-    function alertaBloqueio() {
-        alert("🔒 Disciplina exclusiva para Membros Premium!\n\nClique no botão dourado abaixo para assinar e desbloquear o edital completo da Prefeitura de Morada Nova com mais de 300 perguntas focadas na banca Consulpam.");
-    }
 
     function embaralharArray(array) {
         let copia = [...array];
