@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA ESTUDO | Simulados para profissões</title>
+  <meta name="description" content="MEGA ESTUDO: portal de simulados gratuitos para profissões, concursos e ENEM." />
+  <style>
+    :root {
+      --bg:#05080f;
+      --bg2:#07121f;
+      --card:rgba(255,255,255,.075);
+      --card2:rgba(255,255,255,.12);
+      --line:rgba(255,255,255,.14);
+      --text:#f5f7fb;
+      --muted:#b7c3d8;
+      --green:#38f2a6;
+      --blue:#42b7ff;
+      --gold:#ffd36a;
+      --pink:#ff4fd8;
+      --purple:#a78bfa;
+      --red:#ff5f73;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
+      --radius:28px;
+      --max:1180px;
+    }
+
+    * {box-sizing:border-box;margin:0;padding:0}
+    html {scroll-behavior:smooth}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(56,242,166,.18), transparent 26%),
+        radial-gradient(circle at 86% 12%, rgba(66,183,255,.16), transparent 26%),
+        radial-gradient(circle at 50% 80%, rgba(255,79,216,.11), transparent 30%),
+        linear-gradient(180deg,#05080f 0%,#07121f 44%,#05080f 100%);
+      background-size: 48px 48px, 48px 48px, auto, auto, auto, auto;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a {color:inherit;text-decoration:none}
+    .container {width:min(var(--max),calc(100% - 32px));margin:0 auto}
+
+    .ticker {background:#020509;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+    .ticker-track {display:inline-flex;gap:42px;padding:13px 0;animation:ticker 28s linear infinite;color:#d9e7f7;font-weight:900;letter-spacing:.03em}
+    .ticker-track span {color:var(--gold)}
+    @keyframes ticker {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    header {position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(5,8,15,.78);border-bottom:1px solid var(--line)}
+    .nav {height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand {display:flex;align-items:center;gap:13px;font-weight:950;letter-spacing:-.03em}
+    .brand-mark {width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#ff8a00);color:#05080f;font-size:28px;box-shadow:0 0 42px rgba(255,211,106,.28)}
+    .brand small {display:block;color:var(--muted);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:2px}
+    .brand strong {font-size:22px}
+    .brand strong em {color:var(--gold);font-style:normal}
+    .nav-links {display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px;font-weight:800}
+    .nav-links a:hover {color:var(--gold)}
+
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 18px;font-weight:950;cursor:pointer;transition:.25s ease;text-align:center;font-size:14px}
+    .btn:hover {transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-primary {background:linear-gradient(135deg,var(--gold),#ff8a00);color:#07111f;box-shadow:0 18px 48px rgba(255,211,106,.18)}
+    .btn-ghost {background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+    .btn-muted {background:rgba(255,255,255,.12);color:var(--muted);border:1px solid var(--line);cursor:default}
+    .btn-muted:hover {transform:none;filter:none}
+
+    .hero {min-height:calc(100vh - 124px);display:grid;align-items:start;padding:54px 0 48px;position:relative}
+    .hero-grid {display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+    .hero-copy {display:flex;flex-direction:column;align-items:center;text-align:center}
+    .eyebrow {display:inline-flex;align-items:center;gap:10px;color:var(--gold);background:rgba(255,211,106,.09);border:1px solid rgba(255,211,106,.26);padding:9px 14px;border-radius:999px;font-weight:950;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+    .hero-title {font-size:clamp(64px,11vw,132px);line-height:.82;letter-spacing:.025em;margin-bottom:28px;text-transform:uppercase}
+    .hero-title span {display:block}
+    .hero-title span:first-child {color:#eafaff;text-shadow:0 0 8px #fff,0 0 22px var(--blue),0 0 54px rgba(66,183,255,.8);animation:neon-blue 2.8s ease-in-out infinite alternate}
+    .hero-title span:last-child {margin-top:12px;color:#fff0fd;text-shadow:0 0 8px #fff,0 0 24px var(--pink),0 0 58px rgba(255,79,216,.75);animation:neon-pink 3.2s ease-in-out infinite alternate}
+    @keyframes neon-blue {from{filter:brightness(.85)}to{filter:brightness(1.3)}}
+    @keyframes neon-pink {from{filter:brightness(1.2)}to{filter:brightness(.82)}}
+    .gradient-text {background:linear-gradient(135deg,#fff,var(--gold),var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle {font-size:clamp(18px,2vw,24px);color:#d8e5f7;line-height:1.45;max-width:780px;font-weight:800;margin-bottom:18px}
+    .definition {color:var(--muted);font-size:16px;line-height:1.75;max-width:780px;margin-bottom:28px}
+    .hero-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:26px}
+    .hero-stats {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px}
+    .stat {border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:20px;padding:17px}
+    .stat strong {display:block;font-size:26px;color:var(--gold);margin-bottom:4px}
+    .stat span {color:var(--muted);font-size:13px;line-height:1.35;font-weight:800}
+
+    .hero-panel {width:min(100%,900px);margin:0 auto;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));border-radius:34px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero-panel::before {content:"";position:absolute;width:320px;height:320px;background:rgba(255,211,106,.13);filter:blur(36px);border-radius:50%;right:-120px;top:-120px}
+    .browser {position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#07111d;min-height:500px}
+    .browser-top {height:46px;display:flex;align-items:center;gap:8px;padding:0 15px;background:rgba(255,255,255,.08);border-bottom:1px solid var(--line)}
+    .dot {width:10px;height:10px;border-radius:50%;background:var(--red)} .dot:nth-child(2){background:var(--gold)} .dot:nth-child(3){background:var(--green)}
+    .browser-body {padding:22px}
+    .dash-title {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .dash-title h2 {font-size:27px;letter-spacing:-.04em}
+    .pill {padding:8px 11px;border-radius:999px;background:rgba(56,242,166,.12);border:1px solid rgba(56,242,166,.28);color:var(--green);font-size:12px;font-weight:950}
+    .mini-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:16px}
+    .mini-card {padding:17px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+    .mini-card b {display:block;font-size:24px;margin-bottom:5px;color:#fff}
+    .mini-card small {color:var(--muted);font-weight:800}
+    .flow {margin-top:18px;display:grid;gap:12px}
+    .flow-row {display:grid;grid-template-columns:126px 1fr;gap:12px;align-items:center;color:var(--muted);font-size:13px;font-weight:900}
+    .bar {height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+    .bar i {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--pink),var(--blue));width:var(--w)}
+
+    .search-zone {padding:26px 0 6px}
+    .search-panel {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:26px;padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
+    .search-panel input {width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);color:#fff;border-radius:18px;padding:16px 18px;outline:none;font-size:15px;font-weight:800}
+    .search-panel input::placeholder {color:#8fa0ba}
+    .filters {display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .filter {border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:999px;padding:12px 14px;font-weight:950;cursor:pointer}
+    .filter.active {background:linear-gradient(135deg,var(--gold),#ff8a00);color:#07111f;border-color:transparent}
+
+    .section {padding:76px 0}
+    .section-head {max-width:880px;margin-bottom:30px}
+    .section-head h2 {font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.055em;margin-bottom:16px}
+    .section-head p {color:var(--muted);font-size:17px;line-height:1.7;font-weight:700}
+    .catalog-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+    .project-card {border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));border-radius:var(--radius);padding:24px;box-shadow:0 18px 48px rgba(0,0,0,.18);transition:.25s ease;position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;isolation:isolate}
+    .project-card::before {content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 8%,var(--accentA,rgba(255,211,106,.18)),transparent 30%),radial-gradient(circle at 12% 84%,var(--accentB,rgba(66,183,255,.12)),transparent 32%);z-index:-1}
+    .project-card:hover {transform:translateY(-7px);border-color:rgba(255,211,106,.38);box-shadow:0 24px 80px rgba(255,211,106,.13)}
+    .project-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+    .chip {display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);color:#dce8f8;font-size:12px;font-weight:950;line-height:1.2}
+    .chip-strong {background:rgba(255,211,106,.14);border-color:rgba(255,211,106,.24);color:#ffe08a}
+    .project-card h3 {font-size:23px;line-height:1.12;letter-spacing:-.025em;margin-bottom:10px}
+    .project-card p {color:var(--muted);line-height:1.6;font-size:14px;font-weight:700;flex:1}
+    .price-panel {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 15px;padding:14px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.12)}
+    .price-panel span {color:#8fa0ba;font-size:12px;text-transform:uppercase;font-weight:950;letter-spacing:.08em}
+    .price-panel strong {font-size:26px;line-height:1;color:#fff}
+    .project-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .project-actions.one {grid-template-columns:1fr}
+
+    .color-enem,.color-copa {--accentA:rgba(56,242,166,.22);--accentB:rgba(66,183,255,.16)}
+    .color-redacao,.color-portugues,.color-enfermagem {--accentA:rgba(255,79,216,.22);--accentB:rgba(255,95,115,.14)}
+    .color-revisao,.color-atualidades,.color-quimica,.color-transito {--accentA:rgba(255,211,106,.22);--accentB:rgba(255,138,0,.14)}
+    .color-sociologia,.color-fisica,.color-ingles,.color-data,.color-offshore,.color-tjce {--accentA:rgba(66,183,255,.22);--accentB:rgba(167,139,250,.14)}
+    .color-matematica,.color-filosofia,.color-literatura,.color-artes,.color-camara,.color-franquia,.color-elearning {--accentA:rgba(167,139,250,.22);--accentB:rgba(255,79,216,.14)}
+    .color-biologia,.color-geografia,.color-edfisica,.color-sefaz,.color-inss,.color-bancaria,.color-administrativo,.color-escola {--accentA:rgba(56,242,166,.22);--accentB:rgba(255,211,106,.12)}
+
+    .radar {padding:76px 0}
+    .radar-card {border:1px solid rgba(255,211,106,.30);background:radial-gradient(circle at 10% 15%,rgba(255,211,106,.18),transparent 32%),radial-gradient(circle at 90% 20%,rgba(66,183,255,.15),transparent 30%),linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.045));border-radius:36px;padding:36px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+    .radar-card h2 {font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.055em;margin:12px 0;color:#fff}
+    .radar-card p {color:#d9e6f8;line-height:1.7;font-weight:750;font-size:17px}
+    .reward-list {display:grid;gap:12px}
+    .reward-list div {padding:15px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:900;color:#edf6ff}
+    .reward-list b {color:var(--gold)}
+
+    .method-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .method-card {border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:26px;padding:24px;transition:.25s ease}
+    .method-card:hover {transform:translateY(-5px);border-color:rgba(66,183,255,.32)}
+    .method-icon {width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--blue));color:#07111f;font-size:24px;margin-bottom:16px}
+    .method-card h3 {font-size:21px;margin-bottom:8px}
+    .method-card p {color:var(--muted);font-weight:700;line-height:1.6;font-size:14px}
+
+    .cta {padding:76px 0}
+    .cta-box {border:1px solid rgba(56,242,166,.28);background:radial-gradient(circle at 12% 18%,rgba(56,242,166,.20),transparent 30%),radial-gradient(circle at 84% 14%,rgba(255,79,216,.16),transparent 28%),linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border-radius:36px;padding:46px;text-align:center;box-shadow:var(--shadow)}
+    .cta-box h2 {font-size:clamp(34px,4.4vw,60px);letter-spacing:-.055em;line-height:1;margin-bottom:16px}
+    .cta-box p {color:#d9e6f8;line-height:1.7;max-width:780px;margin:0 auto 24px;font-weight:750;font-size:17px}
+
+    footer {border-top:1px solid var(--line);padding:30px 0;color:var(--muted);background:rgba(0,0,0,.24)}
+    .footer-inner {display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:800}
+    .mobile-cta {position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:18px;background:rgba(7,12,20,.95);border:1px solid rgba(255,255,255,.10);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+    .mobile-cta small {display:block;color:var(--muted);font-size:12px}
+    .mobile-cta strong {display:block;font-size:15px;line-height:1.2}
+    .hidden {display:none!important}
+
+    @media(max-width:1050px) {
+      .hero-grid,.radar-card {grid-template-columns:1fr}
+      .catalog-grid {grid-template-columns:repeat(2,1fr)}
+      .method-grid,.hero-stats {grid-template-columns:repeat(2,1fr)}
+      .browser {min-height:auto}
+    }
+    @media(max-width:760px) {
+      .nav {height:auto;min-height:72px;padding:12px 0}
+      .nav-links {display:none}
+      .hero {padding-top:46px;min-height:auto}
+      .hero-title {font-size:clamp(48px,15vw,80px)}
+      .hero-stats,.catalog-grid,.method-grid,.mini-grid,.search-panel {grid-template-columns:1fr}
+      .filters {justify-content:flex-start}
+      .flow-row {grid-template-columns:1fr}
+      .section {padding:54px 0}
+      .radar,.cta {padding:54px 0}
+      .radar-card,.cta-box {padding:28px 20px}
+      .mobile-cta {display:flex}
+      body {padding-bottom:92px}
+      .project-actions {grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-title span {animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <div class="ticker-track">
+      <div><span>MEGA ESTUDO</span> • ENEM • Concursos • Profissões • Simulados gratuitos • Acesso livre • Treino objetivo • <span>MEGA ESTUDO</span> • ENEM • Concursos • Profissões • Simulados gratuitos • Acesso livre • Treino objetivo •</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark">✓</span>
+        <span><strong>MEGA <em>ESTUDO</em></strong><small>Simulados Digitais</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ensino">Ensino</a>
+        <a href="#concursos">Concursos</a>
+        <a href="#profissoes">Profissões</a>
+        <a href="#radar-copa">Radar Copa</a>
+      </nav>
+      <a class="btn btn-primary" href="https://cincoregioes-star.github.io/DB-ENEM/#simulados">ENEM gratuito</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Portal oficial de simulados digitais</div>
+          <h1 class="hero-title"><span>MEGA</span><span>ESTUDO</span></h1>
+          <p class="subtitle">Simulados gratuitos para várias profissões, concursos e ENEM.</p>
+          <p class="definition">Escolha a área, abra o recurso gratuito e pratique no seu ritmo. Os simulados ainda em preparação são identificados no catálogo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">Ver catálogo completo</a>
+            <a class="btn btn-ghost" href="#ensino">Começar pelo ENEM</a>
+            <a class="btn btn-ghost" href="#concursos">Ver concursos</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>35</strong><span>itens catalogados, incluindo os em preparação</span></div>
+            <div class="stat"><strong>22</strong><span>itens em Ensino e DB ENEM</span></div>
+            <div class="stat"><strong>8</strong><span>treinos para concursos</span></div>
+            <div class="stat"><strong>5</strong><span>produtos de profissões</span></div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="browser">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="browser-body">
+              <div class="dash-title"><h2>Painel MEGA ESTUDO</h2><span class="pill">Catálogo ativo</span></div>
+              <div class="mini-grid">
+                <div class="mini-card"><b>DB ENEM</b><small>Vitalício e disciplinas</small></div>
+                <div class="mini-card"><b>Concursos</b><small>Municipais e estaduais</small></div>
+                <div class="mini-card"><b>Profissões</b><small>Carreiras e certificações</small></div>
+                <div class="mini-card"><b>Gratuito</b><small>Treinos sem cobrança</small></div>
+              </div>
+              <div class="flow">
+                <div class="flow-row"><span>Organização</span><div class="bar"><i style="--w:94%"></i></div></div>
+                <div class="flow-row"><span>Conversão</span><div class="bar"><i style="--w:88%"></i></div></div>
+                <div class="flow-row"><span>Catálogo</span><div class="bar"><i style="--w:100%"></i></div></div>
+                <div class="flow-row"><span>Mobile</span><div class="bar"><i style="--w:92%"></i></div></div>
+              </div>
+              <div style="margin-top:22px" class="mini-card">
+                <b>Escolha → Estude → Pratique</b>
+                <small>Fluxo simples para encontrar e abrir os recursos gratuitos publicados.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-zone" id="catalogo">
+      <div class="container">
+        <div class="search-panel">
+          <input id="searchInput" type="search" placeholder="Buscar simulado, disciplina, concurso ou profissão..." />
+          <div class="filters">
+            <button class="filter active" data-filter="todos">Todos</button>
+            <button class="filter" data-filter="ensino">Ensino</button>
+            <button class="filter" data-filter="concursos">Concursos</button>
+            <button class="filter" data-filter="profissoes">Profissões</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="radar" id="radar-copa">
+      <div class="container radar-card">
+        <div>
+          <div class="eyebrow">🎁 Integração Radar Copa 2026</div>
+          <h2>Simulados também podem gerar recompensas no álbum</h2>
+          <p>O arquivo de integração do Radar Copa foi mantido. Quem chega pelo Radar Copa pode receber aviso de recompensa e voltar ao álbum para resgate.</p>
+          <div class="hero-actions" style="margin-top:20px;margin-bottom:0">
+            <a class="btn btn-primary" href="https://dev-orient-social.github.io/radar-copa-2026-com-album/album/index.html?origem=radar_copa_album" target="_blank" rel="noopener noreferrer">Abrir álbum</a>
+            <a class="btn btn-ghost" href="#ensino">Escolher simulado</a>
+          </div>
+        </div>
+        <div class="reward-list">
+          <div><b>Acesso pelo Radar:</b> recompensa por visita identificada</div>
+          <div><b>Teste grátis:</b> caminho de entrada para novos alunos</div>
+          <div><b>gratuito:</b> links de pagamento preservados</div>
+          <div><b>Catálogo:</b> Ensino, Concursos e Profissões em uma única vitrine</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="ensino">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 1</div>
+          <h2>Ensino e DB ENEM</h2>
+          <p>Simulados escolares, ENEM e produtos digitais por disciplina.</p>
+        </div>
+        <div class="catalog-grid">
+          
+        <article class="project-card color-enem" data-area="ensino" data-search="ensino e db enem db enem db enem vitalício acesso completo aos 17 simulados digitais enem em uma biblioteca gratuita. db enem vitalício acesso completo aos 17 simulados digitais enem em uma biblioteca gratuita. db enem vitalício">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Vitalício</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>DB ENEM — 17 disciplinas</h3>
+          <p>Acesso completo aos 17 simulados digitais ENEM em uma biblioteca gratuita.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/DB-ENEM/#simulados" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-redacao" data-area="ensino" data-search="ensino e db enem db enem redação enem gratuito treino de redação com estrutura, repertório, conclusão e temas modelo. redação enem gratuito treino de redação com estrutura, repertório, conclusão e temas modelo. db enem redação">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Redação</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Redação ENEM</h3>
+          <p>Treino de redação com estrutura, repertório, conclusão e temas modelo.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/reda-o-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-revisao" data-area="ensino" data-search="ensino e db enem db enem revisão final enem gratuito revisão rápida com questões selecionadas para reta final. revisão final enem gratuito revisão rápida com questões selecionadas para reta final. db enem revisão">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Revisão</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Revisão Final ENEM</h3>
+          <p>Revisão rápida com questões selecionadas para reta final.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/revisao-final-enem-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-atualidades" data-area="ensino" data-search="ensino e db enem db enem atualidades enem gratuito temas recentes conectados às competências do enem. atualidades enem gratuito temas recentes conectados às competências do enem. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Atualidades ENEM</h3>
+          <p>Temas recentes conectados às competências do ENEM.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/atualidades-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-sociologia" data-area="ensino" data-search="ensino e db enem db enem sociologia enem gratuito cultura, trabalho, desigualdade, cidadania e movimentos sociais. sociologia enem gratuito cultura, trabalho, desigualdade, cidadania e movimentos sociais. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Sociologia ENEM</h3>
+          <p>Cultura, trabalho, desigualdade, cidadania e movimentos sociais.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/sociologia-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-matematica" data-area="ensino" data-search="ensino e db enem db enem matemática enem gratuito questões objetivas de matemática aplicada no padrão enem. matemática enem gratuito questões objetivas de matemática aplicada no padrão enem. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Matemática ENEM</h3>
+          <p>Questões objetivas de matemática aplicada no padrão ENEM.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/matematica-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-fisica" data-area="ensino" data-search="ensino e db enem db enem física enem gratuito energia, mecânica, eletricidade, ondas e interpretação de problemas. física enem gratuito energia, mecânica, eletricidade, ondas e interpretação de problemas. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Física ENEM</h3>
+          <p>Energia, mecânica, eletricidade, ondas e interpretação de problemas.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/fisica-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-quimica" data-area="ensino" data-search="ensino e db enem db enem química enem gratuito química geral, orgânica, ambiental e interpretação de gráficos. química enem gratuito química geral, orgânica, ambiental e interpretação de gráficos. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Química ENEM</h3>
+          <p>Química geral, orgânica, ambiental e interpretação de gráficos.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/quimica-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-biologia" data-area="ensino" data-search="ensino e db enem db enem biologia enem gratuito ecologia, genética, fisiologia, evolução e saúde pública. biologia enem gratuito ecologia, genética, fisiologia, evolução e saúde pública. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Biologia ENEM</h3>
+          <p>Ecologia, genética, fisiologia, evolução e saúde pública.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/biologia-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-filosofia" data-area="ensino" data-search="ensino e db enem db enem filosofia enem gratuito pensadores, ética, política, conhecimento e sociedade. filosofia enem gratuito pensadores, ética, política, conhecimento e sociedade. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Filosofia ENEM</h3>
+          <p>Pensadores, ética, política, conhecimento e sociedade.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/filosofia-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-historia" data-area="ensino" data-search="ensino e db enem db enem história enem gratuito brasil, mundo contemporâneo, cidadania e interpretação histórica. história enem gratuito brasil, mundo contemporâneo, cidadania e interpretação histórica. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>História ENEM</h3>
+          <p>Brasil, mundo contemporâneo, cidadania e interpretação histórica.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/historia-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-geografia" data-area="ensino" data-search="ensino e db enem db enem geografia enem gratuito geopolítica, urbanização, clima, cartografia e atualidades. geografia enem gratuito geopolítica, urbanização, clima, cartografia e atualidades. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Geografia ENEM</h3>
+          <p>Geopolítica, urbanização, clima, cartografia e atualidades.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/geografia-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-portugues" data-area="ensino" data-search="ensino e db enem db enem português enem gratuito simulado por disciplina com questões digitais e revisão objetiva. português enem gratuito simulado por disciplina com questões digitais e revisão objetiva. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Português ENEM</h3>
+          <p>Simulado por disciplina com questões digitais e revisão objetiva.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/portugues-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-literatura" data-area="ensino" data-search="ensino e db enem db enem literatura enem gratuito treino focado em escolas literárias, interpretação e autores cobrados. literatura enem gratuito treino focado em escolas literárias, interpretação e autores cobrados. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Literatura ENEM</h3>
+          <p>Treino focado em escolas literárias, interpretação e autores cobrados.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/literatura-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-ingles" data-area="ensino" data-search="ensino e db enem db enem inglês enem gratuito leitura, vocabulário, interpretação e estratégias para prova. inglês enem gratuito leitura, vocabulário, interpretação e estratégias para prova. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Inglês ENEM</h3>
+          <p>Leitura, vocabulário, interpretação e estratégias para prova.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/ingles-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-espanhol" data-area="ensino" data-search="ensino e db enem db enem espanhol enem gratuito simulado de língua espanhola com foco em interpretação textual. espanhol enem gratuito simulado de língua espanhola com foco em interpretação textual. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Espanhol ENEM</h3>
+          <p>Simulado de língua espanhola com foco em interpretação textual.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/espanhol-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-artes" data-area="ensino" data-search="ensino e db enem db enem artes enem gratuito arte, cultura, linguagem visual e movimentos artísticos. artes enem gratuito arte, cultura, linguagem visual e movimentos artísticos. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Artes ENEM</h3>
+          <p>Arte, cultura, linguagem visual e movimentos artísticos.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/artes-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-edfisica" data-area="ensino" data-search="ensino e db enem db enem educação física enem gratuito saúde, corpo, esporte, cultura corporal e qualidade de vida. educação física enem gratuito saúde, corpo, esporte, cultura corporal e qualidade de vida. db enem gratuito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Gratuito</span>
+            <span class="chip">DB ENEM</span>
+          </div>
+          <h3>Educação Física ENEM</h3>
+          <p>Saúde, corpo, esporte, cultura corporal e qualidade de vida.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/ed-fisica-teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-enem" data-area="ensino" data-search="ensino e db enem mega estudo simulado enem 2026 produto completo para treino geral enem com simulados digitais simulado enem 2026 produto completo para treino geral enem com simulados digitais. teste grátis libera pacotes e gratuito libera 20 pacotes. mega estudo completo">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Completo</span>
+            <span class="chip">MEGA ESTUDO</span>
+          </div>
+          <h3>Simulado ENEM 2026 — MEGA ESTUDO</h3>
+          <p>Produto completo para treino geral ENEM com simulados digitais. Teste grátis libera pacotes e gratuito libera 20 pacotes.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/enem-gratuito-2026/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-escola" data-area="ensino" data-search="ensino e db enem ensino fundamental mega estudo 9º ano revisão interativa revisão escolar interativa para estudantes do 9º ano. mega estudo 9º ano revisão interativa revisão escolar interativa para estudantes do 9º ano. ensino fundamental escola">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Escola</span>
+            <span class="chip">Ensino Fundamental</span>
+          </div>
+          <h3>MEGA ESTUDO 9º Ano — Revisão Interativa</h3>
+          <p>Revisão escolar interativa para estudantes do 9º ano.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/gabarito-max-9ano/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-escola" data-area="ensino" data-search="ensino e db enem ensino médio mega estudo revisão nacional 1º ano estrutura ampla de revisão para estudantes do 1º ano do ensino médio. mega estudo revisão nacional 1º ano estrutura ampla de revisão para estudantes do 1º ano do ensino médio. ensino médio em preparação">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Em preparação</span>
+            <span class="chip">Ensino Médio</span>
+          </div>
+          <h3>MEGA ESTUDO — Revisão Nacional 1º Ano</h3>
+          <p>Estrutura ampla de revisão para estudantes do 1º ano do ensino médio.</p>
+          <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+          <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+        </article>
+
+        <article class="project-card color-escola" data-area="ensino" data-search="ensino e db enem ensino médio mega estudo revisão gamificada 1º ano revisão com experiência leve, visual e gamificada. mega estudo revisão gamificada 1º ano revisão com experiência leve, visual e gamificada. ensino médio em preparação">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Em preparação</span>
+            <span class="chip">Ensino Médio</span>
+          </div>
+          <h3>MEGA ESTUDO — Revisão Gamificada 1º Ano</h3>
+          <p>Revisão com experiência leve, visual e gamificada.</p>
+          <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+          <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concursos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 2</div>
+          <h2>Concursos</h2>
+          <p>Treinos digitais para concursos municipais, estaduais e áreas administrativas.</p>
+        </div>
+        <div class="catalog-grid">
+          
+        <article class="project-card color-sefaz" data-area="concursos" data-search="concursos concurso estadual sefaz ce 2026 — auditor-fiscal gratuito fcc com 13 módulos, 260 questões comentadas e treino discursivo. sefaz ce 2026 — auditor-fiscal gratuito fcc com 13 módulos, 260 questões comentadas, treino discursivo e 20 pacotes no álbum. concurso estadual novo">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Novo</span>
+            <span class="chip">Concurso Estadual</span>
+          </div>
+          <h3>SEFAZ CE 2026 — Auditor-Fiscal</h3>
+          <p>gratuito FCC com 13 módulos, 260 questões comentadas, treino discursivo e 20 pacotes no álbum.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/sefaz-teste/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-tjce" data-area="concursos" data-search="concursos concurso estadual tj ce 2026 — técnico/analista judiciário simulado no estilo fcc com módulos por disciplina e treinamento gratuito. tj ce 2026 — técnico/analista judiciário simulado no estilo fcc com teste grátis valendo pacotes e gratuito com 20 pacotes. concurso estadual novo">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Novo</span>
+            <span class="chip">Concurso Estadual</span>
+          </div>
+          <h3>TJ CE 2026 — Técnico/Analista Judiciário</h3>
+          <p>Simulado no estilo FCC com teste grátis valendo pacotes e gratuito com 20 pacotes.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/tjce-teste/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-camara" data-area="concursos" data-search="concursos concurso municipal câmara de beberibe — analista administrativo simulado direcionado para área administrativa municipal. câmara de beberibe — analista administrativo simulado direcionado para área administrativa municipal. concurso municipal municipal">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Municipal</span>
+            <span class="chip">Concurso Municipal</span>
+          </div>
+          <h3>Câmara de Beberibe — Analista Administrativo</h3>
+          <p>Simulado direcionado para área administrativa municipal.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/amalista-adm-gratuito/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-administrativo" data-area="concursos" data-search="concursos concurso administrativo concurso analista administrativo treinamento para cargos administrativos em prefeituras, câmaras e órgãos públicos. concurso analista administrativo treinamento para cargos administrativos em prefeituras, câmaras e órgãos públicos. concurso administrativo administrativo">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Administrativo</span>
+            <span class="chip">Concurso Administrativo</span>
+          </div>
+          <h3>Concurso Analista Administrativo</h3>
+          <p>Treinamento para cargos administrativos em prefeituras, câmaras e órgãos públicos.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/simulado-analista-adm-isca/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-inss" data-area="concursos" data-search="concursos concurso previdenciário mega estudo inss área gratuito simulado para revisão de conhecimentos cobrados em concursos previdenciários. mega estudo inss área gratuito simulado para revisão de conhecimentos cobrados em concursos previdenciários. concurso previdenciário inss">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">INSS</span>
+            <span class="chip">Concurso Previdenciário</span>
+          </div>
+          <h3>MEGA ESTUDO INSS — Área</h3>
+          <p>Simulado para revisão de conhecimentos cobrados em concursos previdenciários.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/simuladomax-inss-gratis/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-bancaria" data-area="concursos" data-search="concursos concurso bancário mega estudo bancárias gratuito simulado para bancos, atendimento, matemática e conhecimentos bancários. mega estudo bancárias gratuito simulado para bancos, atendimento, matemática e conhecimentos bancários. concurso bancário bancárias">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Bancárias</span>
+            <span class="chip">Concurso Bancário</span>
+          </div>
+          <h3>MEGA ESTUDO Bancárias</h3>
+          <p>Simulado para bancos, atendimento, matemática e conhecimentos bancários.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/gratuito-gabarito-bancarias/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-transito" data-area="concursos" data-search="concursos concurso municipal mega estudo morada nova agente de trânsito treinamento digital para cargo de agente de trânsito. mega estudo morada nova agente de trânsito treinamento digital para cargo de agente de trânsito. concurso municipal trânsito">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Trânsito</span>
+            <span class="chip">Concurso Municipal</span>
+          </div>
+          <h3>MEGA ESTUDO — Morada Nova Agente de Trânsito</h3>
+          <p>Treinamento digital para cargo de agente de trânsito.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/gabarito-max-moradanova_teste/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-copa" data-area="concursos" data-search="concursos copa e atualidades mega estudo simulado copa do mundo gratuito simulado temático com questões de atualidades, geografia, história e copa 2026. mega estudo simulado copa do mundo gratuito simulado temático com questões de atualidades, geografia, história e copa 2026. copa e atualidades copa 2026">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Copa 2026</span>
+            <span class="chip">Copa e Atualidades</span>
+          </div>
+          <h3>MEGA ESTUDO — Simulado Copa do Mundo</h3>
+          <p>Simulado temático com questões de atualidades, geografia, história e Copa 2026.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/-simulado-copa-isca/?origem=portal_gabarito_max" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profissoes">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 3</div>
+          <h2>Profissões</h2>
+          <p>Simuladores para carreira, certificações e qualificação profissional.</p>
+        </div>
+        <div class="catalog-grid">
+          
+        <article class="project-card color-elearning" data-area="profissoes" data-search="profissões educação digital mega estudo especialista em e-learning &amp; di simulado profissional para design instrucional, ead e produção educacional. mega estudo especialista em e-learning &amp; di simulado profissional para design instrucional, ead e produção educacional. educação digital carreira">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Carreira</span>
+            <span class="chip">Educação Digital</span>
+          </div>
+          <h3>MEGA ESTUDO — Especialista em E-learning &amp; DI</h3>
+          <p>Simulado profissional para design instrucional, EAD e produção educacional.</p>
+          <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+          <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+        </article>
+
+        <article class="project-card color-offshore" data-area="profissoes" data-search="profissões marítimo e offshore simulador mega estudo marítimo &amp; offshore simulado profissional para área marítima, offshore e segurança operacional. simulador mega estudo marítimo &amp; offshore simulado profissional para área marítima, offshore e segurança operacional. marítimo e offshore offshore">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Offshore</span>
+            <span class="chip">Marítimo e Offshore</span>
+          </div>
+          <h3>Simulador MEGA ESTUDO — Marítimo &amp; Offshore</h3>
+          <p>Simulado profissional para área marítima, offshore e segurança operacional.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/gabarito-max-maritimo-900q/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-enfermagem" data-area="profissoes" data-search="profissões saúde simulador mega estudo técnico em enfermagem treino para técnico em enfermagem com foco em prática, ética e legislação. simulador mega estudo técnico em enfermagem treino para técnico em enfermagem com foco em prática, ética e legislação. saúde saúde">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Saúde</span>
+            <span class="chip">Saúde</span>
+          </div>
+          <h3>Simulador MEGA ESTUDO — Técnico em Enfermagem</h3>
+          <p>Treino para técnico em enfermagem com foco em prática, ética e legislação.</p>
+          <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+          <div class="project-actions one"><a class="btn btn-primary" href="https://cincoregioes-star.github.io/gabarito-max-tec-enfermagem-900q/" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+        </article>
+
+        <article class="project-card color-franquia" data-area="profissoes" data-search="profissões certificação simulador profissional de franquia — certificação padrão treinamento para qualificação e avaliação de conhecimentos sobre franquias. simulador profissional de franquia — certificação padrão treinamento para qualificação e avaliação de conhecimentos sobre franquias. certificação em preparação">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Em preparação</span>
+            <span class="chip">Certificação</span>
+          </div>
+          <h3>Simulador Profissional de Franquia — Certificação Padrão</h3>
+          <p>Treinamento para qualificação e avaliação de conhecimentos sobre franquias.</p>
+          <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+          <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+        </article>
+
+        <article class="project-card color-data" data-area="profissoes" data-search="profissões tecnologia data &amp; ai interview pro — alta performance preparação para entrevistas de dados, ia e tecnologia. data &amp; ai interview pro — alta performance preparação para entrevistas de dados, ia e tecnologia. tecnologia em preparação">
+          <div class="project-glow"></div>
+          <div class="project-head">
+            <span class="chip chip-strong">Em preparação</span>
+            <span class="chip">Tecnologia</span>
+          </div>
+          <h3>Data &amp; AI Interview Pro — Alta Performance</h3>
+          <p>Preparação para entrevistas de dados, IA e tecnologia.</p>
+          <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+          <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Método</div>
+          <h2>Fluxo simples para estudar e comprar</h2>
+          <p>O layout Syntropic deixa o catálogo mais comercial, mais claro e mais fácil de navegar em celular.</p>
+        </div>
+        <div class="method-grid">
+          <div class="method-card"><div class="method-icon">🔎</div><h3>Buscar</h3><p>O aluno encontra rapidamente disciplina, concurso ou profissão.</p></div>
+          <div class="method-card"><div class="method-icon">🧪</div><h3>Testar</h3><p>Os botões de teste grátis continuam preservados em cada card.</p></div>
+          <div class="method-card"><div class="method-icon">💳</div><h3>Comprar</h3><p>Os links gratuito da Kiwify foram mantidos nos produtos disponíveis.</p></div>
+          <div class="method-card"><div class="method-icon">🚀</div><h3>Escalar</h3><p>Novos simulados podem ser adicionados seguindo o mesmo padrão visual.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-box">
+        <h2>Treine com simulados digitais organizados</h2>
+        <p>Escolha uma área, abra um simulado gratuito e continue estudando sem cobrança.</p>
+        <a class="btn btn-primary" href="#catalogo">Ver catálogo completo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>MEGA ESTUDO © <span id="ano"></span> — Simulados Digitais</span>
+      <span>ENEM • Concursos • Profissões • Conteúdo gratuito</span>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <div><small>MEGA ESTUDO</small><strong>Biblioteca gratuita</strong></div>
+    <a class="btn btn-primary" href="https://cincoregioes-star.github.io/instituto-ensinomeu/catalogo-gratuito.html">Acessar gratuitamente</a>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const filters = Array.from(document.querySelectorAll('.filter'));
+    let activeFilter = 'todos';
+
+    function normalizeText(text) {
+      return String(text || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    }
+
+    function applyFilters() {
+      const term = normalizeText(searchInput.value.trim());
+      cards.forEach(card => {
+        const area = card.dataset.area || '';
+        const text = normalizeText((card.dataset.search || '') + ' ' + card.textContent);
+        const matchArea = activeFilter === 'todos' || area === activeFilter;
+        const matchTerm = !term || text.includes(term);
+        card.classList.toggle('hidden', !(matchArea && matchTerm));
+      });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+        document.getElementById('catalogo').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+  <script src="radar-copa-parceiro.js"></script>
+</body>
+</html>
