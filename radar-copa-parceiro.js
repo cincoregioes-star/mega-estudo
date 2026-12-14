@@ -29,7 +29,7 @@ RadarCopaParceiro.registrarSimulado({
   const KEY_MISSOES = "radar_copa_missoes_parceiros";
 
   const CONFIG_POR_URL = [
-    { trecho: "mega-estudo", parceiro: "gabarito_max", nome: "MEGA ESTUDO" },
+    { trecho: "oficial-portal-gabaritomax", parceiro: "gabarito_max", nome: "Gabarito Max" },
     { trecho: "DB-ENEM", parceiro: "db_enem", nome: "DB ENEM" },
     { trecho: "matriz-educacional", parceiro: "matriz_educacional", nome: "Matriz Educacional" },
     { trecho: "radar-conservador-brasil", parceiro: "radar_conservador", nome: "Radar Conservador" }
@@ -232,6 +232,14 @@ RadarCopaParceiro.registrarSimulado({
         idSimulado
       });
     },
+    registrarPremium({pacotes = 10, descricao = "Compra premium confirmada. Bônus liberado no Radar Copa."} = {}) {
+      adicionarRecompensa({
+        tipo: "premium_10_pacotes",
+        descricao,
+        pacotes: Number(pacotes || 10),
+        idSimulado: "premium"
+      });
+    }
   };
 
   document.addEventListener("DOMContentLoaded", premiarAcesso);

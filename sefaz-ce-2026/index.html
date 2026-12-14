@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>Gabarito Max — SEFAZ CE 2026 Auditor-Fiscal Gratuito</title>
+<style>
+:root{--bg:#07111f;--panel:#111827;--panel2:#16243a;--gold:#f5c542;--text:#fff;--muted:#b8c7dc;--green:#00e676;--red:#ff1744}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,Verdana,sans-serif}
+html,body{background:radial-gradient(circle at top,#17335c 0,#07111f 45%,#050912 100%);color:var(--text);min-height:100vh;width:100%}
+body{display:flex;justify-content:center}
+.app-container{width:100%;max-width:920px;display:flex;flex-direction:column;align-items:center;padding-bottom:24px}
+header{width:100%;text-align:center;padding:24px 14px 16px;border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#081120,#14213d);box-shadow:0 4px 18px rgba(245,197,66,.18);position:sticky;top:0;z-index:20}
+.logo-text{font-size:2.05rem;font-weight:950;letter-spacing:1px;text-transform:uppercase;font-style:italic}.logo-text span{color:var(--gold)}
+.sub-title{font-size:.92rem;color:var(--gold);text-transform:uppercase;font-weight:800;margin-top:6px;line-height:1.35}
+.badge-gratuito{margin-top:10px;display:inline-block;background:#07111f;border:1px solid rgba(245,197,66,.7);border-radius:999px;padding:7px 12px;color:#fff;font-size:.78rem;font-weight:800;text-transform:uppercase}
+.price-tag{color:var(--gold);font-size:1rem}
+.screen{display:none;width:100%;padding:18px 12px;flex-direction:column;align-items:center}.screen.active{display:flex;animation:fadeIn .32s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{width:100%;background:linear-gradient(135deg,rgba(245,197,66,.12),rgba(29,78,216,.12));border:1px solid rgba(245,197,66,.26);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.hero h2{font-size:1.2rem;color:var(--gold);margin-bottom:8px;text-transform:uppercase}.hero p{color:#eaf1ff;line-height:1.45;font-size:.95rem}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+.btn{width:100%;padding:14px 13px;border:2px solid #2d4265;background:var(--panel2);color:var(--text);border-radius:10px;font-size:.92rem;font-weight:800;cursor:pointer;transition:.22s;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 3px 8px rgba(0,0,0,.28)}
+.btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:#1c3354}.btn small{display:block;text-transform:none;color:var(--muted);font-size:.74rem;font-weight:600;margin-top:3px;text-align:left}
+.btn.correct{background:var(--green)!important;color:#001b0b!important;border-color:var(--green)!important}.btn.wrong{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}.btn:disabled{opacity:.9;cursor:not-allowed}
+.option-btn{justify-content:flex-start;text-align:left;line-height:1.35;text-transform:none;font-weight:600}.disc-btn{background:linear-gradient(135deg,#5c3900,#17335c);border-color:var(--gold)}
+.status-bar{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;color:var(--muted);font-weight:900;text-transform:uppercase;border-bottom:2px solid #2d4265;padding-bottom:8px;font-size:.85rem}
+#question-text{font-size:1.04rem;text-align:left;margin-bottom:14px;padding:15px;background:rgba(17,24,39,.96);border-radius:10px;width:100%;line-height:1.45;border-left:5px solid var(--gold);font-weight:750}
+#options-container{width:100%;display:flex;flex-direction:column;gap:9px}
+#comment-box{display:none;width:100%;padding:14px;margin-top:14px;background:#050912;border-left:5px solid var(--gold);border-radius:8px;text-align:left}
+#comment-box h4{color:var(--gold);margin-bottom:7px;font-size:.88rem;text-transform:uppercase}#comment-box p{font-size:.9rem;color:#e6edf9;line-height:1.45}
+.action-row{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn-acao{background:var(--gold);color:#000;border:none;padding:13px;border-radius:9px;font-weight:950;width:100%;cursor:pointer;text-transform:uppercase;display:none;font-size:.94rem}.btn-voltar{background:transparent;border:2px solid #7f93b5;color:#dce8ff;padding:12px;border-radius:9px;width:100%;cursor:pointer;text-transform:uppercase;font-weight:900}.btn-voltar:hover{background:#21395c;color:#fff}
+.result-card,.disc-card{width:100%;background:linear-gradient(180deg,#16243a,#0b1424);border:1px solid rgba(245,197,66,.32);border-radius:14px;padding:22px 16px;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}.result-card h2,.disc-card h2{color:var(--gold);font-size:1.45rem;margin-bottom:10px;text-transform:uppercase}.result-score{font-size:4rem;font-weight:950;color:var(--gold);line-height:1}.result-desc{color:var(--muted);margin:10px 0 16px;text-transform:uppercase;font-weight:800}
+.upsell-box{width:100%;margin-top:16px;background:#050912;border:1px solid rgba(245,197,66,.42);border-left:5px solid var(--gold);border-radius:10px;padding:15px;text-align:left}.upsell-box h3{color:var(--gold);font-size:1rem;margin-bottom:8px;text-transform:uppercase}.upsell-box p{color:#e9eef7;line-height:1.45;font-size:.94rem;margin-bottom:10px}.upsell-link{display:inline-block;text-decoration:none;background:var(--gold);color:#000;padding:12px 14px;border-radius:9px;font-weight:950;text-transform:uppercase;animation:pulseBtn 1.4s infinite}@keyframes pulseBtn{0%{transform:scale(1);box-shadow:0 0 0 rgba(245,197,66,0)}50%{transform:scale(1.025);box-shadow:0 0 18px rgba(245,197,66,.35)}100%{transform:scale(1);box-shadow:0 0 0 rgba(245,197,66,0)}}
+.timer-box{font-weight:900;color:#fff;margin:8px 0}.promo-alert{color:#ffdc5e!important;font-weight:900}
+.disc-list{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:12px}.disc-item{background:#050912;border:1px solid rgba(245,197,66,.25);border-radius:10px;padding:14px}.disc-item h3{color:var(--gold);font-size:1rem;margin-bottom:7px}.disc-item p{color:#e7edf8;line-height:1.45;font-size:.92rem;margin-bottom:8px}.disc-item strong{color:#fff}
+@media(max-width:620px){header{padding:15px 8px 10px}.logo-text{font-size:1.5rem}.sub-title{font-size:.75rem}.badge-gratuito{font-size:.68rem;padding:6px 9px}.screen{padding:10px}.hero{padding:13px}.btn{font-size:.78rem;padding:11px 9px}.btn small{font-size:.68rem}#question-text{font-size:.92rem;padding:12px}.option-btn{font-size:.82rem}.action-row{grid-template-columns:1fr}.result-score{font-size:3rem}}
+</style>
+</head>
+<body>
+<div class="app-container">
+<header><div class="logo-text">GABARITO <span>MAX</span></div><p class="sub-title">SEFAZ CE 2026 — Auditor-Fiscal Gratuito FCC</p><div class="badge-gratuito">13 módulos • 260 questões comentadas • discursiva • <span class="price-tag">Gratuito</span></div></header>
+<section id="screen-start" class="screen active"><div class="hero"><h2>Treinamento Gratuito SEFAZ CE</h2><p>Simulado digital no estilo FCC, com foco em revisão ativa, questões comentadas e treino discursivo para Auditor-Fiscal da Fazenda Estadual.</p></div><div id="menu-grid" class="menu-grid"></div></section>
+<section id="screen-quiz" class="screen"><div class="status-bar"><span id="materia-titulo">Módulo</span><span id="contador-questao">1/20</span></div><div id="question-text">Carregando pergunta...</div><div id="options-container"></div><div id="comment-box"><h4>Comentário do Professor</h4><p id="comment-text"></p></div><div class="action-row"><button id="btn-next" class="btn-acao" onclick="proximaQuestao()">Próxima questão ➔</button><button class="btn-voltar" onclick="voltarInicio()">🔙 Voltar ao menu</button></div></section>
+<section id="screen-result" class="screen"><div class="result-card"><h2>Módulo concluído</h2><div id="score-display" class="result-score">0/20</div><p class="result-desc">Desempenho neste módulo</p><button class="btn-voltar" onclick="voltarInicio()">🔙 Voltar ao menu</button></div></section>
+<section id="screen-disc" class="screen"><div class="disc-card"><h2>Treino Discursivo SEFAZ CE</h2><p style="color:#dbe7f7;line-height:1.45">Use estes temas para treinar resposta escrita com estrutura: introdução objetiva, desenvolvimento técnico e conclusão aplicada.</p><div id="disc-list" class="disc-list"></div><button class="btn-voltar" onclick="voltarInicio()">🔙 Voltar ao menu</button></div></section>
+</div>
+<audio id="audio-bg" loop src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=tension-103701.mp3"></audio>
+<audio id="audio-correct" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=success-1-6297.mp3"></audio>
+<audio id="audio-wrong" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3?filename=error-126627.mp3"></audio>
+<script>
+const bancoLocal = {
+  "Módulo 1: Língua Portuguesa FCC": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre interpretação textual:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "A resposta deve ser sustentada por elementos do próprio texto, não por opinião externa.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "A FCC cobra inferência controlada por marcas textuais."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre pontuação:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Não se separa sujeito do verbo por vírgula.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "Pontuação correta preserva a estrutura sintática."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre crase:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Ocorre crase quando há fusão da preposição 'a' com artigo feminino 'a'."
+      ],
+      "c": 4,
+      "comentario": "Crase depende de regência e termo feminino determinado."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre concordância verbal:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "O verbo concorda com o sujeito quando não há caso de impessoalidade.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Concordância é tema recorrente da banca."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre regência verbal:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Verbos podem exigir preposição específica conforme o sentido empregado.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 2,
+      "comentario": "A FCC explora mudança de sentido e regência."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre coesão textual:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Conectivos estabelecem relações de causa, oposição, conclusão ou concessão.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "A leitura dos conectivos orienta a interpretação."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre reescrita de frases:",
+      "o": [
+        "A reescrita deve preservar sentido original e correção gramatical.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "FCC cobra equivalência semântica e norma-padrão."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre colocação pronominal:",
+      "o": [
+        "Palavras negativas atraem o pronome oblíquo para antes do verbo.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "A próclise é exigida em ambientes atrativos."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre redação oficial:",
+      "o": [
+        "Clareza, concisão, impessoalidade e formalidade são características essenciais.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 0,
+      "comentario": "Redação oficial prioriza comunicação objetiva."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ortografia oficial:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "A grafia correta deve seguir o vocabulário ortográfico e a norma-padrão.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Erros ortográficos costumam aparecer em alternativas próximas."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre acentuação:",
+      "o": [
+        "Todas as proparoxítonas são acentuadas.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 0,
+      "comentario": "Regra básica de acentuação muito cobrada."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre oração subordinada:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Orações introduzidas por 'embora' possuem valor concessivo.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 3,
+      "comentario": "Concessão indica contraste que não impede o fato principal."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre uso dos porquês:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "'porque' é usado em explicações ou causas."
+      ],
+      "c": 4,
+      "comentario": "Cada forma possui função específica."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre voz passiva:",
+      "o": [
+        "Na voz passiva analítica há locução verbal e sujeito paciente.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "A transformação de vozes altera a estrutura sem mudar o sentido essencial."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre pronomes relativos:",
+      "o": [
+        "O pronome relativo retoma termo anterior e introduz oração subordinada.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "É importante identificar o antecedente."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre paralelismo sintático:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Estruturas coordenadas devem manter correspondência gramatical.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 3,
+      "comentario": "O paralelismo melhora clareza e correção."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ambiguidade:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Deve ser evitada em textos oficiais e técnicos.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Ambiguidade compromete precisão."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre denotação e conotação:",
+      "o": [
+        "Textos administrativos privilegiam sentido denotativo.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "A linguagem oficial busca objetividade."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre concordância nominal:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Adjetivos e termos determinantes concordam com o substantivo a que se referem.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Concordância nominal aparece em expressões como anexo, incluso e obrigado."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre semântica:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Sinônimos só são adequados quando preservam o contexto.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "A banca cobra sentido contextual, não dicionário isolado."
+    }
+  ],
+  "Módulo 2: Matemática Financeira, Estatística e Raciocínio Lógico": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre juros simples:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Os juros são calculados sobre o capital inicial em todo o período.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 2,
+      "comentario": "J = C x i x t."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre juros compostos:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Os juros de cada período incorporam-se ao capital para cálculo posterior.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 2,
+      "comentario": "Capitalização composta gera juros sobre juros."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre desconto comercial simples:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "O desconto incide sobre o valor nominal do título.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "D = N x i x t."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre taxa equivalente:",
+      "o": [
+        "Taxas equivalentes produzem o mesmo montante em regimes compostos.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Equivalência depende do período e da capitalização."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre média aritmética:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "É obtida pela soma dos valores dividida pela quantidade de elementos.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Medida de tendência central."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre mediana:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É o valor central de um conjunto ordenado.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 1,
+      "comentario": "Com quantidade par, usa-se média dos dois centrais."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre moda:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "É o valor de maior frequência no conjunto.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Pode haver mais de uma moda ou nenhuma."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre variância:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Mede dispersão em relação à média.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 1,
+      "comentario": "Quanto maior, mais espalhados estão os dados."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre desvio padrão:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "É a raiz quadrada da variância.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 2,
+      "comentario": "Expressa dispersão na mesma unidade dos dados."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre probabilidade complementar:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É dada por 1 menos a probabilidade do evento."
+      ],
+      "c": 4,
+      "comentario": "Evento e complemento somam 1."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre análise combinatória:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "Arranjos consideram ordem; combinações não consideram ordem.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "A diferença entre arranjo e combinação é clássica."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre proposição condicional:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Só é falsa quando antecedente é verdadeiro e consequente é falso.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "Tabela-verdade da condicional."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre negação de universal:",
+      "o": [
+        "A negação de 'todos' é 'pelo menos um não'.",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Negar quantificadores é recorrente."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre conjuntos:",
+      "o": [
+        "A interseção contém elementos comuns aos conjuntos.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "União junta; interseção cruza."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre regra de três:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Grandezas inversamente proporcionais variam em sentidos opostos."
+      ],
+      "c": 4,
+      "comentario": "Mais servidores, menos tempo, mantendo produtividade."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre porcentagem:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Percentual representa fração de denominador cem.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "30% equivale a 0,30."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre correlação:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Correlação positiva indica tendência de crescimento conjunto."
+      ],
+      "c": 4,
+      "comentario": "Correlação não prova causalidade."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre amortização:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Em prestações constantes, a parcela de juros tende a diminuir com o saldo devedor.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Quanto menor o saldo, menores os juros."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre inferência estatística:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional",
+        "Usa amostras para estimar características da população."
+      ],
+      "c": 4,
+      "comentario": "A inferência lida com incerteza."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre sequências lógicas:",
+      "o": [
+        "O padrão deve ser identificado por operações regulares entre termos.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "FCC cobra padrões aritméticos e multiplicativos."
+    }
+  ],
+  "Módulo 3: Administração Pública, Governança e Ética": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre governança pública:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Envolve liderança, estratégia e controle para gerar valor público."
+      ],
+      "c": 4,
+      "comentario": "Governança direciona e monitora a gestão."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre accountability:",
+      "o": [
+        "Significa prestação de contas, transparência e responsabilização.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "Conceito central em controle público."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre gestão de riscos:",
+      "o": [
+        "Identifica, avalia e trata eventos que podem afetar objetivos institucionais.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 0,
+      "comentario": "Não elimina todos os riscos, mas os gerencia."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre integridade pública:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Previne, detecta e corrige desvios éticos e ilícitos.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 2,
+      "comentario": "Programas de integridade reforçam confiança."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ética no serviço público:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Exige probidade, zelo, honestidade e compromisso com o interesse público.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 3,
+      "comentario": "Ética pública vai além da legalidade formal."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre controle interno:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Apoia a legalidade, eficiência e avaliação de resultados."
+      ],
+      "c": 4,
+      "comentario": "Cada Poder deve manter sistema de controle interno."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre controle social:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Depende de transparência e acesso à informação.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Cidadãos podem acompanhar a gestão."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre segregação de funções:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "Separa responsabilidades incompatíveis para reduzir fraude e erro.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Controle preventivo essencial."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre administração gerencial:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Prioriza resultados, eficiência e foco no cidadão.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 2,
+      "comentario": "Difere do modelo burocrático clássico."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre patrimonialismo:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "Confunde patrimônio público com interesses privados.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "É modelo contrário à impessoalidade."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre burocracia weberiana:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Valoriza impessoalidade, hierarquia, regras e profissionalização.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Foi avanço contra práticas patrimonialistas."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre planejamento estratégico:",
+      "o": [
+        "Define missão, visão, objetivos, metas e indicadores.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Orienta ação institucional."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre indicadores de desempenho:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Devem ser mensuráveis e ligados ao objetivo avaliado.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Sem indicador não há monitoramento adequado."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre gestão por processos:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Mapeia fluxos, responsabilidades e oportunidades de melhoria.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 2,
+      "comentario": "Reduz retrabalho e gargalos."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre transparência ativa:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É divulgação espontânea de informações públicas.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Não depende de pedido do cidadão."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre transparência passiva:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Ocorre quando o órgão responde a pedido de informação.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Relaciona-se à LAI."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre assédio moral:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Envolve condutas repetitivas que humilham ou degradam o ambiente de trabalho.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 1,
+      "comentario": "Não se confunde com cobrança legítima."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre conflito de interesses:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Ocorre quando interesse privado pode influenciar a função pública.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 1,
+      "comentario": "Compromete imparcialidade."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre governo digital:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Usa tecnologia para melhorar serviços, eficiência e acesso do cidadão.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Deve respeitar segurança e proteção de dados."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre valor público:",
+      "o": [
+        "É o benefício entregue à sociedade por políticas e serviços públicos.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "É foco da governança contemporânea."
+    }
+  ],
+  "Módulo 4: Economia e Economia da Tributação": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lei da demanda:",
+      "o": [
+        "Preço maior tende a reduzir quantidade demandada, mantidos os demais fatores.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "Relação inversa clássica."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lei da oferta:",
+      "o": [
+        "Preço maior tende a elevar quantidade ofertada, mantidos os demais fatores.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "Relação direta clássica."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre elasticidade-preço da demanda:",
+      "o": [
+        "Mede a sensibilidade da quantidade demandada à variação de preço.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Importante para incidência tributária."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre incidência econômica do imposto:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Depende das elasticidades relativas de oferta e demanda."
+      ],
+      "c": 4,
+      "comentario": "Não depende apenas de quem recolhe formalmente."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre peso morto:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "É perda de eficiência causada por distorção tributária ou de mercado.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 1,
+      "comentario": "Tributos podem reduzir excedente total."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre curva de Laffer:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Alíquotas muito altas podem reduzir arrecadação ao diminuir a base.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Relação entre alíquota e receita."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre tributação ótima:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Busca arrecadar com menor distorção e respeito à equidade.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 2,
+      "comentario": "Equilibra eficiência e justiça."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre bem público:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É não rival e não excludente em sua forma pura.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "Exemplo clássico: defesa nacional."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre externalidade:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Ocorre quando decisão afeta terceiros sem preço correspondente.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 2,
+      "comentario": "Pode justificar intervenção estatal."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre inflação:",
+      "o": [
+        "É aumento persistente e generalizado do nível de preços.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 0,
+      "comentario": "Não é alta isolada de produto."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre PIB:",
+      "o": [
+        "Mede bens e serviços finais produzidos em determinado período.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Indicador de produção agregada."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre política fiscal:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Usa gastos públicos e tributação.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 2,
+      "comentario": "Difere da política monetária."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre política monetária:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Atua sobre moeda, crédito e juros.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 2,
+      "comentario": "Geralmente conduzida pelo Banco Central."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre déficit público:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Ocorre quando despesas superam receitas."
+      ],
+      "c": 4,
+      "comentario": "Pode elevar necessidade de financiamento."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre superávit primário:",
+      "o": [
+        "Exclui receitas e despesas financeiras com juros.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Mede esforço fiscal operacional."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre carga tributária:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Relaciona arrecadação de tributos a uma base como o pib.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 1,
+      "comentario": "Indicador do peso dos tributos."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre progressividade:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "dispensa previsão legal e controle institucional",
+        "A carga relativa cresce conforme aumenta a capacidade econômica."
+      ],
+      "c": 4,
+      "comentario": "Relaciona-se à justiça fiscal."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre regressividade:",
+      "o": [
+        "A carga relativa pesa mais sobre quem tem menor renda.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "Comum em tributos sobre consumo."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre concorrência perfeita:",
+      "o": [
+        "Pressupõe muitos agentes, produto homogêneo e livre entrada.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 0,
+      "comentario": "Modelo teórico de mercado."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre monopólio:",
+      "o": [
+        "Um vendedor possui poder de mercado por ausência de concorrentes próximos.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 0,
+      "comentario": "Pode gerar preço acima do competitivo."
+    }
+  ],
+  "Módulo 5: Direito Constitucional, Administrativo, Civil e Penal": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre legalidade administrativa:",
+      "o": [
+        "A administração só pode agir com fundamento legal.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Diferente da liberdade do particular."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre impessoalidade:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional",
+        "Veda favorecimento, perseguição e promoção pessoal."
+      ],
+      "c": 4,
+      "comentario": "Princípio expresso da Administração Pública."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre moralidade:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Exige probidade, boa-fé e finalidade pública.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "É padrão ético-jurídico."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre publicidade:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Permite transparência, controle social e conhecimento dos atos.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 1,
+      "comentario": "Não autoriza promoção pessoal."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre eficiência:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Exige qualidade, racionalidade e resultado na atuação pública.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 2,
+      "comentario": "Não afasta a legalidade."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre mandado de segurança:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Protege direito líquido e certo não amparado por habeas corpus ou habeas data.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 1,
+      "comentario": "Exige prova pré-constituída."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre responsabilidade objetiva do Estado:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Exige dano, conduta estatal e nexo causal.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Adota risco administrativo."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ato administrativo:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Possui competência, finalidade, forma, motivo e objeto.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Elementos clássicos."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre revogação:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Retira ato válido por conveniência e oportunidade.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "É controle de mérito."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre anulação:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Retira ato ilegal."
+      ],
+      "c": 4,
+      "comentario": "Pode ser feita pela Administração ou Judiciário."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre licitação:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Busca isonomia, competição e proposta vantajosa.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Regime de contratação pública."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre improbidade administrativa:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Sanciona condutas graves contra probidade e patrimônio público.",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Exige análise do tipo legal aplicável."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre LGPD:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Disciplina tratamento de dados pessoais.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Também alcança o setor público."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre capacidade civil:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "É aptidão para exercer atos da vida civil."
+      ],
+      "c": 4,
+      "comentario": "Pode sofrer restrições legais."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre obrigação civil:",
+      "o": [
+        "Envolve credor, devedor e prestação.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Relação jurídica obrigacional."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre peculato:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Envolve apropriação ou desvio por servidor que tem posse em razão do cargo.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 1,
+      "comentario": "Crime contra a Administração."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre concussão:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "Consiste em exigir vantagem indevida em razão da função.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Verbo central: exigir."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre corrupção passiva:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Ocorre quando funcionário solicita, recebe ou aceita promessa de vantagem indevida."
+      ],
+      "c": 4,
+      "comentario": "Verbos: solicitar, receber, aceitar promessa."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre prevaricação:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "É retardar ou deixar de praticar ato para satisfazer interesse ou sentimento pessoal."
+      ],
+      "c": 4,
+      "comentario": "Exige finalidade pessoal."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lavagem de dinheiro:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Consiste em ocultar ou dissimular origem ilícita de bens ou valores."
+      ],
+      "c": 4,
+      "comentario": "Busca aparência de licitude."
+    }
+  ],
+  "Módulo 6: Direito Financeiro e Finanças Públicas": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre PPA:",
+      "o": [
+        "Estabelece diretrizes, objetivos e metas de médio prazo.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "Planejamento governamental."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre LDO:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Orienta a elaboração da loa e define metas e prioridades.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 2,
+      "comentario": "Ponte entre PPA e LOA."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre LOA:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Estima receitas e fixa despesas para o exercício.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "Orçamento anual."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre créditos adicionais:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "Podem ser suplementares, especiais ou extraordinários."
+      ],
+      "c": 4,
+      "comentario": "Reforçam ou criam dotações."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre LRF:",
+      "o": [
+        "Impõe planejamento, transparência, controle e responsabilidade fiscal.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 0,
+      "comentario": "Marco de disciplina fiscal."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre receita orçamentária:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "É ingresso que pertence ao estado e financia ações públicas.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Difere de ingresso extraorçamentário."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre despesa pública:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Passa por empenho, liquidação e pagamento.",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 3,
+      "comentario": "Estágios clássicos."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre empenho:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Cria para o estado obrigação de pagamento pendente ou não de condição.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Reserva dotação."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre liquidação:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Verifica o direito adquirido pelo credor."
+      ],
+      "c": 4,
+      "comentario": "Confere entrega ou serviço."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre pagamento:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "É a entrega de numerário ao credor após regular liquidação.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Último estágio da despesa."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre restos a pagar:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "São despesas empenhadas e não pagas até 31 de dezembro.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Podem ser processados ou não processados."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre despesa corrente:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Mantém serviços e atividades públicas.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Exemplo: custeio."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre despesa de capital:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Inclui investimentos, inversões financeiras e amortização da dívida."
+      ],
+      "c": 4,
+      "comentario": "Forma ou adquire bens de capital."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre renúncia de receita:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Exige estimativa de impacto e cumprimento de condições legais.",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 3,
+      "comentario": "Tema clássico da LRF."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre transparência fiscal:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Envolve divulgação de planos, orçamentos, relatórios e contas.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Permite controle social."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre resultado primário:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Exclui receitas e despesas com juros."
+      ],
+      "c": 4,
+      "comentario": "Indica esforço fiscal."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre resultado nominal:",
+      "o": [
+        "Considera variação do endividamento.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "Inclui efeitos financeiros."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre dívida consolidada:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Representa obrigações financeiras de longo prazo.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Indicador fiscal relevante."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre controle externo:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "É exercido pelo legislativo com auxílio do tribunal de contas."
+      ],
+      "c": 4,
+      "comentario": "Fiscaliza recursos públicos."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre princípio da universalidade:",
+      "o": [
+        "Exige inclusão de todas as receitas e despesas no orçamento.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Princípio orçamentário."
+    }
+  ],
+  "Módulo 7: Contabilidade Geral e Pública": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ativo:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É recurso controlado que pode gerar benefício econômico ou potencial de serviço."
+      ],
+      "c": 4,
+      "comentario": "Elemento patrimonial positivo."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre passivo:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "É obrigação presente decorrente de evento passado.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 2,
+      "comentario": "Pode gerar saída de recursos."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre patrimônio líquido:",
+      "o": [
+        "Corresponde ao ativo menos o passivo.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Equação patrimonial básica."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre regime de competência:",
+      "o": [
+        "Reconhece efeitos quando ocorrem, independentemente de caixa.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Base da contabilidade patrimonial."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre DRE:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Evidencia receitas, custos, despesas e resultado do período.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Demonstração de desempenho."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre balanço patrimonial:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Evidencia ativos, passivos e patrimônio líquido.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Demonstra posição patrimonial."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre DFC:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Evidencia entradas e saídas de caixa.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Demonstra fluxos de caixa."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre depreciação:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Aloca o valor depreciável de ativo ao longo da vida útil.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Reconhece consumo do ativo."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre provisão:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Exige obrigação presente, saída provável e estimativa confiável.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 2,
+      "comentario": "Não se reconhece por mera intenção."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre estoques:",
+      "o": [
+        "São mensurados pelo menor valor entre custo e valor realizável líquido.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Regra contábil prudente."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ativo imobilizado:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Abrange bens tangíveis usados nas atividades.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Exemplo: equipamentos."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ativo intangível:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "É ativo não monetário identificável sem substância física.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Exemplo: software."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre VPA:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Aumenta a situação patrimonial líquida no setor público.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Variação patrimonial aumentativa."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre VPD:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Reduz a situação patrimonial líquida no setor público.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Variação patrimonial diminutiva."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre balanço orçamentário:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Evidencia receitas e despesas previstas e executadas.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Demonstra execução orçamentária."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre MCASP:",
+      "o": [
+        "Padroniza procedimentos contábeis aplicados ao setor público.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Manual essencial para contabilidade pública."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre NBC TSP:",
+      "o": [
+        "Orienta normas brasileiras de contabilidade aplicadas ao setor público.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Normas técnicas do setor público."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre dívida ativa:",
+      "o": [
+        "É crédito público inscrito após apuração de certeza e liquidez.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "Pode ser tributária ou não tributária."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre notas explicativas:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Complementam informações das demonstrações contábeis.",
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 1,
+      "comentario": "Aumentam transparência."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre consolidação contábil:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Agrega informações eliminando duplicidades relevantes.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Apresenta visão consolidada."
+    }
+  ],
+  "Módulo 8: Auditoria": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auditoria:",
+      "o": [
+        "Obtém evidências e avalia informações segundo critérios aplicáveis.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Atividade técnica de avaliação."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre planejamento:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Define objetivos, riscos, materialidade e procedimentos.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Etapa essencial."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre risco de auditoria:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "É risco de conclusão inadequada sobre objeto relevante.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 1,
+      "comentario": "Risco central do trabalho."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre materialidade:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "É relevância capaz de influenciar decisões.",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 2,
+      "comentario": "Pode ser quantitativa ou qualitativa."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre evidência:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Deve ser suficiente e apropriada.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Quantidade e qualidade importam."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre teste de controle:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Avalia efetividade operacional dos controles internos."
+      ],
+      "c": 4,
+      "comentario": "Verifica se o controle funciona."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre procedimento substantivo:",
+      "o": [
+        "Busca detectar distorções relevantes diretamente.",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "Testa saldos e transações."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre amostragem:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Permite concluir sobre população com base em itens selecionados.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 2,
+      "comentario": "Usada quando não se examina 100%."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre controle interno:",
+      "o": [
+        "Apoia confiabilidade, conformidade e eficiência.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "Ambiente de controle."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre independência:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Exige imparcialidade e ausência de conflito de interesses.",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Garante credibilidade."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre papéis de trabalho:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Documentam procedimentos, evidências e conclusões.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "Permitem revisão."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre achado de auditoria:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Deve indicar critério, condição, causa, efeito e recomendação.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "Estrutura lógica."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auditoria operacional:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "Avalia economicidade, eficiência, eficácia e efetividade.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 2,
+      "comentario": "Foco em desempenho."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auditoria de conformidade:",
+      "o": [
+        "Verifica aderência a leis e normas.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 0,
+      "comentario": "Foco em critérios legais."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre confirmação externa:",
+      "o": [
+        "É evidência obtida diretamente de terceiro independente.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Pode ser altamente confiável."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ceticismo profissional:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Exige mente questionadora e avaliação crítica das evidências.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 3,
+      "comentario": "Evita confiança cega."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre risco inerente:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "dispensa previsão legal e controle institucional",
+        "É susceptibilidade a distorção antes de controles.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 2,
+      "comentario": "Decorre da natureza do objeto."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre risco de controle:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "É risco de controles não prevenirem ou detectarem distorções.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Ligado ao sistema interno."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre risco de detecção:",
+      "o": [
+        "É risco de procedimentos do auditor não detectarem distorção relevante.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 0,
+      "comentario": "Depende dos testes de auditoria."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre relatório de auditoria:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Deve apresentar conclusão fundamentada em evidências.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "Produto final técnico."
+    }
+  ],
+  "Módulo 9: Direito Tributário Nacional": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre conceito de tributo:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "É prestação pecuniária compulsória, instituída em lei e que não constitui sanção de ato ilícito.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 3,
+      "comentario": "Conceito do CTN."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre imposto:",
+      "o": [
+        "Não depende de atividade estatal específica relativa ao contribuinte.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "Tributo não vinculado."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre taxa:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Decorre de poder de polícia ou serviço público específico e divisível."
+      ],
+      "c": 4,
+      "comentario": "Tributo vinculado."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre contribuição de melhoria:",
+      "o": [
+        "Decorre de valorização imobiliária por obra pública.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 0,
+      "comentario": "Tributo vinculado à obra."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre competência tributária:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É poder constitucional de instituir tributos.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 1,
+      "comentario": "Não se delega."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre capacidade tributária ativa:",
+      "o": [
+        "É aptidão administrativa para arrecadar e fiscalizar.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 0,
+      "comentario": "Pode ser delegada."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre obrigação principal:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Surge com o fato gerador e envolve pagamento de tributo ou penalidade.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "Objeto pecuniário."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre obrigação acessória:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Envolve deveres instrumentais de fazer ou não fazer.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Exemplo: declarar e escriturar."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lançamento:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Constitui o crédito tributário.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Procedimento administrativo vinculado."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lançamento de ofício:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "É realizado diretamente pela autoridade administrativa."
+      ],
+      "c": 4,
+      "comentario": "Comum em auto de infração."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre lançamento por homologação:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Há antecipação do pagamento pelo sujeito passivo.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 3,
+      "comentario": "Fisco homologa posteriormente."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre suspensão da exigibilidade:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Inclui moratória, depósito integral, recursos, liminar, tutela e parcelamento."
+      ],
+      "c": 4,
+      "comentario": "Art. 151 do CTN."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre extinção do crédito:",
+      "o": [
+        "Pode ocorrer por pagamento, compensação, prescrição ou decadência, entre outras hipóteses.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 0,
+      "comentario": "Art. 156 do CTN."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre exclusão do crédito:",
+      "o": [
+        "Compreende isenção e anistia.",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Art. 175 do CTN."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre decadência:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Atinge o direito de constituir o crédito tributário.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "Prazo para lançar."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre prescrição:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Atinge a pretensão de cobrar judicialmente crédito constituído."
+      ],
+      "c": 4,
+      "comentario": "Prazo para executar."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre imunidade:",
+      "o": [
+        "É limitação constitucional ao poder de tributar.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 0,
+      "comentario": "Não é mero benefício legal."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre isenção:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "É dispensa legal do tributo devido.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 2,
+      "comentario": "Exclusão do crédito."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre responsabilidade tributária:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Pode atribuir a terceiro o dever de pagar tributo nas hipóteses legais.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Depende de lei."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre administração tributária:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Envolve fiscalização, arrecadação, lançamento e controle.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Núcleo da atividade fiscal."
+    }
+  ],
+  "Módulo 10: Legislação Tributária Estadual do Ceará": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ICMS:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional",
+        "É imposto de competência dos estados e do distrito federal."
+      ],
+      "c": 4,
+      "comentario": "Tributo central da SEFAZ estadual."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre fato gerador do ICMS:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Envolve circulação de mercadorias e prestações de transporte interestadual/intermunicipal e comunicação.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Base constitucional do imposto."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre contribuinte do ICMS:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É quem pratica operação tributada com habitualidade ou volume comercial."
+      ],
+      "c": 4,
+      "comentario": "Conceito operacional."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre substituição tributária:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Atribui a terceiro responsabilidade pelo recolhimento do imposto.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "Muito cobrada em fiscalização."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre DIFAL:",
+      "o": [
+        "Relaciona-se ao diferencial de alíquotas em operações interestaduais.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "Tema relevante para ICMS."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre documento fiscal eletrônico:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Registra operação ou prestação e permite controle fiscal.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 2,
+      "comentario": "Exemplo: NF-e."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre escrituração fiscal:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Formaliza registros de operações, créditos e débitos."
+      ],
+      "c": 4,
+      "comentario": "Obrigação acessória essencial."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre base de cálculo do ICMS:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Corresponde, em regra, ao valor da operação ou prestação.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Há regras específicas."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre alíquota interna:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Aplica-se em operações dentro do estado.",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 3,
+      "comentario": "Alíquota do próprio ente."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre alíquota interestadual:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Aplica-se em operações entre estados.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Definida no sistema nacional."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre fiscalização estadual:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Pode exigir documentos, livros, arquivos digitais e informações fiscais."
+      ],
+      "c": 4,
+      "comentario": "Respeitados limites legais."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auto de infração:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Formaliza exigência tributária e penalidade."
+      ],
+      "c": 4,
+      "comentario": "Instrumento de lançamento de ofício."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre processo administrativo tributário:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Assegura contraditório e ampla defesa."
+      ],
+      "c": 4,
+      "comentario": "Garantia do contribuinte."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre penalidade tributária:",
+      "o": [
+        "Deve observar legalidade e tipicidade.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 0,
+      "comentario": "Sanção depende de previsão legal."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre inscrição estadual:",
+      "o": [
+        "Identifica o contribuinte perante o fisco estadual.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Cadastro fiscal."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre dívida ativa estadual:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Decorre de crédito inscrito após apuração regular.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 3,
+      "comentario": "Permite cobrança judicial."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre benefício fiscal:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Exige fundamento legal e observância das regras aplicáveis.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 3,
+      "comentario": "Especialmente sensível em ICMS."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre não cumulatividade:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Permite compensar imposto devido com créditos admitidos.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Evita efeito cascata."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre crédito fiscal:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Deve obedecer à documentação e aos limites legais.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 2,
+      "comentario": "Apropriação depende de requisitos."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre arrecadação estadual:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Depende de fiscalização, conformidade e controle de obrigações principais e acessórias."
+      ],
+      "c": 4,
+      "comentario": "Atividade central da SEFAZ."
+    }
+  ],
+  "Módulo 11: Reforma Tributária, IBS, CBS e LC 214/2025": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre reforma tributária:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Busca simplificar a tributação sobre consumo.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Objetivo central do novo modelo."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre IVA dual:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Combina cbs federal e ibs subnacional.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 2,
+      "comentario": "Modelo de dois níveis."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre CBS:",
+      "o": [
+        "É contribuição federal sobre bens e serviços.",
+        "dispensa previsão legal e controle institucional",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Componente federal."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre IBS:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "É imposto compartilhado por estados, distrito federal e municípios.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Componente subnacional."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre não cumulatividade ampla:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Pretende reduzir tributação em cascata por meio de créditos.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Elemento essencial do IVA."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre princípio do destino:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Direciona arrecadação ao local de consumo.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 3,
+      "comentario": "Mudança federativa relevante."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre imposto seletivo:",
+      "o": [
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Desestimula bens e serviços prejudiciais à saúde ou ao meio ambiente.",
+        "dispensa previsão legal e controle institucional",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Tributo extrafiscal."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre cashback:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Devolve parte do tributo a grupos específicos para reduzir regressividade.",
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Mecanismo social."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre split payment:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "dispensa previsão legal e controle institucional",
+        "Segrega automaticamente a parcela tributária no pagamento."
+      ],
+      "c": 4,
+      "comentario": "Ferramenta de controle."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Comitê Gestor do IBS:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Relaciona-se à administração compartilhada do imposto subnacional."
+      ],
+      "c": 4,
+      "comentario": "Governança do IBS."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre alíquota de referência:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Serve para calibrar arrecadação no novo sistema."
+      ],
+      "c": 4,
+      "comentario": "Parâmetro técnico."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre regimes específicos:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Existem para setores com peculiaridades econômicas ou sociais.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 2,
+      "comentario": "Tratamentos diferenciados."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre transição:",
+      "o": [
+        "Exige convivência temporária de regras antigas e novas.",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 0,
+      "comentario": "Ponto crítico para o Fisco."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre neutralidade:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Busca reduzir distorções nas decisões econômicas.",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 3,
+      "comentario": "Princípio de eficiência."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre exportações:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Tendem a ser desoneradas na lógica de tributação no destino.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Preserva competitividade."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre importações:",
+      "o": [
+        "São tributadas para manter isonomia com produção nacional.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 0,
+      "comentario": "Evita vantagem artificial."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre créditos no IVA:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "São essenciais para evitar cumulatividade.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 1,
+      "comentario": "Mecanismo estrutural."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre obrigações acessórias na reforma:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Devem ser adaptadas aos novos tributos e sistemas.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Impacta fiscalização."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre LC 214/2025:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Regulamenta aspectos centrais do novo sistema de consumo."
+      ],
+      "c": 4,
+      "comentario": "Tema atualizado e de alto valor."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auditor fiscal na transição:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "Deve dominar regimes antigos e novos para fiscalizar corretamente.",
+        "depende sempre de autorização verbal do superior hierárquico"
+      ],
+      "c": 3,
+      "comentario": "Diferencial competitivo."
+    }
+  ],
+  "Módulo 12: Simulado Final FCC SEFAZ CE": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre foco FCC:",
+      "o": [
+        "Questões costumam exigir leitura técnica, precisão conceitual e atenção a exceções.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 0,
+      "comentario": "Treino deve simular o estilo da banca."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre peso das específicas:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "As matérias específicas tendem a decidir a classificação em concurso fiscal.",
+        "dispensa previsão legal e controle institucional",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 2,
+      "comentario": "Prioridade de estudo."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre tributário aplicado:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Lançamento, crédito tributário e fiscalização são centrais para auditor-fiscal.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Núcleo do cargo."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre ICMS prático:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Documentos fiscais, créditos, débitos e autos de infração exigem domínio operacional.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "substitui integralmente a Constituição Federal em qualquer hipótese"
+      ],
+      "c": 2,
+      "comentario": "Realidade de SEFAZ."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre contabilidade:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Demonstrações, patrimônio e reconhecimento contábil aparecem em provas fiscais.",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Matéria decisiva."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre auditoria:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Riscos, evidências e controles internos são temas recorrentes.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Conteúdo técnico."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre finanças públicas:",
+      "o": [
+        "Ppa, ldo, loa e lrf conectam orçamento e responsabilidade fiscal.",
+        "dispensa previsão legal e controle institucional",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 0,
+      "comentario": "Base institucional."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre economia:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Tributação afeta preços, eficiência, distribuição e arrecadação.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 2,
+      "comentario": "Visão analítica."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre constitucional:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Limitações ao poder de tributar protegem o contribuinte e organizam competências.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional"
+      ],
+      "c": 1,
+      "comentario": "Assunto recorrente."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre administrativo:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "Atos, poderes, licitação, responsabilidade e controle estruturam a atuação estatal.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Base de legalidade."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre governança:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Riscos, integridade e accountability reforçam a boa gestão fazendária."
+      ],
+      "c": 4,
+      "comentario": "Tendência moderna."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre reforma tributária:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "dispensa previsão legal e controle institucional",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Ibs e cbs exigem atualização do candidato.",
+        "é matéria irrelevante para concursos fiscais estaduais"
+      ],
+      "c": 3,
+      "comentario": "Diferencial do produto."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre discursiva:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Resposta deve ser estruturada, técnica e aplicada ao caso.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 1,
+      "comentario": "Não basta decorar conceito."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre processo tributário:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Contraditório, ampla defesa e motivação sustentam a validade da cobrança.",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Garantia administrativa."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre dívida ativa:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "É etapa posterior à constituição e inadimplemento do crédito."
+      ],
+      "c": 4,
+      "comentario": "Ciclo de cobrança."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre não cumulatividade:",
+      "o": [
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "Evita cascata e exige controle correto de créditos.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Tema de ICMS e reforma."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre capacidade contributiva:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Orienta justiça fiscal quando aplicável."
+      ],
+      "c": 4,
+      "comentario": "Princípio tributário."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre legalidade tributária:",
+      "o": [
+        "dispensa previsão legal e controle institucional",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Exige lei para instituir ou majorar tributos."
+      ],
+      "c": 4,
+      "comentario": "Cláusula essencial."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre fiscalização digital:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "Cruzamento de dados e documentos eletrônicos ampliam controle fiscal."
+      ],
+      "c": 4,
+      "comentario": "Realidade atual."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre estratégia de prova:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Dominar específicas com treino por questões aumenta ganho de pontuação.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 1,
+      "comentario": "Treino direcionado."
+    }
+  ],
+  "Módulo 13: Constituição do Estado do Ceará": [
+    {
+      "q": "(01) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre autonomia estadual:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "O ceará organiza-se por constituição própria, respeitada a constituição federal.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Autonomia não é soberania."
+    },
+    {
+      "q": "(02) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre supremacia da Constituição Federal:",
+      "o": [
+        "A constituição estadual deve harmonizar-se com a constituição federal.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Hierarquia constitucional."
+    },
+    {
+      "q": "(03) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre organização do Estado:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "O ceará integra a federação brasileira com autonomia política e administrativa.",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 1,
+      "comentario": "Unidade federada."
+    },
+    {
+      "q": "(04) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre autonomia municipal:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "Municípios possuem lei orgânica, autogoverno e administração de interesse local."
+      ],
+      "c": 4,
+      "comentario": "Autonomia local."
+    },
+    {
+      "q": "(05) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre separação de poderes:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "Executivo, legislativo e judiciário são independentes e harmônicos.",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 1,
+      "comentario": "Modelo clássico."
+    },
+    {
+      "q": "(06) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Assembleia Legislativa:",
+      "o": [
+        "Exerce o poder legislativo estadual.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 0,
+      "comentario": "Representação estadual."
+    },
+    {
+      "q": "(07) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Governador:",
+      "o": [
+        "Exerce a chefia do poder executivo estadual.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 0,
+      "comentario": "Direção superior da Administração."
+    },
+    {
+      "q": "(08) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Secretários de Estado:",
+      "o": [
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "Auxiliam diretamente o governador.",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Agentes políticos auxiliares."
+    },
+    {
+      "q": "(09) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Administração Pública estadual:",
+      "o": [
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Deve observar legalidade, impessoalidade, moralidade, publicidade e eficiência.",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Princípios constitucionais."
+    },
+    {
+      "q": "(10) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre servidores públicos estaduais:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Ingresso em cargo efetivo exige concurso público, em regra.",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 3,
+      "comentario": "Regra constitucional."
+    },
+    {
+      "q": "(11) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre estabilidade:",
+      "o": [
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "Pressupõe cargo efetivo, tempo constitucional e avaliação especial.",
+        "dispensa previsão legal e controle institucional",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "decorre apenas da vontade pessoal da autoridade administrativa"
+      ],
+      "c": 1,
+      "comentario": "Proteção do servidor efetivo."
+    },
+    {
+      "q": "(12) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre criação de cargos:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Depende de lei e observância da iniciativa competente.",
+        "só se aplica ao setor privado, sem impacto na Administração Pública"
+      ],
+      "c": 3,
+      "comentario": "Reserva legal."
+    },
+    {
+      "q": "(13) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre Tribunal de Contas:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "dispensa previsão legal e controle institucional",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Auxilia o controle externo contábil, financeiro, orçamentário, operacional e patrimonial."
+      ],
+      "c": 4,
+      "comentario": "Fiscalização pública."
+    },
+    {
+      "q": "(14) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre prestação de contas:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "Quem administra recursos públicos deve prestar contas.",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "autoriza atuação informal sem registro ou responsabilidade"
+      ],
+      "c": 2,
+      "comentario": "Princípio republicano."
+    },
+    {
+      "q": "(15) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre competência tributária estadual:",
+      "o": [
+        "Deve respeitar constituição federal, constituição estadual e normas gerais.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "tem aplicação exclusiva em processos judiciais penais"
+      ],
+      "c": 0,
+      "comentario": "Limites ao poder de tributar."
+    },
+    {
+      "q": "(16) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre organização orçamentária:",
+      "o": [
+        "é matéria irrelevante para concursos fiscais estaduais",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "tem aplicação exclusiva em processos judiciais penais",
+        "Envolve ppa, ldo e loa."
+      ],
+      "c": 4,
+      "comentario": "Planejamento financeiro estadual."
+    },
+    {
+      "q": "(17) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre publicidade dos atos:",
+      "o": [
+        "tem aplicação exclusiva em processos judiciais penais",
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "Garante transparência e controle social."
+      ],
+      "c": 4,
+      "comentario": "Não autoriza promoção pessoal."
+    },
+    {
+      "q": "(18) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre controle da Administração:",
+      "o": [
+        "Busca legalidade, legitimidade, economicidade e proteção do patrimônio público.",
+        "decorre apenas da vontade pessoal da autoridade administrativa",
+        "dispensa previsão legal e controle institucional",
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória"
+      ],
+      "c": 0,
+      "comentario": "Controle institucional."
+    },
+    {
+      "q": "(19) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre finanças estaduais:",
+      "o": [
+        "elimina a necessidade de motivação, transparência e fiscalização",
+        "substitui integralmente a Constituição Federal em qualquer hipótese",
+        "permite afastar direitos do contribuinte por conveniência arrecadatória",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "São estruturadas por normas constitucionais e orçamentárias."
+      ],
+      "c": 4,
+      "comentario": "Relevante para SEFAZ."
+    },
+    {
+      "q": "(20) No contexto da SEFAZ CE 2026 e do estilo FCC, assinale a alternativa correta sobre relevância para SEFAZ:",
+      "o": [
+        "só se aplica ao setor privado, sem impacto na Administração Pública",
+        "depende sempre de autorização verbal do superior hierárquico",
+        "A constituição estadual conecta o cargo à estrutura política, administrativa e financeira do ceará.",
+        "autoriza atuação informal sem registro ou responsabilidade",
+        "elimina a necessidade de motivação, transparência e fiscalização"
+      ],
+      "c": 2,
+      "comentario": "Diferencial local."
+    }
+  ]
+};
+const discursivas = [
+  {
+    "titulo": "Questão Dissertativa Modelo",
+    "tema": "Explique a importância da não cumulatividade na tributação sobre consumo e relacione o tema com ICMS, IBS e CBS.",
+    "espelho": "Resposta forte: conceito de não cumulatividade, compensação de créditos, redução de cascata, neutralidade, ICMS atual e transição para IBS/CBS."
+  },
+  {
+    "titulo": "Estudo de Caso 1 — Fiscalização ICMS",
+    "tema": "Empresa varejista apresenta divergência entre NF-e, escrituração e valores declarados. Indique providências fiscais e garantias do contribuinte.",
+    "espelho": "Resposta forte: cruzamento de dados, intimação, análise documental, auto de infração se cabível, lançamento de ofício, contraditório, ampla defesa e motivação."
+  },
+  {
+    "titulo": "Estudo de Caso 2 — Crédito Tributário",
+    "tema": "Contribuinte impugna auto de infração alegando decadência e erro de base de cálculo. Estruture a análise da autoridade julgadora.",
+    "espelho": "Resposta forte: fato gerador, prazo decadencial, lançamento, base de cálculo, provas, motivação, decisão no PAT e manutenção/revisão/cancelamento do crédito."
+  }
+];
+let moduloAtual="", questoesAtual=[], indiceQuestao=0, acertos=0;
+const screenStart=document.getElementById("screen-start"), screenQuiz=document.getElementById("screen-quiz"), screenResult=document.getElementById("screen-result"), screenDisc=document.getElementById("screen-disc"), menuGrid=document.getElementById("menu-grid"), materiaTitulo=document.getElementById("materia-titulo"), contadorQuestao=document.getElementById("contador-questao"), questionText=document.getElementById("question-text"), optionsContainer=document.getElementById("options-container"), commentBox=document.getElementById("comment-box"), commentText=document.getElementById("comment-text"), btnNext=document.getElementById("btn-next"), scoreDisplay=document.getElementById("score-display"), audioBg=document.getElementById("audio-bg"), audioCorrect=document.getElementById("audio-correct"), audioWrong=document.getElementById("audio-wrong");
+function trocarTela(telaAtiva){[screenStart,screenQuiz,screenResult,screenDisc].forEach(t=>t.classList.remove("active"));telaAtiva.classList.add("active");window.scrollTo(0,0)}
+function montarMenu(){menuGrid.innerHTML="";Object.keys(bancoLocal).forEach((nome,idx)=>{const btn=document.createElement("button");btn.className="btn";btn.onclick=()=>iniciarQuiz(nome);btn.innerHTML=`<span>${idx+1}. ${nome.replace(/^Módulo \d+: /,"")}<small>20 questões comentadas no estilo FCC</small></span><span>▶</span>`;menuGrid.appendChild(btn);});const disc=document.createElement("button");disc.className="btn disc-btn";disc.onclick=abrirDiscursiva;disc.innerHTML=`<span>Treino Discursivo SEFAZ CE<small>1 questão dissertativa + 2 estudos de caso com espelho</small></span><span>✍️</span>`;menuGrid.appendChild(disc);}
+function iniciarQuiz(modulo){moduloAtual=modulo;questoesAtual=bancoLocal[modulo]||[];indiceQuestao=0;acertos=0;materiaTitulo.textContent=moduloAtual;trocarTela(screenQuiz);mostrarQuestao();if(audioBg){audioBg.volume=.12;audioBg.play().catch(()=>{});}}
+function mostrarQuestao(){const questao=questoesAtual[indiceQuestao];contadorQuestao.textContent=`${indiceQuestao+1}/${questoesAtual.length}`;questionText.textContent=questao.q;optionsContainer.innerHTML="";commentBox.style.display="none";btnNext.style.display="none";questao.o.forEach((opcao,index)=>{const botao=document.createElement("button");botao.className="btn option-btn";botao.innerHTML=`<strong>${String.fromCharCode(65+index)})</strong>&nbsp; ${opcao}`;botao.onclick=()=>responder(index);optionsContainer.appendChild(botao);});}
+function responder(indiceSelecionado){const questao=questoesAtual[indiceQuestao];const botoes=optionsContainer.querySelectorAll("button");botoes.forEach((btn,i)=>{btn.disabled=true;if(i===questao.c)btn.classList.add("correct");if(i===indiceSelecionado&&i!==questao.c)btn.classList.add("wrong");});if(indiceSelecionado===questao.c){acertos++;if(audioCorrect){audioCorrect.currentTime=0;audioCorrect.play().catch(()=>{});}}else{if(audioWrong){audioWrong.currentTime=0;audioWrong.play().catch(()=>{});}}commentText.textContent=questao.comentario;commentBox.style.display="block";btnNext.style.display="block";}
+function proximaQuestao(){indiceQuestao++;if(indiceQuestao<questoesAtual.length)mostrarQuestao();else finalizarModulo();}
+function finalizarModulo(){scoreDisplay.textContent=`${acertos}/${questoesAtual.length}`;trocarTela(screenResult);}
+function voltarInicio(){if(audioBg){audioBg.pause();audioBg.currentTime=0;}moduloAtual="";questoesAtual=[];indiceQuestao=0;acertos=0;trocarTela(screenStart);}
+function abrirDiscursiva(){const lista=document.getElementById("disc-list");lista.innerHTML="";discursivas.forEach(item=>{const div=document.createElement("div");div.className="disc-item";div.innerHTML=`<h3>${item.titulo}</h3><p><strong>Tema:</strong> ${item.tema}</p><p><strong>Espelho de correção:</strong> ${item.espelho}</p>`;lista.appendChild(div);});trocarTela(screenDisc);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")voltarInicio();});
+montarMenu();
+</script>
+</body>
+</html>

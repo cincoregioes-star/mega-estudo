@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3b0f1f" />
+  <title>Gabarito Max - TJ CE 2026 Gratuito</title>
+  <style>
+    :root {
+      --max-dark: #120814;
+      --max-panel: #26101d;
+      --max-panel-2: #3b0f1f;
+      --max-accent: #f5c542;
+      --max-accent-2: #c79b2b;
+      --max-text: #ffffff;
+      --max-gray: #d9cfe0;
+      --max-correct: #00e676;
+      --max-wrong: #ff1744;
+      --max-border: rgba(245,197,66,.34);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    html, body { background: radial-gradient(circle at top, #3b0f1f 0%, #120814 58%, #08040a 100%); color: var(--max-text); min-height: 100vh; width: 100%; }
+    body { display: flex; justify-content: center; }
+    .app-container { width: 100%; max-width: 860px; display: flex; flex-direction: column; align-items: center; padding-bottom: 24px; }
+    header { width: 100%; text-align: center; padding: 24px 14px 15px; border-bottom: 4px solid var(--max-accent); background: linear-gradient(135deg, #210a16, #4b1227); box-shadow: 0 4px 20px rgba(245,197,66,0.18); z-index: 10; }
+    .logo-text { font-size: 2.05rem; font-weight: 950; color: #fff; margin-bottom: 8px; letter-spacing: 1.5px; text-transform: uppercase; font-style: italic; }
+    .logo-text span { color: var(--max-accent); }
+    header p.sub-title { font-size: .95rem; color: var(--max-accent); text-transform: uppercase; letter-spacing: .8px; font-weight: 800; margin-bottom: 10px; }
+    .badge-gratuito { background: rgba(0,0,0,.22); padding: 7px 12px; border-radius: 20px; display: inline-block; border: 1px solid var(--max-accent); }
+    .badge-gratuito span { color: var(--max-text); font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
+    .screen { display: none; width: 100%; padding: 18px 14px; flex-direction: column; align-items: center; }
+    .screen.active { display: flex; animation: fadeIn .28s ease; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+    #screen-start h3 { margin: 10px 0 14px; font-size: 1rem; text-align:center; font-weight:700; color:#fff; }
+    .info-box { width:100%; background: rgba(0,0,0,.23); border:1px solid var(--max-border); border-left:5px solid var(--max-accent); border-radius:10px; padding:14px; margin-bottom:14px; line-height:1.45; color:#f3edf7; font-size:.92rem; }
+    .menu-grid { display:grid; grid-template-columns: 1fr; gap:10px; width:100%; }
+    .btn { width:100%; padding:15px; border:2px solid rgba(245,197,66,.18); background: linear-gradient(135deg, var(--max-panel), var(--max-panel-2)); color:var(--max-text); border-radius:9px; font-size:.93rem; font-weight:800; cursor:pointer; transition:.22s; text-transform:uppercase; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 12px rgba(0,0,0,.28); }
+    .btn:hover:not(:disabled) { border-color: var(--max-accent); color: var(--max-accent); transform: translateY(-1px); }
+    .btn:disabled { opacity:.86; cursor:not-allowed; }
+    .btn.correct { background: var(--max-correct)!important; color:#000!important; border-color:var(--max-correct)!important; }
+    .btn.wrong { background: var(--max-wrong)!important; color:#fff!important; border-color:var(--max-wrong)!important; }
+    #question-text { font-size:1.05rem; text-align:justify; margin-bottom:14px; padding:15px; background:rgba(0,0,0,.23); border-radius:9px; width:100%; line-height:1.45; border-left:4px solid var(--max-accent); font-weight:700; }
+    .status-bar { width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:.88rem; color:var(--max-gray); font-weight:800; text-transform:uppercase; border-bottom:2px solid rgba(245,197,66,.22); padding-bottom:8px; gap:10px; }
+    #options-container { width:100%; display:flex; flex-direction:column; gap:10px; }
+    .option-btn { justify-content:flex-start; text-align:left; line-height:1.35; padding:12px 14px; font-size:.91rem; text-transform:none; font-weight:600; }
+    #comment-box { display:none; width:100%; padding:14px; margin-top:14px; background:#100710; border-left:5px solid var(--max-accent); border-radius:6px; text-align:justify; }
+    #comment-box h4 { color:var(--max-accent); margin-bottom:8px; font-size:.9rem; text-transform:uppercase; letter-spacing:.8px; }
+    #comment-box p { font-size:.92rem; color:#f0edf2; line-height:1.45; }
+    .btn-acao { background:var(--max-accent); color:#000; border:none; padding:14px; border-radius:8px; font-weight:900; margin-top:16px; width:100%; cursor:pointer; text-transform:uppercase; letter-spacing:.7px; transition:.22s; display:none; font-size:.98rem; }
+    .btn-acao:hover { background:#ffd966; box-shadow:0 0 18px rgba(245,197,66,.3); }
+    .btn-voltar { background:transparent; border:2px solid rgba(255,255,255,.58); color:var(--max-gray); margin-top:12px; padding:12px; border-radius:8px; width:100%; cursor:pointer; text-transform:uppercase; font-weight:800; transition:.22s; }
+    .btn-voltar:hover { background:#3b0f1f; color:#fff; border-color:#fff; }
+    .result-card { width:100%; background:linear-gradient(135deg, var(--max-panel), var(--max-panel-2)); border:1px solid var(--max-border); border-radius:14px; padding:24px 18px; text-align:center; box-shadow:0 8px 28px rgba(0,0,0,.3); }
+    .result-card h2 { font-size:1.7rem; margin-bottom:10px; }
+    .result-score { font-size:4rem; font-weight:950; color:var(--max-accent); margin-bottom:6px; }
+    .result-desc { color:var(--max-gray); margin-bottom:16px; text-transform:uppercase; font-weight:800; font-size:.9rem; }
+    .diagnostico { margin-top:14px; padding:14px; background:rgba(0,0,0,.24); border-radius:10px; border:1px solid rgba(255,255,255,.13); text-align:left; line-height:1.45; }
+    .diagnostico b { color:var(--max-accent); }
+    @media(max-width:600px){
+      header{padding:15px 8px 10px} .logo-text{font-size:1.55rem} header p.sub-title{font-size:.76rem} .badge-gratuito span{font-size:.68rem}
+      .screen{padding:10px} #question-text{font-size:.94rem; padding:12px} .status-bar{font-size:.77rem} .btn{padding:12px 10px; font-size:.8rem}
+      .option-btn{font-size:.82rem} .result-score{font-size:3.15rem}
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <header>
+    <div class="logo-text">GABARITO <span>MAX</span></div>
+    <p class="sub-title">TJ CE 2026 Gratuito | Técnico Judiciário - Área Judiciária</p>
+    <div class="badge-gratuito"><span>8 módulos completos | 160 questões inéditas comentadas | Estilo FCC | Acesso Gratuito</span></div>
+  </header>
+
+  <div id="screen-start" class="screen active">
+    <div class="info-box">
+      <strong>Treino Gratuito TJ CE 2026:</strong> banco montado com foco no edital, padrão FCC e realidade do candidato do interior: pouco tempo, necessidade de treino direto, comentários objetivos e revisão por matéria. <br><strong>Acesso 100% gratuito no portal MEGA ESTUDO.</strong>
+    </div>
+    <h3>Escolha um módulo para começar:</h3>
+    <div class="menu-grid" id="menu-grid"></div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="status-bar">
+      <span id="materia-titulo">Módulo</span>
+      <span id="contador-questao">1/20</span>
+    </div>
+    <div id="question-text">Carregando pergunta...</div>
+    <div id="options-container"></div>
+    <div id="comment-box">
+      <h4>Comentário do Professor:</h4>
+      <p id="comment-text"></p>
+    </div>
+    <button id="btn-next" class="btn-acao" onclick="proximaQuestao()">Próxima Questão ➔</button>
+    <button class="btn-voltar" onclick="voltarInicio()">🔙 Retornar ao menu</button>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <div class="result-card">
+      <h2>Módulo concluído</h2>
+      <div id="score-display" class="result-score">0/20</div>
+      <p class="result-desc">Desempenho no módulo gratuito</p>
+      <div class="diagnostico" id="diagnostico-final"></div>
+      <button class="btn-acao" style="display:block" onclick="refazerModulo()">Refazer este módulo</button>
+      <button class="btn-voltar" onclick="voltarInicio()">🔙 Voltar ao menu</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio-bg" loop src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=tension-103701.mp3"></audio>
+<audio id="audio-correct" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=success-1-6297.mp3"></audio>
+<audio id="audio-wrong" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3?filename=error-126627.mp3"></audio>
+
+<script>
+  const bancoLocal = {
+"1. Língua Portuguesa — FCC/TJ CE": [
+{q:"Na frase “O servidor encaminhou o processo à secretaria competente”, o emprego da crase está correto porque:", o:["o termo posterior é masculino e exige artigo.", "há fusão da preposição exigida pelo verbo com artigo feminino.", "todo termo ligado a processo exige crase.", "a palavra secretaria está no plural.", "a crase é obrigatória antes de qualquer substantivo."], c:1, comentario:"O verbo encaminhar, no sentido de remeter algo a alguém/algum setor, exige a preposição 'a'; 'secretaria' admite artigo feminino: a + a = à."},
+{q:"Assinale a alternativa em que a concordância verbal está correta.", o:["Houveram muitos recursos contra o edital.", "Fazem três meses desde a publicação.", "Existem candidatos de várias comarcas.", "Deve haverem provas discursivas.", "Tratam-se de normas administrativas."], c:2, comentario:"O verbo 'existir' concorda com o sujeito plural: 'candidatos'. 'Haver' com sentido de existir e 'fazer' indicando tempo são impessoais."},
+{q:"A palavra “judiciário” recebe acento gráfico pela mesma regra de:", o:["café", "câmara", "necessário", "juiz", "país"], c:2, comentario:"'Judiciário' e 'necessário' são paroxítonas terminadas em ditongo crescente, regra cobrada com frequência em provas da FCC."},
+{q:"Em “Embora o prazo fosse curto, os candidatos mantiveram o ritmo de estudos”, a oração iniciada por “Embora” expressa ideia de:", o:["causa", "condição", "concessão", "finalidade", "comparação"], c:2, comentario:"'Embora' introduz oração concessiva: apresenta uma ideia contrária à expectativa, sem impedir a ocorrência do fato principal."},
+{q:"Assinale a frase em que a pontuação está adequada.", o:["O candidato que estudou com antecedência, obteve bom resultado.", "O candidato, que estudou com antecedência obteve, bom resultado.", "O candidato que estudou com antecedência obteve bom resultado.", "O candidato que estudou, com antecedência obteve bom resultado.", "O candidato, que estudou, com antecedência obteve bom resultado."], c:2, comentario:"Não se separa sujeito de verbo por vírgula. A oração restritiva 'que estudou com antecedência' integra o sujeito."},
+{q:"No trecho “A medida foi adotada pelo Tribunal”, a voz verbal é:", o:["ativa", "passiva analítica", "passiva sintética", "reflexiva", "recíproca"], c:1, comentario:"A estrutura 'foi adotada' + agente da passiva ('pelo Tribunal') caracteriza voz passiva analítica."},
+{q:"Assinale a alternativa em que há regência verbal correta.", o:["O técnico assistiu o magistrado na audiência.", "O candidato obedeceu o edital.", "O servidor informou ao chefe sobre o ocorrido.", "O cidadão visou ao cargo público.", "O analista preferiu estudar do que descansar."], c:3, comentario:"No sentido de desejar/almejar, 'visar' exige preposição 'a': visou ao cargo público."},
+{q:"Em “O edital, publicado em maio, alterou a rotina dos candidatos”, a expressão entre vírgulas tem função de:", o:["vocativo", "aposto explicativo", "adjunto adverbial obrigatório", "objeto direto", "predicativo do sujeito"], c:1, comentario:"A expressão 'publicado em maio' explica o termo 'edital' e aparece isolada por vírgulas."},
+{q:"Assinale a alternativa em que a palavra destacada tem sentido conotativo.", o:["O processo chegou à secretaria.", "A prova terá duração de quatro horas.", "O edital acendeu a esperança dos candidatos.", "O servidor consultou o sistema.", "A inscrição foi confirmada."], c:2, comentario:"'Acendeu a esperança' usa linguagem figurada, não literal."},
+{q:"A forma correta de reescrita, mantendo o sentido, é:", o:["É necessário que os candidato estudem.", "É necessário que os candidatos estudem.", "É necessário os candidatos estudar.", "É necessário que os candidatos estuda.", "É necessários que os candidatos estudem."], c:1, comentario:"O verbo no subjuntivo deve concordar com 'os candidatos': estudem."},
+{q:"Em “Os documentos foram entregues tempestivamente”, o termo “tempestivamente” significa:", o:["fora do prazo", "com atraso justificado", "dentro do prazo adequado", "sem assinatura", "em duplicidade"], c:2, comentario:"No uso jurídico-administrativo, tempestivo é aquilo praticado dentro do prazo."},
+{q:"Assinale a alternativa em que não há erro de ortografia.", o:["excessão", "pretenção", "assessoria", "paralização", "conciência"], c:2, comentario:"A grafia correta é 'assessoria'. As demais formas corretas seriam exceção, pretensão, paralisação e consciência."},
+{q:"No período “O candidato estudou muito, portanto obteve bom desempenho”, o conectivo “portanto” indica:", o:["oposição", "conclusão", "explicação", "alternância", "adição"], c:1, comentario:"'Portanto' é conectivo conclusivo."},
+{q:"Assinale a alternativa em que o pronome está corretamente empregado.", o:["Entre eu e você há diferença.", "Para mim estudar é prioridade.", "Trouxeram o processo para eu analisar.", "Ela entregou o documento para mim assinar.", "Este é um assunto entre eu e o servidor."], c:2, comentario:"Antes de verbo no infinitivo, usa-se pronome reto: 'para eu analisar'."},
+{q:"Em “A banca elaborou questões complexas”, o núcleo do sujeito é:", o:["banca", "elaborou", "questões", "complexas", "A"], c:0, comentario:"O sujeito é 'A banca'; seu núcleo é 'banca'."},
+{q:"Assinale a frase em que há concordância nominal correta.", o:["Seguem anexo as certidões.", "É proibido a entrada.", "As provas seguem anexas ao recurso.", "Muito obrigado, disse a servidora.", "Os candidatos ficaram quite."], c:2, comentario:"'Anexas' concorda com 'provas'. Quando adjetivo, 'anexo' varia em gênero e número."},
+{q:"Em “Não se divulgaram os resultados”, o sujeito é:", o:["indeterminado", "oração sem sujeito", "os resultados", "Não", "se"], c:2, comentario:"Com partícula apassivadora, o verbo concorda com o sujeito paciente: 'os resultados'."},
+{q:"Assinale a alternativa correta quanto ao uso dos porquês.", o:["Não compareceu porque estava doente.", "Não sei o porque da ausência.", "Porque ele faltou?", "Faltou porquê estava doente.", "O motivo porque faltou é claro."], c:0, comentario:"'Porque' junto e sem acento é usado em respostas/explicações."},
+{q:"A expressão “em face de” pode ser substituída, sem prejuízo de sentido, por:", o:["apesar de", "diante de", "longe de", "contra todos", "em vez de"], c:1, comentario:"'Em face de' significa 'diante de', 'perante'."},
+{q:"Em texto oficial, a qualidade que exige clareza, objetividade e ausência de ambiguidades é a:", o:["subjetividade", "impessoalidade", "prolixidade", "coloquialidade", "oralidade"], c:1, comentario:"A redação oficial valoriza impessoalidade, clareza, concisão, formalidade e padronização."}
+],
+
+"2. Raciocínio Lógico-Matemático": [
+{q:"Se todos os técnicos são servidores e alguns servidores atuam em comarcas do interior, é correto concluir necessariamente que:", o:["todos os técnicos atuam no interior.", "alguns técnicos atuam no interior.", "nenhum técnico atua no interior.", "alguns servidores podem não ser técnicos.", "todo servidor é técnico."], c:3, comentario:"Das premissas, sabe-se que técnicos pertencem ao conjunto dos servidores. A existência de servidores no interior não obriga que sejam técnicos."},
+{q:"Uma taxa de inscrição de R$ 100,00 recebeu acréscimo de 8%. O novo valor é:", o:["R$ 108,00", "R$ 92,00", "R$ 180,00", "R$ 100,80", "R$ 118,00"], c:0, comentario:"8% de 100 = 8. Valor final: 108."},
+{q:"Se 4 servidores analisam 48 processos em 6 horas, mantendo o mesmo ritmo, 6 servidores analisam 72 processos em:", o:["4 horas", "5 horas", "6 horas", "7 horas", "8 horas"], c:2, comentario:"A produtividade por servidor por hora é 48/(4×6)=2 processos. Para 72 processos com 6 servidores: 72/(6×2)=6 horas."},
+{q:"A negação de “Todos os candidatos estudaram Direito Administrativo” é:", o:["Nenhum candidato estudou Direito Administrativo.", "Todos não estudaram Direito Administrativo.", "Algum candidato não estudou Direito Administrativo.", "Algum candidato estudou Direito Administrativo.", "Direito Administrativo não foi estudado."], c:2, comentario:"A negação de proposição universal afirmativa é particular negativa: 'Algum não'."},
+{q:"A sequência 2, 5, 11, 23, 47 segue padrão de multiplicar por 2 e somar 1. O próximo termo é:", o:["89", "93", "94", "95", "96"], c:3, comentario:"47×2+1=95."},
+{q:"Em uma turma, as notas foram 6, 7, 7, 8 e 10. A média aritmética é:", o:["7,0", "7,2", "7,4", "7,6", "8,0"], c:3, comentario:"Soma: 38. Média: 38/5 = 7,6."},
+{q:"A mediana dos valores 12, 7, 9, 15 e 10 é:", o:["7", "9", "10", "12", "15"], c:2, comentario:"Ordenando: 7, 9, 10, 12, 15. O valor central é 10."},
+{q:"Se uma prova tem 60 questões e o candidato acertou 75%, ele acertou:", o:["40", "42", "45", "48", "50"], c:2, comentario:"75% de 60 = 45."},
+{q:"A proposição “Se estudo, então aumento minhas chances” é falsa somente quando:", o:["estudo e aumento minhas chances.", "não estudo e aumento minhas chances.", "estudo e não aumento minhas chances.", "não estudo e não aumento minhas chances.", "aumentar chances é impossível."], c:2, comentario:"Condicional P→Q só é falsa quando P é verdadeira e Q é falsa."},
+{q:"Três candidatos chegaram em ordem: Ana antes de Bruno; Carlos depois de Bruno. A ordem é:", o:["Ana, Carlos, Bruno", "Bruno, Ana, Carlos", "Ana, Bruno, Carlos", "Carlos, Bruno, Ana", "Bruno, Carlos, Ana"], c:2, comentario:"Ana vem antes de Bruno, e Carlos vem depois de Bruno: Ana, Bruno, Carlos."},
+{q:"Um desconto de 20% sobre R$ 250,00 corresponde a:", o:["R$ 20,00", "R$ 30,00", "R$ 40,00", "R$ 50,00", "R$ 60,00"], c:3, comentario:"20% de 250 = 50."},
+{q:"Se A é verdadeiro e B é falso, a proposição A e B é:", o:["verdadeira", "falsa", "indeterminada", "equivalente a A", "equivalente a B verdadeiro"], c:1, comentario:"Conjunção só é verdadeira se ambas as proposições forem verdadeiras."},
+{q:"A razão entre 12 e 18, em forma simplificada, é:", o:["2/3", "3/2", "1/3", "4/5", "6/7"], c:0, comentario:"12/18 simplifica por 6: 2/3."},
+{q:"Um servidor percorre 180 km em 3 horas. Sua velocidade média é:", o:["50 km/h", "55 km/h", "60 km/h", "65 km/h", "70 km/h"], c:2, comentario:"Velocidade = distância/tempo = 180/3 = 60 km/h."},
+{q:"A moda dos valores 3, 4, 4, 5, 6, 6, 6, 8 é:", o:["4", "5", "6", "7", "8"], c:2, comentario:"Moda é o valor mais frequente: 6."},
+{q:"A negação de “João é técnico e Maria é analista” é:", o:["João não é técnico e Maria não é analista.", "João não é técnico ou Maria não é analista.", "João é técnico ou Maria é analista.", "Se João é técnico, Maria é analista.", "João é analista e Maria é técnica."], c:1, comentario:"Pela Lei de De Morgan, nega-se 'P e Q' como 'não P ou não Q'."},
+{q:"Em uma tabela, 30 candidatos são homens e 45 são mulheres. O total representa mulheres em percentual de:", o:["50%", "55%", "60%", "65%", "70%"], c:2, comentario:"Total 75. Mulheres: 45/75 = 0,6 = 60%."},
+{q:"Se uma tarefa começou às 13h45 e terminou às 16h10, sua duração foi:", o:["2h15", "2h20", "2h25", "2h30", "3h25"], c:2, comentario:"De 13h45 a 15h45 são 2h; até 16h10, mais 25min: 2h25."},
+{q:"A proposição equivalente a “Se há edital, há estudo” é:", o:["Se não há edital, não há estudo.", "Se não há estudo, não há edital.", "Há edital e não há estudo.", "Há estudo e não há edital.", "Não há edital ou não há estudo."], c:1, comentario:"A condicional P→Q é equivalente à contrapositiva: não Q→não P."},
+{q:"Um candidato acertou 14 de 20 questões. Seu aproveitamento foi:", o:["60%", "65%", "70%", "75%", "80%"], c:2, comentario:"14/20 = 0,70 = 70%."}
+],
+
+"3. Direitos das Pessoas com Deficiência": [
+{q:"A Lei Brasileira de Inclusão tem como objetivo assegurar e promover, em condições de igualdade, o exercício dos direitos e liberdades fundamentais da pessoa com deficiência, visando à sua:", o:["substituição civil", "exclusão protegida", "inclusão social e cidadania", "interdição automática", "dependência permanente"], c:2, comentario:"A finalidade central da LBI é inclusão social e cidadania, com igualdade de oportunidades."},
+{q:"Considera-se pessoa com deficiência aquela que tem impedimento de longo prazo de natureza física, mental, intelectual ou sensorial que, em interação com barreiras, pode obstruir sua participação plena e efetiva na sociedade em igualdade de condições. Esse conceito adota visão:", o:["puramente médica", "biopsicossocial", "penal", "patrimonial", "contratual"], c:1, comentario:"A LBI adota perspectiva biopsicossocial, considerando impedimentos e barreiras."},
+{q:"A prioridade de atendimento às pessoas com deficiência alcança, entre outros serviços:", o:["somente atendimento judicial criminal", "somente serviços privados pagos", "órgãos públicos, estabelecimentos comerciais e serviços de saúde", "apenas transporte aéreo", "apenas concursos públicos"], c:2, comentario:"A prioridade é ampla e alcança serviços públicos e privados de atendimento ao público."},
+{q:"A acessibilidade busca garantir à pessoa com deficiência ou mobilidade reduzida:", o:["favores administrativos", "uso seguro e autônomo de espaços, mobiliários, transportes, informação e comunicação", "isenção de todas as obrigações civis", "substituição de sua vontade por terceiros", "tratamento sigiloso obrigatório em qualquer situação"], c:1, comentario:"Acessibilidade envolve autonomia, segurança e eliminação de barreiras."},
+{q:"A recusa de adaptação razoável, quando necessária e possível, pode configurar:", o:["mero ato de gestão sem consequência", "discriminação por motivo de deficiência", "licença administrativa", "benefício indevido", "ato discricionário obrigatório"], c:1, comentario:"A LBI trata a recusa de adaptação razoável como forma de discriminação."},
+{q:"O cão-guia pode ingressar com pessoa com deficiência visual em ambientes de uso coletivo:", o:["somente com autorização judicial", "em regra, sim, observadas normas sanitárias específicas", "somente em prédios públicos federais", "nunca em transporte coletivo", "apenas em hospitais"], c:1, comentario:"A legislação assegura o direito de ingresso e permanência com cão-guia em locais de uso coletivo."},
+{q:"Barreira atitudinal é aquela relacionada:", o:["à ausência de rampas apenas", "a comportamentos que impeçam ou prejudiquem a participação social da pessoa com deficiência", "a cabos elétricos aparentes", "à falta de semáforos", "à largura de portas"], c:1, comentario:"Barreiras atitudinais derivam de atitudes, preconceitos e comportamentos excludentes."},
+{q:"Nos concursos públicos, a reserva de vagas para pessoas com deficiência busca concretizar principalmente o princípio da:", o:["irretroatividade", "isonomia material", "publicidade restrita", "hierarquia absoluta", "autotutela"], c:1, comentario:"A igualdade material autoriza tratamento diferenciado para reduzir desigualdades reais."},
+{q:"A comunicação acessível inclui, entre outros recursos:", o:["apenas publicação impressa", "Libras, braile, comunicação aumentativa e formatos digitais acessíveis", "somente atendimento telefônico", "linguagem exclusivamente técnica", "restrição de informações"], c:1, comentario:"A acessibilidade comunicacional inclui múltiplos formatos para garantir compreensão e participação."},
+{q:"A avaliação da deficiência, quando necessária, deve considerar:", o:["somente diagnóstico médico", "impedimentos nas funções e estruturas do corpo, fatores socioambientais, psicológicos e pessoais, limitação de atividades e restrição de participação", "apenas renda familiar", "apenas idade", "apenas tipo de emprego"], c:1, comentario:"A avaliação biopsicossocial considera múltiplas dimensões, não só o laudo médico."},
+{q:"O atendimento prioritário deve ser prestado:", o:["apenas após o atendimento comum", "de forma imediata e individualizada, conforme a necessidade", "somente por ordem alfabética", "apenas mediante pagamento de taxa", "somente nos tribunais superiores"], c:1, comentario:"A prioridade deve ser efetiva e compatível com a necessidade da pessoa."},
+{q:"A pessoa com deficiência tem direito à participação na vida pública e política, inclusive:", o:["vedado o voto", "assegurados acessibilidade e recursos para votar e ser votada", "apenas voto por procuração", "somente consulta administrativa", "sem sigilo do voto"], c:1, comentario:"A participação política deve ser garantida com acessibilidade e preservação de direitos fundamentais."},
+{q:"A curatela da pessoa com deficiência, conforme a LBI, é medida:", o:["automática e definitiva", "extraordinária, proporcional e restrita a atos patrimoniais e negociais quando necessária", "que retira todos os direitos políticos", "obrigatória para toda deficiência física", "sempre vitalícia"], c:1, comentario:"A curatela é excepcional e não alcança automaticamente direitos existenciais."},
+{q:"O desenho universal significa conceber produtos, ambientes e serviços:", o:["para uso exclusivo de pessoas com deficiência", "para serem utilizados pelo maior número possível de pessoas, sem necessidade de adaptação posterior quando possível", "somente para hospitais", "somente para escolas", "apenas com custo reduzido"], c:1, comentario:"Desenho universal é planejamento inclusivo desde a origem."},
+{q:"A discriminação por motivo de deficiência pode ocorrer por:", o:["somente violência física", "ação ou omissão que tenha propósito ou efeito de prejudicar o exercício de direitos", "apenas decisão judicial", "somente edital público", "apenas contrato privado"], c:1, comentario:"A discriminação pode decorrer de ação ou omissão, direta ou indireta."},
+{q:"A pessoa com deficiência tem direito ao trabalho em ambiente:", o:["segregado sempre", "acessível e inclusivo, em igualdade de oportunidades", "sem remuneração", "exclusivamente remoto", "sem adaptação possível"], c:1, comentario:"A LBI garante trabalho acessível, inclusivo e com igualdade de oportunidades."},
+{q:"As normas de acessibilidade em edificações públicas buscam eliminar principalmente barreiras:", o:["tributárias", "urbanísticas e arquitetônicas", "penais", "financeiras", "eleitorais"], c:1, comentario:"Rampas, sinalização, circulação e adaptação de espaços tratam de barreiras urbanísticas/arquitetônicas."},
+{q:"A prioridade de tramitação processual para pessoa com deficiência tem por finalidade:", o:["impedir defesa da parte contrária", "dar efetividade ao acesso à justiça", "eliminar contraditório", "dispensar advogado sempre", "substituir sentença"], c:1, comentario:"A prioridade processual é instrumento de acesso efetivo à justiça."},
+{q:"A tecnologia assistiva é:", o:["qualquer tecnologia de entretenimento", "produto, equipamento, recurso ou serviço que promove funcionalidade, autonomia e participação da pessoa com deficiência", "apenas aparelho médico hospitalar", "somente software público", "somente equipamento importado"], c:1, comentario:"Tecnologia assistiva aumenta autonomia, independência, qualidade de vida e inclusão social."},
+{q:"No atendimento ao público, linguagem clara e tratamento respeitoso à pessoa com deficiência concretizam:", o:["barreira comunicacional", "acessibilidade e dignidade da pessoa humana", "poder disciplinar", "controle externo", "avocação administrativa"], c:1, comentario:"O atendimento inclusivo concretiza dignidade, igualdade e acessibilidade."}
+],
+
+"4. Legislação TJCE e Estatuto do Servidor CE": [
+{q:"O Estatuto dos Funcionários Públicos Civis do Estado do Ceará é a Lei Estadual nº:", o:["8.112/1990", "9.826/1974", "14.133/2021", "13.146/2015", "16.397/2017"], c:1, comentario:"O edital cobra a Lei Estadual nº 9.826/1974, Estatuto dos Funcionários Públicos Civis do Estado do Ceará."},
+{q:"A Lei Estadual nº 16.397/2017 trata, no edital do TJCE, de:", o:["licitações federais", "organização judiciária do Estado do Ceará", "processo penal militar", "regime de previdência privada", "código tributário municipal"], c:1, comentario:"A Lei 16.397/2017 é a Lei de Organização Judiciária do Estado do Ceará."},
+{q:"Segundo a lógica estatutária, cargo público é o conjunto de atribuições e responsabilidades cometidas a:", o:["empresa terceirizada", "servidor público", "partido político", "usuário de serviço público", "concessionária"], c:1, comentario:"Cargo público envolve atribuições e responsabilidades atribuídas ao servidor."},
+{q:"A posse em cargo público é ato que formaliza:", o:["a inscrição no concurso", "a investidura no cargo", "a homologação do edital", "a aposentadoria voluntária", "a vacância automática"], c:1, comentario:"A posse formaliza a investidura no cargo público."},
+{q:"O exercício é o efetivo desempenho das atribuições do cargo e ocorre:", o:["antes da nomeação", "após a posse, nos termos legais", "antes da aprovação", "sem lotação", "somente após aposentadoria"], c:1, comentario:"Nomeação, posse e exercício são etapas sucessivas de ingresso no serviço público."},
+{q:"A vacância de cargo público pode decorrer, entre outras hipóteses, de:", o:["estudo individual", "promoção, exoneração, demissão, aposentadoria ou falecimento", "publicação de edital apenas", "simples inscrição", "aprovação em simulado"], c:1, comentario:"Vacância é a desocupação do cargo por hipóteses legais."},
+{q:"A responsabilidade do servidor por ato irregular pode ocorrer nas esferas:", o:["somente penal", "civil, penal e administrativa", "somente civil", "somente eleitoral", "exclusivamente política"], c:1, comentario:"O servidor pode responder civil, penal e administrativamente, conforme a conduta."},
+{q:"No regime disciplinar, a penalidade de demissão é aplicada a infrações:", o:["leves apenas", "graves previstas em lei", "sem processo", "por atraso de um minuto sempre", "por preferência do superior"], c:1, comentario:"A demissão exige infração grave e observância do devido processo administrativo."},
+{q:"O processo administrativo disciplinar deve observar:", o:["sigilo absoluto sem defesa", "contraditório e ampla defesa", "decisão sem motivação", "punição automática", "prova exclusivamente oral"], c:1, comentario:"Garantias constitucionais exigem contraditório e ampla defesa."},
+{q:"A Administração Pública estadual, ao atuar, deve observar os princípios constitucionais do art. 37, entre eles:", o:["legalidade e pessoalidade", "legalidade, impessoalidade, moralidade, publicidade e eficiência", "sigilo e informalidade", "preferência pessoal e eficiência", "hierarquia e vitaliciedade"], c:1, comentario:"O caput do art. 37 da Constituição traz os princípios expressos da Administração Pública."},
+{q:"A legislação previdenciária do Ceará cobrada no edital relaciona-se principalmente ao regime:", o:["dos empregados privados exclusivamente", "próprio dos servidores públicos estaduais, conforme normas vigentes", "dos autônomos municipais", "do FGTS dos celetistas", "das empresas públicas federais apenas"], c:1, comentario:"O edital inclui legislação previdenciária estadual aplicável ao servidor público do Ceará."},
+{q:"A organização judiciária estadual disciplina:", o:["apenas eleições municipais", "estrutura, competências e funcionamento dos órgãos judiciários do Estado", "tributos federais", "contratos privados", "normas de futebol"], c:1, comentario:"A Lei de Organização Judiciária trata da estrutura do Poder Judiciário estadual."},
+{q:"A função do técnico judiciário descrita no edital envolve, entre outras atividades:", o:["exclusivamente julgamento de processos", "tarefas técnico-judiciárias e administrativas ligadas à tramitação dos feitos e apoio às audiências", "representação judicial do Estado", "atividade policial ostensiva", "perícia médica"], c:1, comentario:"O técnico atua em apoio técnico-processual e administrativo, conforme atribuições do cargo."},
+{q:"A guarda e conservação de bens e processos, quando relacionada às atividades do técnico, exige:", o:["descuido tolerável", "zelo funcional", "interesse privado", "favor político", "ausência de registro"], c:1, comentario:"Zelo e responsabilidade são deveres essenciais do servidor."},
+{q:"O servidor deve atender ao público com:", o:["urbanidade e eficiência", "preferência pessoal", "hostilidade se houver fila", "sigilo total de informações públicas", "demora proposital"], c:0, comentario:"Urbanidade, eficiência e respeito são deveres funcionais."},
+{q:"A publicação oficial de atos administrativos concretiza o princípio da:", o:["segurança privada", "publicidade", "pessoalidade", "clandestinidade", "irresponsabilidade"], c:1, comentario:"Publicidade dá transparência e eficácia aos atos, ressalvadas hipóteses legais de sigilo."},
+{q:"O servidor que se vale do cargo para obter proveito pessoal viola especialmente os deveres de:", o:["pontualidade e lazer", "moralidade, probidade e finalidade pública", "criatividade e informalidade", "competição e publicidade", "flexibilidade e costume"], c:1, comentario:"Uso do cargo para proveito próprio fere moralidade, probidade e finalidade pública."},
+{q:"A remoção, em regra, está ligada à alteração de:", o:["cargo efetivo", "lotação do servidor", "regime constitucional", "nacionalidade", "espécie normativa"], c:1, comentario:"Remoção desloca o servidor no âmbito da Administração, sem mudança de cargo."},
+{q:"A estabilidade no serviço público, nos termos constitucionais, exige aprovação em estágio probatório e:", o:["um ano de serviço", "três anos de efetivo exercício para servidor nomeado em cargo efetivo", "cinco anos de contrato temporário", "dez anos de cargo comissionado", "aprovação em curso privado"], c:1, comentario:"A Constituição prevê estabilidade após três anos de efetivo exercício para servidor efetivo, com avaliação especial."},
+{q:"A atuação do TJCE em comarcas do interior, como região de Beberibe e demais municípios, reforça a necessidade de servidor preparado para:", o:["somente atividades remotas sem atendimento", "atendimento ao público, tramitação processual e apoio às unidades judiciárias", "atividade legislativa municipal", "fiscalização de trânsito", "emissão de notas fiscais"], c:1, comentario:"A realidade do interior exige servidor com domínio de atendimento, tramitação e rotina judiciária."}
+],
+
+"5. Direito Constitucional": [
+{q:"A Constituição Federal de 1988 tem como fundamentos da República Federativa do Brasil, entre outros:", o:["soberania e cidadania", "censura e hierarquia", "vitaliciedade e sigilo", "centralização e submissão", "propriedade absoluta e anonimato"], c:0, comentario:"O art. 1º prevê soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho e da livre iniciativa e pluralismo político."},
+{q:"A separação dos Poderes é considerada princípio:", o:["tributário", "fundamental", "penal especial", "contratual", "previdenciário privado"], c:1, comentario:"A separação entre Legislativo, Executivo e Judiciário é princípio fundamental constitucional."},
+{q:"É livre a manifestação do pensamento, sendo vedado:", o:["o direito de resposta", "o anonimato", "a crítica política", "o direito de reunião", "a liberdade religiosa"], c:1, comentario:"A Constituição assegura manifestação do pensamento, vedando o anonimato."},
+{q:"O mandado de segurança protege:", o:["liberdade de locomoção", "direito líquido e certo não amparado por habeas corpus ou habeas data", "apenas direito eleitoral", "somente patrimônio público", "qualquer interesse abstrato"], c:1, comentario:"Mandado de segurança exige direito líquido e certo e ato de autoridade ou agente no exercício de função pública."},
+{q:"Habeas corpus é cabível quando alguém sofre ou se acha ameaçado de sofrer violência ou coação em sua:", o:["propriedade imóvel", "liberdade de locomoção", "honra objetiva apenas", "renda mensal", "capacidade tributária"], c:1, comentario:"Habeas corpus protege liberdade de locomoção."},
+{q:"A Administração Pública direta e indireta deve obedecer, entre outros, ao princípio da:", o:["eficiência", "amizade", "preferência", "hereditariedade", "centralização absoluta"], c:0, comentario:"Eficiência é princípio expresso no art. 37 da CF."},
+{q:"A investidura em cargo ou emprego público depende, em regra, de:", o:["indicação verbal", "aprovação prévia em concurso público", "filiação partidária", "residência na capital", "idade superior a 60 anos"], c:1, comentario:"O art. 37, II, exige concurso público, salvo cargos em comissão e hipóteses constitucionais."},
+{q:"O prazo de validade do concurso público será de até:", o:["seis meses, sem prorrogação", "um ano, sem prorrogação", "dois anos, prorrogável uma vez por igual período", "cinco anos, prorrogável duas vezes", "dez anos"], c:2, comentario:"A Constituição prevê validade de até dois anos, prorrogável uma vez por igual período."},
+{q:"É direito social previsto expressamente na Constituição:", o:["segurança", "anonimato", "censura", "hierarquia", "exílio"], c:0, comentario:"São direitos sociais: educação, saúde, alimentação, trabalho, moradia, transporte, lazer, segurança, previdência social, proteção à maternidade e infância e assistência aos desamparados."},
+{q:"A competência para julgar determinadas causas no âmbito estadual é exercida pelos:", o:["Tribunais e Juízes dos Estados", "Ministérios Públicos Municipais", "Tribunais de Contas Municipais", "Poder Legislativo local", "concessionárias"], c:0, comentario:"O Poder Judiciário inclui, entre outros, os Tribunais e Juízes dos Estados."},
+{q:"O Conselho Nacional de Justiça integra a estrutura do:", o:["Poder Executivo", "Poder Legislativo", "Poder Judiciário", "Ministério Público", "Tribunal de Contas"], c:2, comentario:"O CNJ é órgão do Poder Judiciário, nos termos do art. 92 da Constituição."},
+{q:"A ação popular pode ser proposta por:", o:["qualquer cidadão", "qualquer empresa estrangeira", "apenas o Presidente da República", "somente juiz", "somente partido político com representação"], c:0, comentario:"A ação popular é instrumento do cidadão para anular ato lesivo ao patrimônio público, moralidade administrativa, meio ambiente e patrimônio histórico-cultural."},
+{q:"Os direitos e garantias expressos na Constituição:", o:["excluem outros decorrentes do regime e princípios adotados", "não excluem outros decorrentes do regime e princípios por ela adotados", "valem apenas para brasileiros natos", "podem ser suspensos por edital", "não alcançam a Administração Pública"], c:1, comentario:"O art. 5º, §2º, estabelece cláusula de abertura material dos direitos fundamentais."},
+{q:"A União, os Estados, o Distrito Federal e os Municípios compõem a organização:", o:["sindical", "político-administrativa da República", "empresarial", "judiciária privada", "militar internacional"], c:1, comentario:"A organização político-administrativa compreende entes federativos autônomos."},
+{q:"A vedação de acumulação remunerada de cargos públicos admite exceções, desde que haja compatibilidade de horários, como:", o:["dois cargos de técnico judiciário", "dois cargos de professor", "três cargos administrativos", "cargo efetivo com qualquer emprego privado", "dois cargos comissionados"], c:1, comentario:"A Constituição permite, entre outras hipóteses, dois cargos de professor com compatibilidade de horários."},
+{q:"A responsabilidade civil do Estado por danos causados por seus agentes, nessa qualidade, é em regra:", o:["objetiva", "inexistente", "sempre penal", "sempre subjetiva por dolo", "apenas contratual"], c:0, comentario:"O art. 37, §6º, consagra responsabilidade objetiva do Estado."},
+{q:"A seguridade social compreende ações de:", o:["saúde, previdência e assistência social", "educação, cultura e esporte apenas", "segurança pública e defesa nacional", "tributação e orçamento", "comércio e indústria"], c:0, comentario:"A seguridade social reúne saúde, previdência e assistência social."},
+{q:"O direito de reunião em locais abertos ao público independe de autorização, sendo exigido:", o:["prévio aviso à autoridade competente", "pagamento de taxa federal", "licença judicial", "aprovação do Ministério Público", "sigilo do local"], c:0, comentario:"A Constituição exige prévio aviso, e não autorização."},
+{q:"A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da Administração é exercida pelo Congresso Nacional mediante controle externo e pelo sistema de controle interno de cada Poder. No âmbito estadual, a lógica constitucional é reproduzida com atuação do Legislativo e Tribunal de Contas correspondente. Isso se relaciona ao princípio de:", o:["controle da Administração", "anonimato administrativo", "vitaliciedade popular", "imunidade absoluta", "economia informal"], c:0, comentario:"O controle da Administração é mecanismo essencial do Estado Democrático de Direito."},
+{q:"A dignidade da pessoa humana, no texto constitucional, é:", o:["fundamento da República", "objetivo exclusivo da União", "competência municipal", "poder administrativo", "modalidade de licitação"], c:0, comentario:"A dignidade da pessoa humana é fundamento da República Federativa do Brasil."}
+],
+
+"6. Direito Administrativo e Rotina Judiciária": [
+{q:"O regime jurídico-administrativo é marcado, principalmente, pela conjugação entre:", o:["supremacia do interesse público e indisponibilidade do interesse público", "sigilo e pessoalidade", "livre escolha e informalidade", "hereditariedade e discricionariedade absoluta", "contrato privado e lucro"], c:0, comentario:"A doutrina aponta a supremacia e a indisponibilidade do interesse público como pilares do regime jurídico-administrativo."},
+{q:"O poder de polícia administrativa permite à Administração:", o:["julgar crimes comuns", "condicionar e restringir o uso de bens, atividades e direitos em benefício do interesse público", "legislar livremente sem lei", "substituir o Judiciário", "criar tributos sem competência"], c:1, comentario:"Poder de polícia limita direitos individuais em favor do interesse coletivo, nos termos da lei."},
+{q:"A anulação de ato administrativo ocorre por motivo de:", o:["conveniência", "ilegalidade", "mérito administrativo puro", "preferência pessoal", "oportunidade política sem vício"], c:1, comentario:"Atos ilegais devem ser anulados; atos válidos podem ser revogados por conveniência e oportunidade."},
+{q:"A revogação de ato administrativo válido decorre de:", o:["ilegalidade", "conveniência e oportunidade", "falta de competência judicial", "crime necessário", "controle penal"], c:1, comentario:"Revogação incide sobre ato válido, por razões de mérito administrativo."},
+{q:"São elementos do ato administrativo:", o:["competência, finalidade, forma, motivo e objeto", "legalidade, moralidade, publicidade, eficiência e sigilo", "hierarquia, disciplina, punição, avocação e delegação", "sujeito, réu, juiz, sentença e recurso", "preço, lucro, mercado, risco e capital"], c:0, comentario:"Os elementos clássicos do ato administrativo são competência, finalidade, forma, motivo e objeto."},
+{q:"A presunção de legitimidade dos atos administrativos significa que:", o:["todo ato é imune a controle", "o ato nasce presumidamente válido até prova em contrário", "o ato nunca pode ser anulado", "somente o Judiciário pode praticá-lo", "dispensa motivação sempre"], c:1, comentario:"A presunção é relativa e admite prova em contrário."},
+{q:"A licitação pública tem como finalidade selecionar proposta vantajosa e assegurar:", o:["promoção pessoal", "isonomia e competição", "sigilo absoluto", "contratação direta sempre", "lucro da banca"], c:1, comentario:"A licitação concretiza isonomia, competitividade e busca da proposta vantajosa."},
+{q:"Na Lei nº 14.133/2021, a contratação direta pode ocorrer por:", o:["dispensa ou inexigibilidade", "preferência pessoal ou amizade", "ordem verbal sem processo", "sorteio informal", "ausência de orçamento"], c:0, comentario:"A contratação direta se dá em hipóteses legais de dispensa ou inexigibilidade."},
+{q:"A responsabilidade extracontratual do Estado exige, em regra:", o:["conduta estatal, dano e nexo causal", "apenas culpa exclusiva da vítima", "somente contrato escrito", "apenas dolo do governador", "inexistência de serviço público"], c:0, comentario:"A responsabilidade objetiva exige conduta, dano e nexo causal, sem prejuízo de excludentes."},
+{q:"A improbidade administrativa, após alterações da Lei nº 14.230/2021, exige em regra:", o:["dolo", "culpa leve sempre", "mera irregularidade formal", "simples erro material sem relevância", "responsabilidade objetiva"], c:0, comentario:"A nova redação da Lei de Improbidade exige dolo para configuração dos atos ímprobos."},
+{q:"Serviço público é atividade destinada a satisfazer necessidades coletivas, prestada:", o:["somente por empresa privada sem controle", "diretamente pelo Estado ou por delegação, sob regime jurídico próprio", "apenas por associações", "exclusivamente por voluntários", "sem fiscalização"], c:1, comentario:"Serviços públicos podem ser prestados diretamente ou por delegação, com controle estatal."},
+{q:"Bens públicos de uso comum do povo são aqueles como:", o:["praças e ruas", "gabinetes restritos", "computadores internos", "veículos oficiais de uso exclusivo", "salas de arquivo sigiloso"], c:0, comentario:"Bens de uso comum são fruíveis pela coletividade, como ruas e praças."},
+{q:"A Lei de Acesso à Informação tem como diretriz:", o:["sigilo como regra absoluta", "publicidade como regra e sigilo como exceção", "proibição de transparência", "informação apenas mediante ação judicial", "eliminação de arquivos"], c:1, comentario:"A LAI estabelece publicidade como regra e sigilo como exceção."},
+{q:"A LGPD, aplicada ao Poder Público, disciplina:", o:["tratamento de dados pessoais", "somente crimes eleitorais", "apenas licitação de obras", "controle de armas", "registro de imóveis"], c:0, comentario:"A LGPD regula tratamento de dados pessoais por agentes públicos e privados."},
+{q:"No processo judicial, a citação tem por finalidade principal:", o:["dar ciência ao réu ou interessado para integrar a relação processual", "encerrar o processo", "substituir sentença", "abrir licitação", "arquivar autos"], c:0, comentario:"Citação chama o réu/executado/interessado para integrar a relação processual."},
+{q:"Intimação é o ato pelo qual se dá ciência a alguém:", o:["de atos e termos do processo", "apenas de crime em flagrante", "somente de nomeação em cargo", "de pagamento de tributo municipal", "de férias coletivas"], c:0, comentario:"Intimação comunica atos processuais para que a parte pratique ou deixe de praticar ato."},
+{q:"Preclusão, no processo, significa:", o:["perda da faculdade processual pelo decurso do prazo ou prática incompatível", "aumento automático do prazo", "reabertura de audiência", "julgamento sem juiz", "substituição do recurso"], c:0, comentario:"Preclusão é perda de oportunidade processual, tema prático para rotina de secretaria."},
+{q:"A tramitação eletrônica de processos exige do servidor atenção especial a:", o:["prazos, juntadas, movimentações e intimações no sistema", "apenas limpeza da sala", "somente atendimento telefônico", "preferências pessoais", "exclusão de documentos públicos"], c:0, comentario:"A rotina judiciária depende de controle de prazos, movimentação e regularidade dos atos eletrônicos."},
+{q:"A atuação em audiência pode envolver, conforme atribuições do técnico:", o:["pregões de abertura e encerramento e chamadas das partes", "sentenciar o processo", "condenar réus", "julgar recursos", "emitir parecer do Ministério Público"], c:0, comentario:"O edital descreve apoio em audiências, chamadas e atividades correlatas do técnico judiciário."},
+{q:"No atendimento ao jurisdicionado do interior, como candidatos de Beberibe e região, a conduta esperada do servidor do Judiciário é:", o:["clareza, urbanidade, sigilo quando cabível e orientação institucional sem consultoria jurídica particular", "aconselhamento como advogado privado", "preferência a conhecidos", "divulgação de dados sensíveis sem controle", "negativa de atendimento sem motivo"], c:0, comentario:"O servidor deve atender com urbanidade e eficiência, preservando limites institucionais, sigilo e impessoalidade."}
+],
+
+"7. Informática e Processo Eletrônico": [
+{q:"No contexto de rotinas do TJ CE, a segurança da informação exige que o servidor:", o:["compartilhe senha com colegas para agilizar atendimento", "use senhas fortes e mantenha sigilo de credenciais", "anote senha em local visível", "envie dados processuais por grupos informais", "desative bloqueio de tela"], c:1, comentario:"A FCC costuma cobrar conduta segura: senha é pessoal, sigilosa e deve ser protegida."},
+{q:"O phishing é uma prática criminosa que consiste, em regra, em:", o:["melhorar a velocidade da internet", "enganar o usuário para obter dados, senhas ou instalar programas maliciosos", "compactar documentos oficiais", "organizar arquivos por data", "realizar backup automático"], c:1, comentario:"Phishing simula comunicações legítimas para capturar dados ou induzir cliques maliciosos."},
+{q:"Em um editor de textos, o recurso de mala direta é utilizado principalmente para:", o:["criar vários documentos personalizados a partir de uma base de dados", "apagar arquivos duplicados", "formatar o disco rígido", "bloquear páginas da internet", "calcular juros compostos"], c:0, comentario:"Mala direta combina um documento-modelo com uma base de dados, gerando comunicações personalizadas."},
+{q:"No Microsoft Word ou equivalente, estilos são úteis porque:", o:["impedem qualquer edição do documento", "padronizam títulos, subtítulos e facilitam sumário automático", "substituem antivírus", "alteram o sistema operacional", "excluem comentários automaticamente"], c:1, comentario:"Estilos padronizam formatação e permitem recursos como navegação e sumário."},
+{q:"Em planilhas eletrônicas, a fórmula =SOMA(A1:A5) retorna:", o:["a média dos valores de A1 até A5", "a soma dos valores de A1 até A5", "o maior valor do intervalo", "a contagem de células vazias", "a concatenação dos textos"], c:1, comentario:"A função SOMA adiciona todos os valores numéricos do intervalo informado."},
+{q:"Em uma planilha, referência absoluta é representada, em geral, por:", o:["A1", "$A$1", "A-1", "#A1", "@A1"], c:1, comentario:"O cifrão fixa coluna e linha, impedindo alteração da referência ao copiar a fórmula."},
+{q:"No correio eletrônico institucional, o campo Cco serve para:", o:["enviar cópia oculta sem expor os destinatários entre si", "alterar o assunto automaticamente", "impedir anexos", "criptografar todo o computador", "excluir o remetente"], c:0, comentario:"Cco significa cópia oculta; preserva os endereços dos destinatários incluídos nesse campo."},
+{q:"Um arquivo PDF assinado digitalmente deve ser tratado com atenção porque:", o:["assinatura digital pode indicar autenticidade e integridade do documento", "todo PDF é automaticamente sigiloso", "PDF não pode ser juntado a processo", "assinatura digital substitui sempre a sentença", "PDF elimina necessidade de conferência"], c:0, comentario:"A assinatura digital auxilia na verificação de autoria e integridade, mas o servidor deve observar regras do sistema."},
+{q:"Backup é uma medida destinada a:", o:["aumentar o brilho da tela", "preservar cópias de segurança de dados", "excluir arquivos temporários apenas", "trocar o navegador padrão", "formatar documentos"], c:1, comentario:"Backup reduz risco de perda de informações por falha, erro humano, ataque ou desastre."},
+{q:"Malware é:", o:["qualquer software malicioso", "um tipo de impressora", "um protocolo de audiência", "uma planilha protegida", "um recurso de zoom"], c:0, comentario:"Malware é categoria ampla: vírus, ransomware, spyware, trojans e outros códigos nocivos."},
+{q:"Ransomware caracteriza-se por:", o:["criptografar ou bloquear dados e exigir pagamento para liberação", "melhorar o desempenho da máquina", "criar senhas fortes", "organizar processos por classe", "corrigir ortografia"], c:0, comentario:"Ransomware sequestra dados/sistemas e costuma exigir resgate."},
+{q:"No uso institucional da internet, cookies são:", o:["pequenos dados armazenados pelo navegador para registrar preferências ou sessões", "vírus obrigatórios", "planilhas judiciais", "assinaturas digitais", "dispositivos físicos de rede"], c:0, comentario:"Cookies armazenam informações de navegação/sessão, devendo ser tratados conforme privacidade e segurança."},
+{q:"A autenticação em dois fatores aumenta a segurança porque:", o:["exige mais de uma forma de verificação de identidade", "elimina a necessidade de senha", "permite compartilhar login", "desativa o antivírus", "impede qualquer atualização"], c:0, comentario:"Além da senha, exige outro fator, como código, aplicativo ou biometria."},
+{q:"No processo eletrônico, a juntada de documento em local incorreto pode gerar:", o:["prejuízo à organização processual e necessidade de correção", "aprovação automática do pedido", "extinção obrigatória do tribunal", "substituição da decisão judicial", "criação de cargo público"], c:0, comentario:"A rotina eletrônica exige conferência de classe, parte, movimentação e documento antes da juntada."},
+{q:"A digitalização de documentos para processo eletrônico deve observar:", o:["legibilidade, integridade e correta identificação do documento", "apenas a cor favorita do servidor", "tamanho máximo ignorado", "ausência total de conferência", "exclusão do original sempre"], c:0, comentario:"Documentos ilegíveis ou mal classificados podem prejudicar a tramitação e o acesso à informação."},
+{q:"Em sistemas judiciais, perfis de acesso servem para:", o:["definir permissões conforme atribuições do usuário", "permitir acesso irrestrito a todos", "remover registro de atividades", "dispensar treinamento", "eliminar sigilo processual"], c:0, comentario:"O princípio do menor privilégio recomenda acesso apenas ao necessário para a função."},
+{q:"O registro de logs em sistemas informatizados é importante porque:", o:["permite rastrear ações e auxiliar auditorias", "apaga automaticamente os processos", "substitui backup", "garante anonimato do servidor", "impede atualização do sistema"], c:0, comentario:"Logs registram atividades e auxiliam segurança, auditoria e responsabilização."},
+{q:"Dados pessoais sensíveis, nos termos da LGPD, incluem:", o:["opinião política, saúde, biometria e dado genético", "apenas nome empresarial", "número de página do processo", "cor do sistema", "tamanho do arquivo"], c:0, comentario:"A LGPD protege com maior rigor dados sensíveis, como saúde, biometria, religião, convicção política e origem racial/étnica."},
+{q:"Ao receber anexo suspeito em e-mail institucional, a conduta adequada é:", o:["abrir imediatamente para verificar", "não abrir, verificar origem e comunicar suporte/segurança conforme procedimento", "encaminhar para todos", "baixar em computador pessoal", "responder informando senha"], c:1, comentario:"Anexos suspeitos são vetor comum de malware; a resposta correta é cautela e comunicação institucional."},
+{q:"A nuvem computacional permite, entre outras funcionalidades:", o:["armazenamento e acesso a dados/serviços pela internet, conforme permissões", "uso sem qualquer risco ou controle", "eliminação de senhas", "substituição automática de lei", "acesso irrestrito a processos sigilosos"], c:0, comentario:"Serviços em nuvem dependem de autenticação, permissões, segurança e regras institucionais."}
+],
+
+"8. Simulado Final FCC — TJ CE 2026": [
+{q:"Assinale a alternativa em que a crase foi empregada corretamente.", o:["O candidato entregou recurso a banca.", "O servidor compareceu à audiência designada.", "A petição foi anexada a autos digitais.", "O atendimento ocorreu a partir das 8h.", "O processo foi remetido a setor competente sem artigo."], c:1, comentario:"Há crase em 'à audiência': preposição 'a' + artigo feminino 'a'."},
+{q:"Na frase “Foram publicados os editais complementares”, o sujeito é:", o:["indeterminado", "os editais complementares", "foram publicados", "oculto", "inexistente"], c:1, comentario:"Na voz passiva analítica, o sujeito paciente é 'os editais complementares'."},
+{q:"Se 18 servidores realizam uma tarefa em 10 dias, mantendo-se a mesma produtividade, 30 servidores realizariam a tarefa em:", o:["4 dias", "5 dias", "6 dias", "8 dias", "12 dias"], c:2, comentario:"Grandezas inversamente proporcionais: 18 x 10 = 30 x d; d = 6."},
+{q:"Em uma sequência 3, 7, 15, 31, 63, o próximo termo é:", o:["95", "111", "127", "128", "131"], c:2, comentario:"Cada termo é o dobro do anterior mais 1: 63 x 2 + 1 = 127."},
+{q:"A Administração Pública deve obedecer aos princípios expressos no art. 37 da Constituição, entre eles:", o:["legalidade, impessoalidade, moralidade, publicidade e eficiência", "legalidade, pessoalidade, sigilo, moralidade e lucro", "autonomia, hierarquia, mercado, lucro e sigilo", "impessoalidade, censura, vitaliciedade, eficiência e informalidade", "publicidade, anonimato, pessoalidade, finalidade e comércio"], c:0, comentario:"O caput do art. 37 traz o conjunto conhecido como LIMPE."},
+{q:"O mandado de segurança protege:", o:["liberdade de locomoção", "direito líquido e certo não amparado por habeas corpus ou habeas data", "qualquer interesse sem prova", "somente direito penal", "apenas direito trabalhista privado"], c:1, comentario:"É remédio constitucional para direito líquido e certo contra ilegalidade ou abuso de poder."},
+{q:"No direito administrativo, a autotutela permite à Administração:", o:["anular atos ilegais e revogar atos válidos por conveniência e oportunidade", "julgar definitivamente crimes comuns", "criar lei sem competência", "descumprir decisão judicial", "afastar controle externo"], c:0, comentario:"A autotutela é poder-dever de rever seus atos, conforme legalidade e mérito administrativo."},
+{q:"A contratação direta por inexigibilidade ocorre quando:", o:["a competição é inviável nas hipóteses legais", "há preferência pessoal do gestor", "o preço é sempre menor", "não existe processo administrativo", "todo fornecedor é conhecido"], c:0, comentario:"Inexigibilidade pressupõe inviabilidade de competição, devidamente justificada."},
+{q:"A Lei Brasileira de Inclusão assegura à pessoa com deficiência:", o:["igualdade de oportunidades e não discriminação", "restrição automática de capacidade civil", "exclusão de concursos públicos", "atendimento apenas se houver autorização judicial", "acesso limitado a prédios públicos"], c:0, comentario:"A LBI busca inclusão, acessibilidade e igualdade material."},
+{q:"A recusa de adaptação razoável, quando necessária e proporcional, pode configurar:", o:["discriminação por motivo de deficiência", "ato sem relevância jurídica", "preferência administrativa", "sigilo necessário", "licença funcional"], c:0, comentario:"A falta injustificada de adaptação razoável é tratada pela LBI como forma de discriminação."},
+{q:"No Estatuto dos Servidores do Estado do Ceará, provimento é:", o:["forma de preenchimento de cargo público", "punição disciplinar", "espécie de licitação", "tipo de recurso judicial", "modalidade de sentença"], c:0, comentario:"Provimento é o ato pelo qual o cargo público é preenchido, como nomeação, promoção, reintegração etc."},
+{q:"A posse em cargo público é ato relacionado:", o:["à investidura no cargo", "ao julgamento do processo", "à arrecadação tributária", "à contratação privada sem concurso", "ao arquivamento de autos"], c:0, comentario:"A posse formaliza a investidura, nos termos do regime estatutário."},
+{q:"No processo eletrônico, a correta movimentação dos autos é importante para:", o:["controle de prazos, transparência e andamento regular", "benefício pessoal do servidor", "sigilo absoluto de todos os atos", "eliminação de contraditório", "substituição do juiz"], c:0, comentario:"Movimentações corretas garantem organização, informação às partes e regularidade processual."},
+{q:"A citação tem por finalidade:", o:["chamar o réu, executado ou interessado para integrar a relação processual", "encerrar a audiência", "substituir intimação de sentença sempre", "autorizar férias", "criar prova pericial automaticamente"], c:0, comentario:"Citação é ato essencial de formação da relação processual."},
+{q:"Ao lidar com informação processual sigilosa, o servidor deve:", o:["divulgar apenas para conhecidos das partes", "observar restrição de acesso e dever funcional de sigilo", "publicar em rede social", "encaminhar por e-mail pessoal", "ignorar classificação do sistema"], c:1, comentario:"O sigilo processual e funcional exige controle de acesso e responsabilidade."},
+{q:"Sobre e-mail institucional, assinale a conduta correta.", o:["clicar em links desconhecidos se parecerem urgentes", "conferir remetente, conteúdo e anexos antes de abrir ou responder", "informar senha quando solicitado", "usar para correntes e promoções", "encaminhar dados sensíveis sem necessidade"], c:1, comentario:"A segurança depende de verificação de origem, prudência com anexos e proteção de dados."},
+{q:"Na LGPD, dado pessoal é informação relacionada a:", o:["pessoa natural identificada ou identificável", "somente empresa pública", "apenas órgão federal", "qualquer objeto sem dono", "documento sem pessoa envolvida"], c:0, comentario:"Dado pessoal identifica ou pode identificar uma pessoa natural."},
+{q:"A moralidade administrativa exige:", o:["atuação ética, honesta e compatível com o interesse público", "mera vontade pessoal", "sigilo de todos os atos", "promoção familiar", "desconsideração da lei"], c:0, comentario:"Moralidade é princípio expresso e cobra conduta ética, leal e proba."},
+{q:"A impessoalidade administrativa impede:", o:["favorecimento pessoal e promoção individual com recursos públicos", "atendimento ao cidadão", "publicação de atos oficiais", "cumprimento da lei", "controle judicial"], c:0, comentario:"Impessoalidade veda perseguições, favorecimentos e autopromoção."},
+{q:"Um candidato que acertou 15 de 20 questões obteve:", o:["60%", "65%", "70%", "75%", "80%"], c:3, comentario:"15 dividido por 20 = 0,75 = 75%."}
+]
+};
+
+  let moduloAtual = "";
+  let questoesAtual = [];
+  let indiceQuestao = 0;
+  let acertos = 0;
+
+  const screenStart = document.getElementById("screen-start");
+  const screenQuiz = document.getElementById("screen-quiz");
+  const screenResult = document.getElementById("screen-result");
+  const menuGrid = document.getElementById("menu-grid");
+  const materiaTitulo = document.getElementById("materia-titulo");
+  const contadorQuestao = document.getElementById("contador-questao");
+  const questionText = document.getElementById("question-text");
+  const optionsContainer = document.getElementById("options-container");
+  const commentBox = document.getElementById("comment-box");
+  const commentText = document.getElementById("comment-text");
+  const btnNext = document.getElementById("btn-next");
+  const scoreDisplay = document.getElementById("score-display");
+  const diagnosticoFinal = document.getElementById("diagnostico-final");
+  const audioBg = document.getElementById("audio-bg");
+  const audioCorrect = document.getElementById("audio-correct");
+  const audioWrong = document.getElementById("audio-wrong");
+
+  function montarMenu() {
+    menuGrid.innerHTML = "";
+    Object.keys(bancoLocal).forEach((modulo, index) => {
+      const btn = document.createElement("button");
+      btn.className = "btn";
+      btn.onclick = () => iniciarQuiz(modulo);
+      btn.innerHTML = `<span>${modulo}</span><span>${bancoLocal[modulo].length} questões ▶</span>`;
+      menuGrid.appendChild(btn);
+    });
+  }
+
+  function trocarTela(telaAtiva) {
+    screenStart.classList.remove("active");
+    screenQuiz.classList.remove("active");
+    screenResult.classList.remove("active");
+    telaAtiva.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function embaralhar(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+  }
+
+  function iniciarQuiz(modulo) {
+    moduloAtual = modulo;
+    questoesAtual = embaralhar(bancoLocal[modulo]);
+    indiceQuestao = 0;
+    acertos = 0;
+    materiaTitulo.textContent = moduloAtual;
+    trocarTela(screenQuiz);
+    mostrarQuestao();
+
+    if (audioBg) {
+      audioBg.volume = 0.12;
+      audioBg.play().catch(() => {});
+    }
+  }
+
+  function mostrarQuestao() {
+    const questao = questoesAtual[indiceQuestao];
+    contadorQuestao.textContent = `${indiceQuestao + 1}/${questoesAtual.length}`;
+    questionText.textContent = questao.q;
+    optionsContainer.innerHTML = "";
+    commentBox.style.display = "none";
+    btnNext.style.display = "none";
+
+    questao.o.forEach((opcao, index) => {
+      const botao = document.createElement("button");
+      botao.className = "btn option-btn";
+      botao.innerHTML = `<strong>${String.fromCharCode(65 + index)})</strong>&nbsp; ${opcao}`;
+      botao.onclick = () => responder(index);
+      optionsContainer.appendChild(botao);
+    });
+  }
+
+  function responder(indiceSelecionado) {
+    const questao = questoesAtual[indiceQuestao];
+    const botoes = optionsContainer.querySelectorAll("button");
+
+    botoes.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === questao.c) btn.classList.add("correct");
+      if (i === indiceSelecionado && i !== questao.c) btn.classList.add("wrong");
+    });
+
+    if (indiceSelecionado === questao.c) {
+      acertos++;
+      if (audioCorrect) {
+        audioCorrect.currentTime = 0;
+        audioCorrect.play().catch(() => {});
+      }
+    } else {
+      if (audioWrong) {
+        audioWrong.currentTime = 0;
+        audioWrong.play().catch(() => {});
+      }
+    }
+
+    commentText.textContent = questao.comentario;
+    commentBox.style.display = "block";
+    btnNext.style.display = "block";
+  }
+
+  function proximaQuestao() {
+    indiceQuestao++;
+    if (indiceQuestao < questoesAtual.length) {
+      mostrarQuestao();
+    } else {
+      finalizarModulo();
+    }
+  }
+
+  function finalizarModulo() {
+    scoreDisplay.textContent = `${acertos}/${questoesAtual.length}`;
+    const percentual = Math.round((acertos / questoesAtual.length) * 100);
+    let mensagem = "";
+    if (percentual >= 85) {
+      mensagem = "<b>Excelente.</b> Você está com desempenho competitivo. Revise os comentários e avance para outro módulo.";
+    } else if (percentual >= 65) {
+      mensagem = "<b>Bom caminho.</b> Você tem base, mas ainda perde pontos que a FCC costuma cobrar em detalhe. Refaça o módulo.";
+    } else if (percentual >= 45) {
+      mensagem = "<b>Atenção.</b> Há lacunas importantes. Use os comentários como revisão e repita o treino hoje.";
+    } else {
+      mensagem = "<b>Risco alto.</b> Antes de avançar, revise teoria básica da matéria e refaça este módulo.";
+    }
+    diagnosticoFinal.innerHTML = `Aproveitamento: <b>${percentual}%</b><br>${mensagem}`;
+    trocarTela(screenResult);
+  }
+
+  function refazerModulo() {
+    if (moduloAtual) iniciarQuiz(moduloAtual);
+  }
+
+  function voltarInicio() {
+    if (audioBg) {
+      audioBg.pause();
+      audioBg.currentTime = 0;
+    }
+    moduloAtual = "";
+    questoesAtual = [];
+    indiceQuestao = 0;
+    acertos = 0;
+    trocarTela(screenStart);
+  }
+
+  montarMenu();
+</script>
+</body>
+</html>
