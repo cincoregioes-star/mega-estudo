@@ -1,193 +1,876 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <meta name="theme-color" content="#061426">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Gabarito Data Center 2026 | Segurança, EHS e Qualidade</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA ESTUDO | Simulados para profissões</title>
+  <meta name="description" content="MEGA ESTUDO: portal de simulados gratuitos para profissões, concursos, Data Center e ENEM." />
   <style>
-    :root{
-      --bg:#020912;--bg2:#061426;--panel:#0a1d31;--panel2:#0d2942;
-      --cyan:#13d9ff;--cyan2:#9ceeff;--lime:#c7ff3f;--gold:#ffc53d;
-      --green:#38eda0;--red:#ff5572;--white:#f7fbff;--muted:#a9bfd1;
-      --line:rgba(127,226,255,.2);--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.42)
+    :root {
+      --bg:#05080f;
+      --bg2:#07121f;
+      --card:rgba(255,255,255,.075);
+      --card2:rgba(255,255,255,.12);
+      --line:rgba(255,255,255,.14);
+      --text:#f5f7fb;
+      --muted:#b7c3d8;
+      --green:#38f2a6;
+      --blue:#42b7ff;
+      --gold:#ffd36a;
+      --pink:#ff4fd8;
+      --purple:#a78bfa;
+      --red:#ff5f73;
+      --shadow:0 24px 80px rgba(0,0,0,.38);
+      --radius:28px;
+      --max:1180px;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:
-      radial-gradient(circle at 10% 0,rgba(19,217,255,.19),transparent 30rem),
-      radial-gradient(circle at 95% 6%,rgba(199,255,63,.1),transparent 25rem),
-      linear-gradient(145deg,var(--bg),var(--bg2) 52%,#041b2a)}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(127,226,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(127,226,255,.14) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent 82%)}
-    button,input{font:inherit}button{cursor:pointer}a{color:var(--cyan2)}
-    .shell{position:relative;z-index:1;width:min(1120px,calc(100% - 30px));margin:auto}
-    .topbar{padding:19px 0 8px}
-    .topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .brand{display:flex;align-items:center;gap:12px;color:var(--white);text-decoration:none}
-    .logo{width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(19,217,255,.23),rgba(199,255,63,.08));box-shadow:0 0 35px rgba(19,217,255,.16)}
-    .logo svg{width:40px;height:40px}.brand strong{display:block;letter-spacing:.07em}.brand small{display:block;color:var(--gold);font-size:.67rem;letter-spacing:.2em;margin-top:3px}
-    .sound{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(2,9,18,.66)}
-    .sound button{display:flex;align-items:center;gap:7px;color:var(--white);background:none;border:0;padding:5px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-    .sound button.off .dot{background:var(--red);box-shadow:0 0 12px var(--red)}.sound input{width:80px;accent-color:var(--cyan)}
-    main{padding:34px 0 58px}.view[hidden]{display:none!important}
-    .panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(13,41,66,.94),rgba(6,20,38,.9));box-shadow:var(--shadow);backdrop-filter:blur(14px)}
-    .hero{display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden}.hero__copy{padding:clamp(28px,5vw,52px);position:relative}.hero__copy:after{content:"";position:absolute;width:250px;height:250px;right:-140px;top:-140px;border:40px solid rgba(19,217,255,.06);border-radius:50%}
-    .tag{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:900;font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 17px}.tag:before{content:"";width:26px;height:2px;background:var(--lime);box-shadow:0 0 12px var(--lime)}
-    h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(2.15rem,5.6vw,4.45rem);line-height:.97;letter-spacing:-.055em;margin-bottom:18px}.hero h1 span{display:block;color:var(--cyan)}
-    .lead{color:#d1dfeb;line-height:1.7;font-size:clamp(.98rem,2vw,1.1rem);max-width:710px}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.chip{padding:8px 11px;border:1px solid rgba(19,217,255,.25);border-radius:999px;background:rgba(19,217,255,.08);font-size:.79rem;color:#daf8ff}
-    .hero__side{padding:28px;background:linear-gradient(145deg,rgba(255,197,61,.1),rgba(2,9,18,.35));display:flex;flex-direction:column;justify-content:center;gap:13px}.premium-stamp{align-self:flex-start;padding:8px 11px;border:1px solid rgba(255,197,61,.46);border-radius:9px;color:var(--gold);font-size:.74rem;font-weight:900;letter-spacing:.12em}.hero__side strong{font-size:3.5rem;line-height:1;color:var(--cyan)}.hero__side p{color:var(--muted);line-height:1.55;margin:0}
-    .section-head{text-align:center;margin:41px 0 18px}.section-head h2{font-size:clamp(1.55rem,4vw,2.3rem);letter-spacing:-.035em;margin-bottom:7px}.section-head p{color:var(--muted);margin:0}
-    .module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.module{padding:24px;position:relative;overflow:hidden}.module__number{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(19,217,255,.29);border-radius:13px;background:rgba(19,217,255,.11);color:var(--cyan);font-weight:900;margin-bottom:16px}.module h3{font-size:1.25rem;margin-bottom:8px}.module p{color:var(--muted);line-height:1.58;min-height:50px}.module__meta{display:flex;justify-content:space-between;gap:10px;color:#d5e4ef;font-size:.8rem;margin:17px 0 13px}.track{height:8px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08);margin-bottom:17px}.track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .35s}
-    .btn{border:0;border-radius:13px;padding:13px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:850;transition:transform .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn--primary{background:linear-gradient(95deg,var(--cyan),#57e5ff 48%,var(--lime));color:#03101a;box-shadow:0 12px 34px rgba(19,217,255,.16)}.btn--ghost{color:var(--white);background:rgba(19,217,255,.08);border:1px solid rgba(19,217,255,.26)}.btn--danger{color:#ffc4cd;background:rgba(255,85,114,.09);border:1px solid rgba(255,85,114,.28)}.btn--block{width:100%}
-    .notice{margin-top:18px;padding:17px 19px;border:1px solid rgba(255,197,61,.27);border-radius:16px;background:rgba(255,197,61,.07);color:#ffe8b0;font-size:.87rem;line-height:1.6}
-    .quiz-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}.quiz-head small{display:block;color:var(--lime);font-weight:900;letter-spacing:.12em;text-transform:uppercase}.quiz-head h1{font-size:clamp(1.7rem,4vw,2.65rem);margin:7px 0 0}.timer{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(2,9,18,.67);font-variant-numeric:tabular-nums}.timer.warn{color:var(--gold);border-color:rgba(255,197,61,.46)}.timer.danger{color:#ffc2cc;border-color:rgba(255,85,114,.52);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 23px rgba(255,85,114,.2)}}
-    .progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-bottom:8px}.quiz-progress{margin-bottom:18px}
-    .question{padding:clamp(24px,5vw,41px)}.question__type{color:var(--cyan2);text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:900;margin-bottom:14px}.question h2{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.4;letter-spacing:-.025em;margin-bottom:24px}.options{display:grid;gap:11px}.option{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:rgba(2,9,18,.47);color:var(--white);display:grid;grid-template-columns:37px 1fr;gap:12px;align-items:center;text-align:left;line-height:1.48;transition:.18s}.option:hover:not(:disabled){transform:translateX(3px);border-color:rgba(19,217,255,.48);background:rgba(19,217,255,.08)}.option:disabled{cursor:default}.letter{width:35px;height:35px;display:grid;place-items:center;border-radius:10px;color:var(--cyan2);font-weight:900;background:rgba(19,217,255,.09);border:1px solid rgba(19,217,255,.19)}.option.correct{border-color:rgba(56,237,160,.64);background:rgba(56,237,160,.1)}.option.correct .letter{background:var(--green);color:#03150e;border-color:var(--green)}.option.wrong{border-color:rgba(255,85,114,.64);background:rgba(255,85,114,.1)}.option.wrong .letter{background:var(--red);color:#fff;border-color:var(--red)}
-    .feedback{margin-top:19px;padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(2,9,18,.52);line-height:1.6}.feedback.good{border-color:rgba(56,237,160,.37)}.feedback.bad{border-color:rgba(255,85,114,.37)}.feedback strong{display:block;margin-bottom:4px}.feedback p{color:#cbdbe6;margin:0}.quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:13px;margin-top:18px}
-    .result{padding:clamp(27px,5vw,47px);text-align:center}.result__badge{display:inline-block;padding:8px 11px;border:1px solid rgba(199,255,63,.31);border-radius:999px;color:var(--lime);font-size:.72rem;font-weight:900;letter-spacing:.12em}.result h1{font-size:clamp(2rem,5vw,3.3rem);margin:18px 0 8px}.result>p{color:var(--muted);line-height:1.65}.score-ring{--score:0;width:180px;height:180px;margin:26px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--lime) calc(var(--score)*1%),rgba(255,255,255,.08) 0);position:relative}.score-ring:before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bg2);border:1px solid var(--line)}.score-ring div{position:relative}.score-ring b{display:block;font-size:3rem;line-height:1}.score-ring span{font-size:.78rem;color:var(--muted)}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:650px;margin:0 auto 25px}.result-stat{padding:17px;border:1px solid var(--line);border-radius:15px;background:rgba(2,9,18,.36)}.result-stat b{display:block;font-size:1.35rem;color:var(--cyan2)}.result-stat span{font-size:.76rem;color:var(--muted)}.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.review{text-align:left;margin-top:27px}.review h2{margin-bottom:13px}.review-item{padding:17px;margin-bottom:10px;border:1px solid var(--line);border-radius:15px;background:rgba(2,9,18,.38)}.review-item strong{display:block;line-height:1.45;margin-bottom:7px}.review-item p{font-size:.89rem;line-height:1.55;margin:5px 0;color:var(--muted)}.review-item .right{color:var(--green)}.review-item .chosen{color:#ffbdc8}
-    footer{position:relative;z-index:1;padding:27px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.81rem;line-height:1.6}.footer-inner{display:flex;justify-content:space-between;gap:24px}.footer-inner p{margin:0}.footer-inner div:last-child{text-align:right}
-    .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-    @media(max-width:780px){.hero{grid-template-columns:1fr}.hero__side{min-height:230px}.module-grid{grid-template-columns:1fr}}
-    @media(max-width:580px){.shell{width:min(100% - 22px,1120px)}.logo{width:47px;height:47px}.brand strong{font-size:.88rem}.brand small{font-size:.58rem}.sound input,.sound-label{display:none}.hero,.panel{border-radius:18px}.hero__copy{padding:27px 21px}.quiz-head{align-items:flex-start}.timer{padding:8px 10px}.quiz-actions{align-items:stretch;flex-direction:column-reverse}.quiz-actions .btn{width:100%}.result-stats{grid-template-columns:1fr}.footer-inner{display:block}.footer-inner div:last-child{text-align:left;margin-top:12px}.option{grid-template-columns:34px 1fr;padding:13px}.letter{width:32px;height:32px}}
-    @media print{body{background:#fff;color:#111}.topbar,#homeView,#quizView,footer,.result-actions{display:none!important}.result{box-shadow:none;background:#fff;border:1px solid #bbb}.score-ring:before{background:#fff}.result h1,.score-ring b{color:#111}.review-item{background:#fff;color:#111}.review-item p{color:#333}}
+
+    * {box-sizing:border-box;margin:0;padding:0}
+    html {scroll-behavior:smooth}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(56,242,166,.18), transparent 26%),
+        radial-gradient(circle at 86% 12%, rgba(66,183,255,.16), transparent 26%),
+        radial-gradient(circle at 50% 80%, rgba(255,79,216,.11), transparent 30%),
+        linear-gradient(180deg,#05080f 0%,#07121f 44%,#05080f 100%);
+      background-size: 48px 48px, 48px 48px, auto, auto, auto, auto;
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a {color:inherit;text-decoration:none}
+    .container {width:min(var(--max),calc(100% - 32px));margin:0 auto}
+
+    .ticker {background:#020509;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+    .ticker-track {display:inline-flex;gap:42px;padding:13px 0;animation:ticker 28s linear infinite;color:#d9e7f7;font-weight:900;letter-spacing:.03em}
+    .ticker-track span {color:var(--gold)}
+    @keyframes ticker {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    header {position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(5,8,15,.78);border-bottom:1px solid var(--line)}
+    .nav {height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand {display:flex;align-items:center;gap:13px;font-weight:950;letter-spacing:-.03em}
+    .brand-mark {width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#ff8a00);color:#05080f;font-size:28px;box-shadow:0 0 42px rgba(255,211,106,.28)}
+    .brand small {display:block;color:var(--muted);font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:2px}
+    .brand strong {font-size:22px}
+    .brand strong em {color:var(--gold);font-style:normal}
+    .nav-links {display:flex;align-items:center;gap:16px;color:var(--muted);font-size:14px;font-weight:800}
+    .nav-links a:hover {color:var(--gold)}
+
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 18px;font-weight:950;cursor:pointer;transition:.25s ease;text-align:center;font-size:14px}
+    .btn:hover {transform:translateY(-2px);filter:brightness(1.08)}
+    .btn-primary {background:linear-gradient(135deg,var(--gold),#ff8a00);color:#07111f;box-shadow:0 18px 48px rgba(255,211,106,.18)}
+    .btn-ghost {background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+    .btn-muted {background:rgba(255,255,255,.12);color:var(--muted);border:1px solid var(--line);cursor:default}
+    .btn-muted:hover {transform:none;filter:none}
+
+    .hero {min-height:calc(100vh - 124px);display:grid;align-items:start;padding:54px 0 48px;position:relative}
+    .hero-grid {display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+    .hero-copy {display:flex;flex-direction:column;align-items:center;text-align:center}
+    .eyebrow {display:inline-flex;align-items:center;gap:10px;color:var(--gold);background:rgba(255,211,106,.09);border:1px solid rgba(255,211,106,.26);padding:9px 14px;border-radius:999px;font-weight:950;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+    .hero-title {font-size:clamp(64px,11vw,132px);line-height:.82;letter-spacing:.025em;margin-bottom:28px;text-transform:uppercase}
+    .hero-title span {display:block}
+    .hero-title span:first-child {color:#eafaff;text-shadow:0 0 8px #fff,0 0 22px var(--blue),0 0 54px rgba(66,183,255,.8);animation:neon-blue 2.8s ease-in-out infinite alternate}
+    .hero-title span:last-child {margin-top:12px;color:#fff0fd;text-shadow:0 0 8px #fff,0 0 24px var(--pink),0 0 58px rgba(255,79,216,.75);animation:neon-pink 3.2s ease-in-out infinite alternate}
+    @keyframes neon-blue {from{filter:brightness(.85)}to{filter:brightness(1.3)}}
+    @keyframes neon-pink {from{filter:brightness(1.2)}to{filter:brightness(.82)}}
+    .gradient-text {background:linear-gradient(135deg,#fff,var(--gold),var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle {font-size:clamp(18px,2vw,24px);color:#d8e5f7;line-height:1.45;max-width:780px;font-weight:800;margin-bottom:18px}
+    .definition {color:var(--muted);font-size:16px;line-height:1.75;max-width:780px;margin-bottom:28px}
+    .hero-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:26px}
+    .hero-stats {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:860px}
+    .stat {border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:20px;padding:17px}
+    .stat strong {display:block;font-size:26px;color:var(--gold);margin-bottom:4px}
+    .stat span {color:var(--muted);font-size:13px;line-height:1.35;font-weight:800}
+
+    .hero-panel {width:min(100%,900px);margin:0 auto;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));border-radius:34px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero-panel::before {content:"";position:absolute;width:320px;height:320px;background:rgba(255,211,106,.13);filter:blur(36px);border-radius:50%;right:-120px;top:-120px}
+    .browser {position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#07111d;min-height:500px}
+    .browser-top {height:46px;display:flex;align-items:center;gap:8px;padding:0 15px;background:rgba(255,255,255,.08);border-bottom:1px solid var(--line)}
+    .dot {width:10px;height:10px;border-radius:50%;background:var(--red)} .dot:nth-child(2){background:var(--gold)} .dot:nth-child(3){background:var(--green)}
+    .browser-body {padding:22px}
+    .dash-title {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .dash-title h2 {font-size:27px;letter-spacing:-.04em}
+    .pill {padding:8px 11px;border-radius:999px;background:rgba(56,242,166,.12);border:1px solid rgba(56,242,166,.28);color:var(--green);font-size:12px;font-weight:950}
+    .mini-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:16px}
+    .mini-card {padding:17px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+    .mini-card b {display:block;font-size:24px;margin-bottom:5px;color:#fff}
+    .mini-card small {color:var(--muted);font-weight:800}
+    .flow {margin-top:18px;display:grid;gap:12px}
+    .flow-row {display:grid;grid-template-columns:126px 1fr;gap:12px;align-items:center;color:var(--muted);font-size:13px;font-weight:900}
+    .bar {height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+    .bar i {display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--gold),var(--pink),var(--blue));width:var(--w)}
+
+    .search-zone {padding:26px 0 6px}
+    .search-panel {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:26px;padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.18)}
+    .search-panel input {width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);color:#fff;border-radius:18px;padding:16px 18px;outline:none;font-size:15px;font-weight:800}
+    .search-panel input::placeholder {color:#8fa0ba}
+    .filters {display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .filter {border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:999px;padding:12px 14px;font-weight:950;cursor:pointer}
+    .filter.active {background:linear-gradient(135deg,var(--gold),#ff8a00);color:#07111f;border-color:transparent}
+
+    .section {padding:76px 0}
+    .section-head {max-width:880px;margin-bottom:30px}
+    .section-head h2 {font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.055em;margin-bottom:16px}
+    .section-head p {color:var(--muted);font-size:17px;line-height:1.7;font-weight:700}
+    .catalog-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+    .project-card {border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.045));border-radius:var(--radius);padding:24px;box-shadow:0 18px 48px rgba(0,0,0,.18);transition:.25s ease;position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;isolation:isolate}
+    .project-card::before {content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 8%,var(--accentA,rgba(255,211,106,.18)),transparent 30%),radial-gradient(circle at 12% 84%,var(--accentB,rgba(66,183,255,.12)),transparent 32%);z-index:-1}
+    .project-card:hover {transform:translateY(-7px);border-color:rgba(255,211,106,.38);box-shadow:0 24px 80px rgba(255,211,106,.13)}
+    .project-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+    .chip {display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);color:#dce8f8;font-size:12px;font-weight:950;line-height:1.2}
+    .chip-strong {background:rgba(255,211,106,.14);border-color:rgba(255,211,106,.24);color:#ffe08a}
+    .project-card h3 {font-size:23px;line-height:1.12;letter-spacing:-.025em;margin-bottom:10px}
+    .project-card p {color:var(--muted);line-height:1.6;font-size:14px;font-weight:700;flex:1}
+    .price-panel {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 15px;padding:14px;border-radius:18px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.12)}
+    .price-panel span {color:#8fa0ba;font-size:12px;text-transform:uppercase;font-weight:950;letter-spacing:.08em}
+    .price-panel strong {font-size:26px;line-height:1;color:#fff}
+    .project-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .project-actions.one {grid-template-columns:1fr}
+
+    .color-enem,.color-copa {--accentA:rgba(56,242,166,.22);--accentB:rgba(66,183,255,.16)}
+    .color-redacao,.color-portugues,.color-enfermagem {--accentA:rgba(255,79,216,.22);--accentB:rgba(255,95,115,.14)}
+    .color-revisao,.color-atualidades,.color-quimica,.color-transito {--accentA:rgba(255,211,106,.22);--accentB:rgba(255,138,0,.14)}
+    .color-sociologia,.color-fisica,.color-ingles,.color-data,.color-offshore,.color-tjce,.color-datacenter {--accentA:rgba(66,183,255,.22);--accentB:rgba(167,139,250,.14)}
+    .color-matematica,.color-filosofia,.color-literatura,.color-artes,.color-camara,.color-franquia,.color-elearning {--accentA:rgba(167,139,250,.22);--accentB:rgba(255,79,216,.14)}
+    .color-biologia,.color-geografia,.color-edfisica,.color-sefaz,.color-inss,.color-bancaria,.color-administrativo,.color-escola {--accentA:rgba(56,242,166,.22);--accentB:rgba(255,211,106,.12)}
+
+    .radar {padding:76px 0}
+    .radar-card {border:1px solid rgba(255,211,106,.30);background:radial-gradient(circle at 10% 15%,rgba(255,211,106,.18),transparent 32%),radial-gradient(circle at 90% 20%,rgba(66,183,255,.15),transparent 30%),linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.045));border-radius:36px;padding:36px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+    .radar-card h2 {font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.055em;margin:12px 0;color:#fff}
+    .radar-card p {color:#d9e6f8;line-height:1.7;font-weight:750;font-size:17px}
+    .reward-list {display:grid;gap:12px}
+    .reward-list div {padding:15px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:900;color:#edf6ff}
+    .reward-list b {color:var(--gold)}
+
+    .method-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .method-card {border:1px solid var(--line);background:rgba(255,255,255,.065);border-radius:26px;padding:24px;transition:.25s ease}
+    .method-card:hover {transform:translateY(-5px);border-color:rgba(66,183,255,.32)}
+    .method-icon {width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--blue));color:#07111f;font-size:24px;margin-bottom:16px}
+    .method-card h3 {font-size:21px;margin-bottom:8px}
+    .method-card p {color:var(--muted);font-weight:700;line-height:1.6;font-size:14px}
+
+    .cta {padding:76px 0}
+    .cta-box {border:1px solid rgba(56,242,166,.28);background:radial-gradient(circle at 12% 18%,rgba(56,242,166,.20),transparent 30%),radial-gradient(circle at 84% 14%,rgba(255,79,216,.16),transparent 28%),linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border-radius:36px;padding:46px;text-align:center;box-shadow:var(--shadow)}
+    .cta-box h2 {font-size:clamp(34px,4.4vw,60px);letter-spacing:-.055em;line-height:1;margin-bottom:16px}
+    .cta-box p {color:#d9e6f8;line-height:1.7;max-width:780px;margin:0 auto 24px;font-weight:750;font-size:17px}
+
+    footer {border-top:1px solid var(--line);padding:30px 0;color:var(--muted);background:rgba(0,0,0,.24)}
+    .footer-inner {display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:800}
+    .mobile-cta {position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:18px;background:rgba(7,12,20,.95);border:1px solid rgba(255,255,255,.10);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+    .mobile-cta small {display:block;color:var(--muted);font-size:12px}
+    .mobile-cta strong {display:block;font-size:15px;line-height:1.2}
+    .hidden {display:none!important}
+
+    @media(max-width:1050px) {
+      .hero-grid,.radar-card {grid-template-columns:1fr}
+      .catalog-grid {grid-template-columns:repeat(2,1fr)}
+      .method-grid,.hero-stats {grid-template-columns:repeat(2,1fr)}
+      .browser {min-height:auto}
+    }
+    @media(max-width:760px) {
+      .nav {height:auto;min-height:72px;padding:12px 0}
+      .nav-links {display:none}
+      .hero {padding-top:46px;min-height:auto}
+      .hero-title {font-size:clamp(48px,15vw,80px)}
+      .hero-stats,.catalog-grid,.method-grid,.mini-grid,.search-panel {grid-template-columns:1fr}
+      .filters {justify-content:flex-start}
+      .flow-row {grid-template-columns:1fr}
+      .section {padding:54px 0}
+      .radar,.cta {padding:54px 0}
+      .radar-card,.cta-box {padding:28px 20px}
+      .mobile-cta {display:flex}
+      body {padding-bottom:92px}
+      .project-actions {grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hero-title span {animation:none}
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell topbar__inner">
-      <a class="brand" id="brandHome" href="#" aria-label="Voltar ao início">
-        <span class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="7" y="5" width="34" height="38" rx="7" stroke="#13d9ff" stroke-width="2"/><path d="M13 14h22M13 23h22M13 32h22" stroke="#9ceeff" stroke-width="2"/><circle cx="16" cy="14" r="2" fill="#c7ff3f"/><circle cx="16" cy="23" r="2" fill="#c7ff3f"/><circle cx="16" cy="32" r="2" fill="#ffc53d"/><path d="M29 11v6m0 3v6m0 3v6" stroke="#13d9ff" stroke-width="2" stroke-linecap="round"/></svg></span>
-        <span><strong>GABARITO DATA CENTER</strong><small>ACESSO GRATUITO</small></span>
+  <div class="ticker">
+    <div class="ticker-track">
+      <div><span>MEGA ESTUDO</span> • ENEM • Concursos • Data Center • Profissões • Simulados gratuitos • Acesso livre • Treino objetivo • <span>MEGA ESTUDO</span> • ENEM • Concursos • Data Center • Profissões • Simulados gratuitos • Acesso livre • Treino objetivo •</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-mark">✓</span>
+        <span><strong>MEGA <em>ESTUDO</em></strong><small>Simulados Digitais</small></span>
       </a>
-      <div class="sound" aria-label="Controles de áudio">
-        <button id="soundToggle" type="button" aria-pressed="true"><span class="dot"></span><span class="sound-label">Som ligado</span></button>
-        <label class="sr-only" for="volume">Volume</label><input id="volume" type="range" min="0" max="1" value="0.35" step="0.05">
-      </div>
+      <nav class="nav-links">
+        <a href="#ensino">Ensino</a>
+        <a href="#concursos">Concursos</a>
+        <a href="#datacenter">Data Center</a>
+        <a href="#profissoes">Profissões</a>
+      </nav>
+      <a class="btn btn-primary" href="#ensino">ENEM gratuito</a>
     </div>
   </header>
 
-  <main class="shell">
-    <section class="view" id="homeView">
-      <div class="hero panel">
-        <div class="hero__copy"><p class="tag">Acesso gratuito • estudo livre</p><h1 id="heroTitle"></h1><p class="lead" id="heroLead"></p><div class="chips"><span class="chip" id="moduleChip"></span><span class="chip" id="questionChip"></span><span class="chip">Correção comentada</span><span class="chip">Áudios ativos</span><span class="chip">Progresso salvo</span></div></div>
-        <aside class="hero__side"><span class="premium-stamp">CONTEÚDO GRATUITO</span><strong id="questionTotal"></strong><p>questões para atualização profissional. Todos os módulos estão liberados e o melhor resultado fica salvo neste dispositivo.</p></aside>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Portal oficial de simulados digitais</div>
+          <h1 class="hero-title"><span>MEGA</span><span>ESTUDO</span></h1>
+          <p class="subtitle">Simulados gratuitos para várias profissões, Data Center, concursos e ENEM.</p>
+          <p class="definition">Escolha a área, abra o recurso gratuito e pratique no seu ritmo. Os simulados ainda em preparação são identificados no catálogo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">Ver catálogo completo</a>
+            <a class="btn btn-ghost" href="#datacenter">Trilha Data Center (12 cursos)</a>
+            <a class="btn btn-ghost" href="#ensino">Começar pelo ENEM</a>
+            <a class="btn btn-ghost" href="#concursos">Ver concursos</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>54</strong><span>itens catalogados no portal</span></div>
+            <div class="stat"><strong>21</strong><span>itens em Ensino e ENEM</span></div>
+            <div class="stat"><strong>12</strong><span>simulados completos de Data Center</span></div>
+            <div class="stat"><strong>24</strong><span>treinos para Concursos e Profissões</span></div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="browser">
+            <div class="browser-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="browser-body">
+              <div class="dash-title"><h2>Painel MEGA ESTUDO</h2><span class="pill">Catálogo ativo</span></div>
+              <div class="mini-grid">
+                <div class="mini-card"><b>ENEM Completo</b><small>17 disciplinas gratuitas</small></div>
+                <div class="mini-card"><b>Data Center</b><small>12 trilhas • 1.600 questões</small></div>
+                <div class="mini-card"><b>Concursos</b><small>Municipais e estaduais</small></div>
+                <div class="mini-card"><b>Gratuito</b><small>Treinos sem cobrança</small></div>
+              </div>
+              <div class="flow">
+                <div class="flow-row"><span>Organização</span><div class="bar"><i style="--w:94%"></i></div></div>
+                <div class="flow-row"><span>Data Center</span><div class="bar"><i style="--w:100%"></i></div></div>
+                <div class="flow-row"><span>Catálogo</span><div class="bar"><i style="--w:100%"></i></div></div>
+                <div class="flow-row"><span>Mobile</span><div class="bar"><i style="--w:92%"></i></div></div>
+              </div>
+              <div style="margin-top:22px" class="mini-card">
+                <b>Escolha → Estude → Pratique</b>
+                <small>Fluxo simples para encontrar e abrir os recursos gratuitos publicados.</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="section-head"><h2>Escolha um módulo</h2><p>Cada módulo possui 20 questões, alternativas embaralhadas e comentário imediato.</p></div>
-      <div class="module-grid" id="moduleGrid"></div>
-      <div class="notice"><strong>Aviso profissional:</strong> este material é independente e educacional. Procedimentos locais, normas vigentes, análise de risco, autorização formal e orientação de profissionais habilitados sempre prevalecem. O simulado não habilita o aluno a executar atividades críticas.</div>
     </section>
 
-    <section class="view" id="quizView" hidden>
-      <div class="quiz-head"><div><small id="quizLabel">Gratuito 2026</small><h1 id="quizTitle"></h1></div><div class="timer" id="timerBox"><span aria-hidden="true">◷</span><b id="timerText">01:15</b></div></div>
-      <div class="quiz-progress"><div class="progress-meta"><span id="counter">Questão 1 de 20</span><span id="liveScore">0 acertos</span></div><div class="track"><span id="quizBar" style="width:0"></span></div></div>
-      <article class="question panel"><div class="question__type" id="questionType">Conhecimento aplicado</div><h2 id="questionText"></h2><div class="options" id="options"></div><div class="feedback" id="feedback" hidden aria-live="polite"><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div></article>
-      <div class="quiz-actions"><button class="btn btn--danger" id="exitQuiz" type="button">Sair do módulo</button><button class="btn btn--primary" id="nextQuestion" type="button" hidden>Próxima questão</button></div>
+    <section class="search-zone" id="catalogo">
+      <div class="container">
+        <div class="search-panel">
+          <input id="searchInput" type="search" placeholder="Buscar simulado, disciplina, concurso, data center ou profissão..." />
+          <div class="filters">
+            <button class="filter active" data-filter="todos">Todos</button>
+            <button class="filter" data-filter="ensino">Ensino</button>
+            <button class="filter" data-filter="concursos">Concursos</button>
+            <button class="filter" data-filter="datacenter">Data Center</button>
+            <button class="filter" data-filter="profissoes">Profissões</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="view" id="resultView" hidden>
-      <article class="result panel"><span class="result__badge">MÓDULO CONCLUÍDO</span><h1 id="resultTitle">Seu resultado</h1><p id="resultMessage"></p><div class="score-ring" id="scoreRing"><div><b id="resultPercent">0%</b><span>aproveitamento</span></div></div><div class="result-stats"><div class="result-stat"><b id="resultCorrect">0/20</b><span>acertos</span></div><div class="result-stat"><b id="resultWrong">0</b><span>erros ou tempo esgotado</span></div><div class="result-stat"><b id="resultTime">00:00</b><span>tempo total</span></div></div><div class="result-actions"><button class="btn btn--primary" id="retry" type="button">Refazer módulo</button><button class="btn btn--ghost" id="returnHome" type="button">Escolher outro módulo</button><button class="btn btn--ghost" id="printResult" type="button">Imprimir resultado</button></div><div class="review" id="review"><h2>Revisão das questões erradas</h2><div id="reviewList"></div></div></article>
+    <section class="section" id="ensino">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 1</div>
+          <h2>Ensino e ENEM (17 disciplinas)</h2>
+          <p>Simulados escolares, ENEM e produtos digitais por disciplina.</p>
+        </div>
+        <div class="catalog-grid">
+
+          <article class="project-card color-redacao" data-area="ensino" data-search="ensino e db enem db enem redação enem gratuito treino de redação com estrutura, repertório, conclusão e temas modelo.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Redação</span><span class="chip">DB ENEM</span></div>
+            <h3>Redação ENEM</h3>
+            <p>Treino de redação com estrutura, repertório, conclusão e temas modelo.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/redacao/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-revisao" data-area="ensino" data-search="ensino e db enem db enem revisão final enem gratuito revisão rápida com questões selecionadas para reta final.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Revisão</span><span class="chip">DB ENEM</span></div>
+            <h3>Revisão Final ENEM</h3>
+            <p>Revisão rápida com questões selecionadas para reta final.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/revisao-final/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-atualidades" data-area="ensino" data-search="ensino e db enem db enem atualidades enem gratuito temas recentes conectados às competências do enem.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Atualidades ENEM</h3>
+            <p>Temas recentes conectados às competências do ENEM.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/atualidades/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-sociologia" data-area="ensino" data-search="ensino e db enem db enem sociologia enem gratuito cultura, trabalho, desigualdade, cidadania e movimentos sociais.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Sociologia ENEM</h3>
+            <p>Cultura, trabalho, desigualdade, cidadania e movimentos sociais.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/sociologia/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-matematica" data-area="ensino" data-search="ensino e db enem db enem matemática enem gratuito questões objetivas de matemática aplicada no padrão enem.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Matemática ENEM</h3>
+            <p>Questões objetivas de matemática aplicada no padrão ENEM.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/matematica/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-fisica" data-area="ensino" data-search="ensino e db enem db enem física enem gratuito energia, mecânica, eletricidade, ondas e interpretação de problemas.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Física ENEM</h3>
+            <p>Energia, mecânica, eletricidade, ondas e interpretação de problemas.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/fisica/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-quimica" data-area="ensino" data-search="ensino e db enem db enem química enem gratuito química geral, orgânica, ambiental e interpretação de gráficos.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Química ENEM</h3>
+            <p>Química geral, orgânica, ambiental e interpretação de gráficos.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/quimica/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-biologia" data-area="ensino" data-search="ensino e db enem db enem biologia enem gratuito ecologia, genética, fisiologia, evolução e saúde pública.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Biologia ENEM</h3>
+            <p>Ecologia, genética, fisiologia, evolução e saúde pública.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/biologia/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-filosofia" data-area="ensino" data-search="ensino e db enem db enem filosofia enem gratuito pensadores, ética, política, conhecimento e sociedade.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Filosofia ENEM</h3>
+            <p>Pensadores, ética, política, conhecimento e sociedade.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/filosofia/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-historia" data-area="ensino" data-search="ensino e db enem db enem história enem gratuito brasil, mundo contemporâneo, cidadania e interpretação histórica.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>História ENEM</h3>
+            <p>Brasil, mundo contemporâneo, cidadania e interpretação histórica.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/historia/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-geografia" data-area="ensino" data-search="ensino e db enem db enem geografia enem gratuito geopolítica, urbanização, clima, cartografia e atualidades.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Geografia ENEM</h3>
+            <p>Geopolítica, urbanização, clima, cartografia e atualidades.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/geografia/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-portugues" data-area="ensino" data-search="ensino e db enem db enem português enem gratuito simulado por disciplina com questões digitais e revisão objetiva.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Português ENEM</h3>
+            <p>Simulado por disciplina com questões digitais e revisão objetiva.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/portugues/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-literatura" data-area="ensino" data-search="ensino e db enem db enem literatura enem gratuito treino focado em escolas literárias, interpretação e autores cobrados.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Literatura ENEM</h3>
+            <p>Treino focado em escolas literárias, interpretação e autores cobrados.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/literatura/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-ingles" data-area="ensino" data-search="ensino e db enem db enem inglês enem gratuito leitura, vocabulário, interpretação e estratégias para prova.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Inglês ENEM</h3>
+            <p>Leitura, vocabulário, interpretação e estratégias para prova.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/ingles/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-espanhol" data-area="ensino" data-search="ensino e db enem db enem espanhol enem gratuito simulado de língua espanhola com foco em interpretação textual.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Espanhol ENEM</h3>
+            <p>Simulado de língua espanhola com foco em interpretação textual.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/espanhol/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-artes" data-area="ensino" data-search="ensino e db enem db enem artes enem gratuito arte, cultura, linguagem visual e movimentos artísticos.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Artes ENEM</h3>
+            <p>Arte, cultura, linguagem visual e movimentos artísticos.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/artes/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-edfisica" data-area="ensino" data-search="ensino e db enem db enem educação física enem gratuito saúde, corpo, esporte, cultura corporal e qualidade de vida.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Gratuito</span><span class="chip">DB ENEM</span></div>
+            <h3>Educação Física ENEM</h3>
+            <p>Saúde, corpo, esporte, cultura corporal e qualidade de vida.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="enem/ed-fisica/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-escola" data-area="ensino" data-search="ensino e db enem ensino médio mega estudo revisão nacional 1º ano estrutura ampla de revisão para estudantes do 1º ano do ensino médio.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Em preparação</span><span class="chip">Ensino Médio</span></div>
+            <h3>MEGA ESTUDO — Revisão Nacional 1º Ano</h3>
+            <p>Estrutura ampla de revisão para estudantes do 1º ano do ensino médio.</p>
+            <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+          </article>
+
+          <article class="project-card color-escola" data-area="ensino" data-search="ensino e db enem ensino médio mega estudo revisão gamificada 1º ano revisão com experiência leve, visual e gamificada.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Em preparação</span><span class="chip">Ensino Médio</span></div>
+            <h3>MEGA ESTUDO — Revisão Gamificada 1º Ano</h3>
+            <p>Revisão com experiência leve, visual e gamificada.</p>
+            <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concursos">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 2</div>
+          <h2>Concursos</h2>
+          <p>Treinos digitais para concursos municipais, estaduais e áreas administrativas.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="project-card color-sefaz" data-area="concursos" data-search="concursos concurso estadual sefaz ce 2026 — auditor-fiscal gratuito fcc com 13 módulos, 260 questões comentadas e treino discursivo.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Novo</span><span class="chip">Concurso Estadual</span></div>
+            <h3>SEFAZ CE 2026 — Auditor-Fiscal</h3>
+            <p>Gratuito FCC com 13 módulos, 260 questões comentadas, treino discursivo e 20 pacotes no álbum.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/sefaz-ce-2026/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-tjce" data-area="concursos" data-search="concursos concurso estadual tj ce 2026 — técnico/analista judiciário simulado no estilo fcc com módulos por disciplina e treinamento gratuito.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Novo</span><span class="chip">Concurso Estadual</span></div>
+            <h3>TJ CE 2026 — Técnico/Analista Judiciário</h3>
+            <p>Simulado no estilo FCC com acesso gratuito para praticar os conteúdos do concurso.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/tj-ce-2026/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-camara" data-area="concursos" data-search="concursos concurso municipal câmara de beberibe — analista administrativo simulado direcionado para área administrativa municipal.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Municipal</span><span class="chip">Concurso Municipal</span></div>
+            <h3>Câmara de Beberibe — Analista Administrativo</h3>
+            <p>Simulado direcionado para área administrativa municipal.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/camara-beberibe-analista/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-administrativo" data-area="concursos" data-search="concursos concurso administrativo concurso analista administrativo treinamento para cargos administrativos em prefeituras, câmaras e órgãos públicos.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Administrativo</span><span class="chip">Concurso Administrativo</span></div>
+            <h3>Concurso Analista Administrativo</h3>
+            <p>Treinamento para cargos administrativos em prefeituras, câmaras e órgãos públicos.</p>
+            <div class="price-panel"><span>Status</span><strong>Em breve</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em breve</span></div>
+          </article>
+
+          <article class="project-card color-inss" data-area="concursos" data-search="concursos concurso previdenciário mega estudo inss área gratuito simulado para revisão de conhecimentos cobrados em concursos previdenciários.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">INSS</span><span class="chip">Concurso Previdenciário</span></div>
+            <h3>MEGA ESTUDO INSS — Área</h3>
+            <p>Simulado para revisão de conhecimentos cobrados em concursos previdenciários.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/inss/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-transito" data-area="concursos" data-search="concursos concurso municipal mega estudo morada nova agente de trânsito treinamento digital para cargo de agente de trânsito.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Trânsito</span><span class="chip">Concurso Municipal</span></div>
+            <h3>MEGA ESTUDO — Morada Nova Agente de Trânsito</h3>
+            <p>Treinamento digital para cargo de agente de trânsito.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/morada-nova-agente-transito/index.html" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-copa" data-area="concursos" data-search="concursos copa e atualidades mega estudo simulado copa do mundo gratuito simulado temático com questões de atualidades, geografia, história e copa 2026.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Copa 2026</span><span class="chip">Copa e Atualidades</span></div>
+            <h3>MEGA ESTUDO — Simulado Copa do Mundo</h3>
+            <p>Simulado temático com questões de atualidades, geografia, história e Copa 2026.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="concursos/copa-2026/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="datacenter">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 3 • Trilha Técnica Completa</div>
+          <h2>Data Center &amp; Infraestrutura Crítica</h2>
+          <p>12 simulados completos e 100% gratuitos (1.600 questões) cobrindo operação, NOC, elétrica, refrigeração HVAC, redes e fibra, automação, obras, manutenção, segurança EHS, logística e gestão de data centers.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter operacao e monitoramento missao critica alarmes rondas incidentes continuidade 120 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">6 módulos • 120q</span><span class="chip">Data Center</span></div>
+            <h3>Operação e Monitoramento</h3>
+            <p>Treinamento completo para rotinas de missão crítica, alarmes, rondas, incidentes, comunicação e continuidade operacional.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/operacao-monitoramento/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter noc e monitoramento de infraestrutura observabilidade redes protocolos incidentes sla kpi troubleshooting 120 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">6 módulos • 120q</span><span class="chip">Data Center</span></div>
+            <h3>NOC e Monitoramento de Infraestrutura</h3>
+            <p>Preparação para monitoramento, observabilidade, redes, gestão de incidentes, indicadores e troubleshooting de infraestrutura.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/noc-monitoramento/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter facilities eletricas energia ups baterias geradores distribuicao redundancia nr10 contingencia 160 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">8 módulos • 160q</span><span class="chip">Data Center</span></div>
+            <h3>Facilities Elétricas</h3>
+            <p>Formação técnica em energia, UPS, baterias, geradores, distribuição, redundância, medições, segurança NR-10 e contingência.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/facilities-eletricas/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter refrigeracao e hvac termodinamica climatizacao precisao crac crah chillers fluxo de ar corredores pue contingencia termica 140 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">7 módulos • 140q</span><span class="chip">Data Center</span></div>
+            <h3>Refrigeração e HVAC</h3>
+            <p>Termodinâmica aplicada, climatização de precisão (CRAC, CRAH e chillers), fluxo de ar, controle ambiental, eficiência PUE e contingência térmica.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/refrigeracao-hvac/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter redes fibra e conectividade cabeamento estruturado fibra optica switching vlans roteamento racks patching 140 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">7 módulos • 140q</span><span class="chip">Data Center</span></div>
+            <h3>Redes, Fibra e Conectividade</h3>
+            <p>Fundamentos de redes, cabeamento estruturado, fibra óptica e testes, switching, VLANs, roteamento, racks, patching e diagnóstico.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/redes-fibra-conectividade/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter automacao bms e dcim instrumentacao sensores clp supervisorios protocolos alarmes diagnostico 140 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">7 módulos • 140q</span><span class="chip">Data Center</span></div>
+            <h3>Automação, BMS e DCIM</h3>
+            <p>Instrumentação, controle CLP, supervisórios BMS, gestão de capacidade DCIM, protocolos, alarmes e diagnóstico integrado.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/automacao-bms-dcim/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter engenharia obras e comissionamento arquitetura projetos eletricos mecanicos testes integrados handover riscos 200 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">10 módulos • 200q</span><span class="chip">Data Center</span></div>
+            <h3>Engenharia, Obras e Comissionamento</h3>
+            <p>Projetos multidisciplinares, planejamento de obras, inspeções, comissionamento por níveis, testes integrados, handover e riscos.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/engenharia-obras-comissionamento/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter manutencao e confiabilidade causa raiz indicadores disponibilidade mop sop eop mudancas 120 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">6 módulos • 120q</span><span class="chip">Data Center</span></div>
+            <h3>Manutenção e Confiabilidade</h3>
+            <p>Estratégias de manutenção, planejamento de OS, análise de causa raiz, indicadores de confiabilidade, MOP/SOP/EOP e gestão de mudanças.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/manutencao-confiabilidade/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter seguranca ehs e qualidade riscos controles criticos permissao trabalho seguro emergencias evacuacao auditorias conformidade 100 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">5 módulos • 100q</span><span class="chip">Data Center</span></div>
+            <h3>Segurança, EHS e Qualidade</h3>
+            <p>Riscos e controles críticos, permissão de trabalho seguro, emergências e evacuação, auditorias, qualidade e conformidade operacional.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/seguranca-ehs-qualidade/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter lideranca e gestao de operacoes equipes turnos sla kpi clientes capacidade decisoes incidentes 160 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">8 módulos • 160q</span><span class="chip">Data Center</span></div>
+            <h3>Liderança e Gestão de Operações</h3>
+            <p>Gestão de operações críticas, liderança de equipes, turnos, indicadores SLA/KPI, clientes, capacidade, riscos e decisões em incidentes.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/lideranca-gestao-operacoes/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter logistica e almoxarifado tecnico estoque rastreabilidade sobressalentes criticos recebimento movimentacao 100 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">5 módulos • 100q</span><span class="chip">Data Center</span></div>
+            <h3>Logística e Almoxarifado Técnico</h3>
+            <p>Rotinas de estoque, rastreabilidade, sobressalentes críticos, recebimento, movimentação, segurança e documentação técnica.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/logistica-almoxarifado/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-datacenter" data-area="datacenter" data-search="data center datacenter planejamento compras e administrativo cronogramas aquisicoes contratos custos controles 100 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">5 módulos • 100q</span><span class="chip">Data Center</span></div>
+            <h3>Planejamento, Compras e Administrativo</h3>
+            <p>Rotinas administrativas, cronogramas, aquisições, contratos, custos, controles e documentação técnica para ambientes críticos.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="datacenter/planejamento-compras-administrativo/index.html">Abrir simulado gratuito ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profissoes">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Área 4</div>
+          <h2>Profissões</h2>
+          <p>Simuladores para carreira, certificações e qualificação profissional.</p>
+        </div>
+        <div class="catalog-grid">
+          <article class="project-card color-escola" data-area="profissoes" data-search="profissões orientador social e suas 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Assistência Social & SUAS</span></div>
+            <h3>Orientador Social e SUAS</h3>
+            <p>Proteção social, SCFV, direitos e trabalho socioeducativo com simulado de 60 questões e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/orientador-social-e-suas/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-sefaz" data-area="profissoes" data-search="profissões compras públicas — lei 14.133 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Gestão Pública & Licitações</span></div>
+            <h3>Compras Públicas — Lei 14.133</h3>
+            <p>Planejamento, licitações, contratos, fiscalização e transparência com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/compras-publicas-lei-14133/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-data" data-area="profissoes" data-search="profissões cibersegurança e lgpd 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Segurança Digital & LGPD</span></div>
+            <h3>Cibersegurança e LGPD</h3>
+            <p>Defesa digital, dados pessoais, prevenção de golpes e incidentes com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/ciberseguranca-e-lgpd/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-sefaz" data-area="profissoes" data-search="profissões excel e análise de dados 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Dados & Planilhas</span></div>
+            <h3>Excel e Análise de Dados</h3>
+            <p>Fórmulas, filtros, qualidade de dados, gráficos e indicadores com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/excel-analise-dados/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-enfermagem" data-area="profissoes" data-search="profissões cuidador de idosos — fundamentos 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Saúde & Cuidados</span></div>
+            <h3>Cuidador de Idosos — Fundamentos</h3>
+            <p>Respeito, rotina de cuidados, prevenção e comunicação segura com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/cuidador-de-idosos/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-enfermagem" data-area="profissoes" data-search="profissões técnico de enfermagem — revisão 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Saúde & Enfermagem</span></div>
+            <h3>Técnico de Enfermagem — Revisão</h3>
+            <p>Princípios do SUS, segurança do paciente, ética e biossegurança com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/tecnico-de-enfermagem-revisao/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-datacenter" data-area="profissoes" data-search="profissões manutenção predial 60 questoes gratuito">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Infraestrutura & Manutenção</span></div>
+            <h3>Manutenção Predial</h3>
+            <p>Inspeção, manutenção preventiva, registros e gestão de riscos com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/manutencao-predial/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+          <article class="project-card color-administrativo" data-area="profissoes" data-search="profissões administração auxiliar administrativo 60 questoes gratuito rotinas documentos organizacao tecnologia etica">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Administração</span></div>
+            <h3>Auxiliar Administrativo</h3>
+            <p>Rotinas, documentos, organização, tecnologia e ética profissional com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/auxiliar-administrativo/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-data" data-area="profissoes" data-search="profissões tecnologia inteligencia artificial no trabalho ia 60 questoes gratuito comandos automacao privacidade produtividade">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Tecnologia &amp; IA</span></div>
+            <h3>Inteligência Artificial no Trabalho</h3>
+            <p>Comandos, automação responsável, privacidade e produtividade com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/ia-no-trabalho/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-bancaria" data-area="profissoes" data-search="profissões comercio atendimento vendas e caixa 60 questoes gratuito relacionamento operacoes basicas">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Comércio &amp; Serviços</span></div>
+            <h3>Atendimento, Vendas e Caixa</h3>
+            <p>Relacionamento, atendimento, vendas e operações básicas de caixa com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/atendimento-vendas-caixa/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-transito" data-area="profissoes" data-search="profissões logistica e almoxarifado 60 questoes gratuito recebimento estoque inventario armazenagem expedicao">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">60 questões + Oral</span><span class="chip">Logística</span></div>
+            <h3>Logística e Almoxarifado</h3>
+            <p>Recebimento, estoque, inventário, armazenagem e expedição com simulado e entrevista oral.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/logistica-almoxarifado/index.html">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-elearning" data-area="profissoes" data-search="profissões educação digital mega estudo especialista em e-learning &amp; di simulado profissional para design instrucional, ead e produção educacional.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Carreira</span><span class="chip">Educação Digital</span></div>
+            <h3>MEGA ESTUDO — Especialista em E-learning &amp; DI</h3>
+            <p>Simulado profissional para design instrucional, EAD e produção educacional.</p>
+            <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+          </article>
+
+          <article class="project-card color-offshore" data-area="profissoes" data-search="profissões marítimo e offshore simulador mega estudo marítimo &amp; offshore simulado profissional para área marítima, offshore e segurança operacional.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Offshore</span><span class="chip">Marítimo e Offshore</span></div>
+            <h3>Simulador MEGA ESTUDO — Marítimo &amp; Offshore</h3>
+            <p>Simulado profissional para área marítima, offshore e segurança operacional.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/maritimo-offshore/index.html" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-enfermagem" data-area="profissoes" data-search="profissões saúde simulador mega estudo técnico em enfermagem treino para técnico em enfermagem com foco em prática, ética e legislação.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Saúde</span><span class="chip">Saúde</span></div>
+            <h3>Simulador MEGA ESTUDO — Técnico em Enfermagem</h3>
+            <p>Treino para técnico em enfermagem com foco em prática, ética e legislação.</p>
+            <div class="price-panel"><span>Status</span><strong>Gratuito</strong></div>
+            <div class="project-actions one"><a class="btn btn-primary" href="profissoes/tecnico-enfermagem-900q/index.html" target="_blank" rel="noopener noreferrer">Abrir recurso gratuito ↗</a></div>
+          </article>
+
+          <article class="project-card color-franquia" data-area="profissoes" data-search="profissões certificação simulador profissional de franquia — certificação padrão treinamento para qualificação e avaliação de conhecimentos sobre franquias.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Em preparação</span><span class="chip">Certificação</span></div>
+            <h3>Simulador Profissional de Franquia — Certificação Padrão</h3>
+            <p>Treinamento para qualificação e avaliação de conhecimentos sobre franquias.</p>
+            <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+          </article>
+
+          <article class="project-card color-data" data-area="profissoes" data-search="profissões tecnologia data &amp; ai interview pro — alta performance preparação para entrevistas de dados, ia e tecnologia.">
+            <div class="project-glow"></div>
+            <div class="project-head"><span class="chip chip-strong">Em preparação</span><span class="chip">Tecnologia</span></div>
+            <h3>Data &amp; AI Interview Pro — Alta Performance</h3>
+            <p>Preparação para entrevistas de dados, IA e tecnologia.</p>
+            <div class="price-panel"><span>Status</span><strong>Em preparação</strong></div>
+            <div class="project-actions one"><span class="btn btn-muted">Em revisão para publicação</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Método</div>
+          <h2>Estude gratuitamente, sem cobranças</h2>
+          <p>Os recursos gratuitos do catálogo podem ser acessados sem checkout ou pagamento.</p>
+        </div>
+        <div class="method-grid">
+          <div class="method-card"><div class="method-icon">🔎</div><h3>Buscar</h3><p>O aluno encontra rapidamente disciplina, concurso, data center ou profissão.</p></div>
+          <div class="method-card"><div class="method-icon">📚</div><h3>Acessar</h3><p>Abra os simulados disponíveis sem pagar e sem criar checkout.</p></div>
+          <div class="method-card"><div class="method-icon">🧠</div><h3>Praticar</h3><p>Estude no seu ritmo com os conteúdos gratuitos do catálogo.</p></div>
+          <div class="method-card"><div class="method-icon">🚀</div><h3>Evoluir</h3><p>Novos simulados gratuitos podem ser adicionados ao portal.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-box">
+        <h2>Treine com simulados digitais organizados</h2>
+        <p>Escolha uma área, abra um simulado gratuito e continue estudando sem cobrança.</p>
+        <a class="btn btn-primary" href="#catalogo">Ver catálogo completo</a>
+      </div>
     </section>
   </main>
 
-  <footer><div class="shell footer-inner"><div><p><strong>GABARITO DATA CENTER 2026</strong></p><p>Material independente para preparação e atualização profissional.</p></div><div><p>Equipe técnica e dúvidas</p><p><a href="mailto:cincoregioes@gmail.com">cincoregioes@gmail.com</a></p></div></div></footer>
+  <footer>
+    <div class="container footer-inner">
+      <span>MEGA ESTUDO © <span id="ano"></span> — Simulados Digitais</span>
+      <span>ENEM • Concursos • Data Center • Profissões • Conteúdo gratuito</span>
+    </div>
+  </footer>
 
-  <audio id="backgroundAudio" loop preload="metadata" src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=tension-103701.mp3"></audio>
-  <audio id="correctAudio" preload="metadata" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=success-1-6297.mp3"></audio>
-  <audio id="wrongAudio" preload="metadata" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3?filename=error-126627.mp3"></audio>
+  <div class="mobile-cta">
+    <div><small>MEGA ESTUDO</small><strong>Biblioteca gratuita</strong></div>
+    <a class="btn btn-primary" href="#catalogo">Acessar gratuitamente</a>
+  </div>
 
   <script>
-    "use strict";
-    const TRACK={"slug":"seguranca-ehs-qualidade","title":"Segurança, EHS e Qualidade","description":"Riscos, permissões, emergências, auditoria, qualidade e conformidade para ambientes de infraestrutura crítica.","modules":[{"id":"riscos","name":"Riscos e controles críticos","summary":"Identificação de perigos e seleção de controles eficazes.","concepts":[{"term":"Perigo","fact":"É uma fonte ou situação com potencial de causar lesão, dano ou perda."},{"term":"Risco","fact":"Combina probabilidade e consequência de um evento associado ao perigo."},{"term":"Probabilidade","fact":"Representa a chance de ocorrência dentro do cenário avaliado."},{"term":"Severidade","fact":"Representa a magnitude possível das consequências."},{"term":"Hierarquia de controles","fact":"Prioriza eliminação e controles coletivos antes de depender apenas de comportamento ou EPI."},{"term":"Controle de engenharia","fact":"Reduz exposição por projeto físico, proteção ou automação."},{"term":"Controle administrativo","fact":"Reduz risco por regra, planejamento, procedimento, escala ou treinamento."},{"term":"EPI","fact":"Protege o indivíduo e complementa controles de maior nível."},{"term":"Controle crítico","fact":"É indispensável para prevenir evento grave ou reduzir sua consequência."},{"term":"Análise preliminar","fact":"Decompõe a tarefa, identifica perigos e define controles antes da execução."}]},{"id":"permissao","name":"Permissão e trabalho seguro","summary":"Formalização de isolamentos, competências e encerramento.","concepts":[{"term":"Permissão de trabalho","fact":"Formaliza tarefa, local, prazo, riscos, controles e responsáveis."},{"term":"Escopo","fact":"Define limites da atividade e impede extensão sem nova avaliação."},{"term":"Isolamento","fact":"Separa fontes de energia ou processo para evitar liberação inesperada."},{"term":"Bloqueio e identificação","fact":"Impedem acionamento indevido e mostram responsável e condição do isolamento."},{"term":"Espaço confinado","fact":"Exige reconhecimento específico, controle atmosférico e plano de resgate aplicável."},{"term":"Trabalho em altura","fact":"Requer planejamento, prevenção de queda e pessoas competentes conforme requisitos aplicáveis."},{"term":"Trabalho a quente","fact":"Controla fontes de ignição, materiais combustíveis, vigilância e liberação."},{"term":"Pessoa competente","fact":"Possui conhecimento e autoridade compatíveis com a avaliação e a tarefa."},{"term":"Diálogo de segurança","fact":"Alinha equipe sobre etapas, riscos, controles, comunicação e parada."},{"term":"Encerramento da permissão","fact":"Confirma retirada de pessoas, ferramentas, isolamentos e restauração autorizada."}]},{"id":"emergencias","name":"Emergências e evacuação","summary":"Resposta organizada que prioriza pessoas e comunicação.","concepts":[{"term":"Alarme de emergência","fact":"Sinaliza condição que exige resposta conforme o plano do local."},{"term":"Rota de fuga","fact":"Deve estar identificada, desobstruída e conhecida pelos ocupantes."},{"term":"Ponto de encontro","fact":"Concentra pessoas evacuadas para controle e orientação."},{"term":"Contagem de pessoas","fact":"Ajuda a identificar ausências sem incentivar retorno inseguro."},{"term":"Brigada","fact":"Executa funções previstas no plano dentro de sua formação e autoridade."},{"term":"Primeiros socorros","fact":"Devem ser prestados por pessoa preparada sem criar nova vítima."},{"term":"EPO","fact":"É um recurso de emergência com consequências operacionais e uso restrito ao plano."},{"term":"Comunicação de emergência","fact":"Usa mensagens claras sobre evento, local, ação e restrições."},{"term":"Simulado","fact":"Testa comportamento, tempo, papéis e falhas do plano em ambiente controlado."},{"term":"Liberação de retorno","fact":"Somente ocorre após avaliação e autorização da autoridade prevista."}]},{"id":"qualidade","name":"Qualidade e auditorias","summary":"Critérios, evidências, rastreabilidade e melhoria.","concepts":[{"term":"Plano da qualidade","fact":"Define controles, responsabilidades, registros e critérios do trabalho."},{"term":"ITP","fact":"Organiza inspeções e testes por etapa, responsável e critério de aceitação."},{"term":"Critério de aceitação","fact":"É uma condição objetiva usada para aprovar ou rejeitar o resultado."},{"term":"Não conformidade","fact":"É o não atendimento a um requisito especificado."},{"term":"Ação corretiva","fact":"Trata a causa da não conformidade para evitar recorrência."},{"term":"Auditoria","fact":"Avalia evidências de forma sistemática contra critérios definidos."},{"term":"Evidência objetiva","fact":"É informação verificável que sustenta uma conclusão."},{"term":"Rastreabilidade","fact":"Relaciona material, atividade, registro, pessoa e resultado."},{"term":"Calibração","fact":"Compara instrumento com referência e registra sua condição metrológica."},{"term":"Melhoria contínua","fact":"Usa dados e aprendizado para elevar desempenho de forma repetida."}]},{"id":"conformidade","name":"Incidentes e conformidade","summary":"Investigação, obrigações, ações e eficácia.","concepts":[{"term":"Quase acidente","fact":"É uma ocorrência sem dano que revela potencial de consequência."},{"term":"Incidente","fact":"É um evento que produziu ou poderia produzir lesão, dano, perda ou interrupção."},{"term":"Notificação","fact":"Deve seguir prazos, canais e critérios internos e legais aplicáveis."},{"term":"Preservação de evidência","fact":"Evita perda de informações antes da investigação, sem comprometer a segurança."},{"term":"Investigação","fact":"Busca causas e controles falhos, não apenas culpados."},{"term":"Causa raiz","fact":"É a condição fundamental que, tratada, reduz recorrência."},{"term":"Requisito aplicável","fact":"Pode surgir de lei, norma, contrato, licença ou regra interna."},{"term":"Registro de treinamento","fact":"Demonstra conteúdo, data, participante e validade quando exigida."},{"term":"Plano de ação","fact":"Define medida, responsável, prazo, prioridade e evidência de conclusão."},{"term":"Eficácia","fact":"Confirma que a ação implantada realmente reduziu o risco ou eliminou a causa."}]}]};
-    const LETTERS=["A","B","C","D"];
-    const STORAGE_KEY="gdc-premium-"+TRACK.slug+"-v1";
-    const state={module:null,session:[],index:0,answers:[],remaining:75,timer:null,startedAt:0,sound:true,volume:.35};
-    const el=function(id){return document.getElementById(id)};
-    const views={home:el("homeView"),quiz:el("quizView"),result:el("resultView")};
-    const audio={background:el("backgroundAudio"),correct:el("correctAudio"),wrong:el("wrongAudio")};
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const filters = Array.from(document.querySelectorAll('.filter'));
+    let activeFilter = 'todos';
 
-    function safeLoad(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{}}catch(error){return {}}}
-    function safeSave(value){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(value))}catch(error){}}
-    function showView(name){Object.keys(views).forEach(function(key){views[key].hidden=key!==name});window.scrollTo({top:0,behavior:"smooth"})}
-    function shuffle(items){const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=copy[i];copy[i]=copy[j];copy[j]=tmp}return copy}
-    function formatTime(seconds){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-    function setVolumes(){audio.background.volume=state.volume*.42;audio.correct.volume=state.volume;audio.wrong.volume=state.volume}
-    function startBackground(){if(state.sound)audio.background.play().catch(function(){})}
-    function stopBackground(){audio.background.pause()}
-    function playEffect(kind){if(!state.sound)return;audio[kind].currentTime=0;audio[kind].play().catch(function(){})}
-    function toggleSound(){state.sound=!state.sound;const button=el("soundToggle");button.classList.toggle("off",!state.sound);button.setAttribute("aria-pressed",String(state.sound));button.querySelector(".sound-label").textContent=state.sound?"Som ligado":"Som desligado";if(state.sound&&!views.quiz.hidden)startBackground();else stopBackground()}
+    function normalizeText(text) {
+      return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
-    function conceptQuestions(module){
-      const generated=[];
-      module.concepts.forEach(function(concept,index){
-        const otherFacts=module.concepts.filter(function(item){return item.term!==concept.term}).map(function(item){return item.fact});
-        const factOptions=shuffle(otherFacts).slice(0,3).concat([concept.fact]);
-        const shuffledFacts=shuffle(factOptions);
-        generated.push({
-          type:"Conceito técnico",
-          q:"No contexto de "+module.name+", qual alternativa descreve corretamente “"+concept.term+"”?",
-          o:shuffledFacts,
-          a:shuffledFacts.indexOf(concept.fact),
-          e:concept.term+": "+concept.fact
-        });
-        const otherTerms=module.concepts.filter(function(item){return item.term!==concept.term}).map(function(item){return item.term});
-        const termOptions=shuffle(otherTerms).slice(0,3).concat([concept.term]);
-        const shuffledTerms=shuffle(termOptions);
-        generated.push({
-          type:"Aplicação e identificação",
-          q:"Qual conceito está diretamente associado à descrição: “"+concept.fact+"”?",
-          o:shuffledTerms,
-          a:shuffledTerms.indexOf(concept.term),
-          e:"A descrição corresponde a "+concept.term+". "+concept.fact
-        });
+    function applyFilters() {
+      const term = normalizeText(searchInput.value.trim());
+      cards.forEach(card => {
+        const area = card.dataset.area || '';
+        const text = normalizeText((card.dataset.search || '') + ' ' + card.textContent);
+        const matchArea = activeFilter === 'todos' || area === activeFilter;
+        const matchTerm = !term || text.includes(term);
+        card.classList.toggle('hidden', !(matchArea && matchTerm));
       });
-      return generated;
     }
-    function randomizeQuestion(question){const options=shuffle(question.o.map(function(text,index){return{text:text,correct:index===question.a}}));return{type:question.type,q:question.q,o:options.map(function(item){return item.text}),a:options.findIndex(function(item){return item.correct}),e:question.e}}
 
-    function initHeader(){
-      const parts=TRACK.title.split(" ");
-      const cut=Math.max(1,Math.ceil(parts.length/2));
-      el("heroTitle").innerHTML=parts.slice(0,cut).join(" ")+"<span>"+parts.slice(cut).join(" ")+"</span>";
-      el("heroLead").textContent=TRACK.description;
-      const total=TRACK.modules.length*20;
-      el("moduleChip").textContent=TRACK.modules.length+" módulos";
-      el("questionChip").textContent=total+" questões";
-      el("questionTotal").textContent=String(total);
-    }
-    function renderHome(){
-      const saved=safeLoad();const grid=el("moduleGrid");grid.textContent="";
-      TRACK.modules.forEach(function(module,index){
-        const progress=saved[module.id];const best=progress&&progress.best?progress.best:0;
-        const card=document.createElement("article");card.className="module panel";
-        const number=document.createElement("div");number.className="module__number";number.textContent=String(index+1).padStart(2,"0");
-        const title=document.createElement("h3");title.textContent=module.name;
-        const description=document.createElement("p");description.textContent=module.summary;
-        const meta=document.createElement("div");meta.className="module__meta";
-        const left=document.createElement("span");left.textContent="20 questões";
-        const right=document.createElement("span");right.textContent=progress?"Melhor: "+best+"%":"Não iniciado";
-        meta.append(left,right);
-        const track=document.createElement("div");track.className="track";const fill=document.createElement("span");fill.style.width=best+"%";track.appendChild(fill);
-        const button=document.createElement("button");button.className="btn btn--ghost btn--block";button.type="button";button.textContent=progress?"Refazer módulo":"Iniciar módulo";button.addEventListener("click",function(){startModule(module.id)});
-        card.append(number,title,description,meta,track,button);grid.appendChild(card);
+    searchInput.addEventListener('input', applyFilters);
+    filters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+        document.getElementById('catalogo').scrollIntoView({behavior:'smooth', block:'start'});
       });
-      showView("home");
-    }
-    function startModule(id){const module=TRACK.modules.find(function(item){return item.id===id});state.module=module;state.session=shuffle(conceptQuestions(module).map(randomizeQuestion));state.index=0;state.answers=[];state.startedAt=Date.now();el("quizLabel").textContent="Gratuito 2026 • "+TRACK.title;el("quizTitle").textContent=module.name;showView("quiz");startBackground();renderQuestion()}
-    function renderQuestion(){clearInterval(state.timer);state.remaining=75;const current=state.session[state.index];el("counter").textContent="Questão "+(state.index+1)+" de "+state.session.length;el("liveScore").textContent=state.answers.filter(function(answer){return answer.correct}).length+" acertos";el("quizBar").style.width=(state.index/state.session.length*100)+"%";el("questionType").textContent=current.type;el("questionText").textContent=current.q;el("feedback").hidden=true;el("nextQuestion").hidden=true;const list=el("options");list.textContent="";current.o.forEach(function(text,index){const button=document.createElement("button");button.className="option";button.type="button";const letter=document.createElement("span");letter.className="letter";letter.textContent=LETTERS[index];const copy=document.createElement("span");copy.textContent=text;button.append(letter,copy);button.addEventListener("click",function(){answer(index,false)});list.appendChild(button)});updateTimer();state.timer=setInterval(function(){state.remaining--;updateTimer();if(state.remaining<=0){clearInterval(state.timer);answer(-1,true)}},1000)}
-    function updateTimer(){const box=el("timerBox");el("timerText").textContent=formatTime(Math.max(0,state.remaining));box.classList.toggle("warn",state.remaining<=25&&state.remaining>10);box.classList.toggle("danger",state.remaining<=10)}
-    function answer(selected,timedOut){clearInterval(state.timer);const current=state.session[state.index];const buttons=Array.from(el("options").querySelectorAll(".option"));if(buttons.some(function(button){return button.disabled}))return;const correct=selected===current.a;buttons.forEach(function(button,index){button.disabled=true;if(index===current.a)button.classList.add("correct");else if(index===selected)button.classList.add("wrong")});state.answers.push({question:current,selected:selected,correct:correct,timedOut:timedOut});const feedback=el("feedback");feedback.hidden=false;feedback.className="feedback "+(correct?"good":"bad");el("feedbackTitle").textContent=correct?"Resposta correta!":timedOut?"Tempo esgotado.":"Resposta incorreta.";el("feedbackText").textContent=current.e;playEffect(correct?"correct":"wrong");el("liveScore").textContent=state.answers.filter(function(item){return item.correct}).length+" acertos";el("nextQuestion").hidden=false;el("nextQuestion").textContent=state.index===state.session.length-1?"Ver resultado":"Próxima questão"}
-    function next(){if(state.answers.length<=state.index)return;if(state.index<state.session.length-1){state.index++;renderQuestion()}else finish()}
-    function finish(){clearInterval(state.timer);stopBackground();const total=state.session.length;const correct=state.answers.filter(function(item){return item.correct}).length;const percent=Math.round(correct/total*100);const elapsed=Math.max(1,Math.round((Date.now()-state.startedAt)/1000));const saved=safeLoad();const old=saved[state.module.id]||{best:0,attempts:0};saved[state.module.id]={best:Math.max(old.best,percent),last:percent,attempts:old.attempts+1,completedAt:new Date().toISOString()};safeSave(saved);el("resultTitle").textContent=state.module.name;el("resultMessage").textContent=messageFor(percent);el("resultPercent").textContent=percent+"%";el("scoreRing").style.setProperty("--score",percent);el("resultCorrect").textContent=correct+"/"+total;el("resultWrong").textContent=String(total-correct);el("resultTime").textContent=formatTime(elapsed);renderReview();showView("result")}
-    function messageFor(score){if(score===100)return"Excelente! Você dominou os conceitos deste módulo.";if(score>=85)return"Muito bom. Seu desempenho está consistente para este módulo.";if(score>=70)return"Bom resultado. Revise os pontos errados e refaça para consolidar.";if(score>=50)return"Há uma base útil, mas ainda existem lacunas importantes.";return"Revise os comentários com atenção antes de tentar novamente."}
-    function renderReview(){const list=el("reviewList");list.textContent="";const misses=state.answers.filter(function(item){return !item.correct});el("review").hidden=misses.length===0;if(!misses.length)return;misses.forEach(function(item,index){const card=document.createElement("article");card.className="review-item";const title=document.createElement("strong");title.textContent=(index+1)+". "+item.question.q;const chosen=document.createElement("p");chosen.className="chosen";chosen.textContent=item.timedOut?"Sua resposta: tempo esgotado":"Sua resposta: "+item.question.o[item.selected];const right=document.createElement("p");right.className="right";right.textContent="Correta: "+item.question.o[item.question.a];const explanation=document.createElement("p");explanation.textContent=item.question.e;card.append(title,chosen,right,explanation);list.appendChild(card)})}
-    function exitQuiz(){if(state.answers.length&&state.answers.length<state.session.length&&!confirm("Sair agora? Esta tentativa não será salva."))return;clearInterval(state.timer);stopBackground();renderHome()}
+    });
 
-    el("soundToggle").addEventListener("click",toggleSound);
-    el("volume").addEventListener("input",function(event){state.volume=Number(event.target.value);setVolumes()});
-    el("brandHome").addEventListener("click",function(event){event.preventDefault();if(!views.quiz.hidden)exitQuiz();else renderHome()});
-    el("exitQuiz").addEventListener("click",exitQuiz);el("nextQuestion").addEventListener("click",next);el("returnHome").addEventListener("click",renderHome);el("retry").addEventListener("click",function(){startModule(state.module.id)});el("printResult").addEventListener("click",function(){window.print()});
-    setVolumes();initHeader();renderHome();
+    document.getElementById('ano').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

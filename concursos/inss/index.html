@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gabarito Max - Missão INSS</title>
+    <style>
+        :root { --neon-blue: #00f3ff; --neon-pink: #ff00e6; --neon-gold: #ffea00; --bg-dark: #0a0a0c; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        ::-webkit-scrollbar { display: none; }
+        body { background: var(--bg-dark); color: white; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; touch-action: pan-y; }
+        
+        header { width: 100%; text-align: center; padding: 15px; border-bottom: 2px solid var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); background: rgba(0,0,0,0.9); flex-shrink: 0; }
+        header h1 { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); font-size: 1.6rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 2px;}
+        header p { font-size: 0.95rem; margin-top: 5px; color: var(--neon-pink); font-weight: bold;}
+        
+        .screen { display: none; width: 100%; max-width: 700px; padding: 20px 15px; flex-direction: column; align-items: center; }
+        .screen.active { display: flex; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn { width: 100%; padding: 15px; border: 2px solid var(--neon-blue); background: transparent; color: white; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; margin-bottom: 12px; text-transform: uppercase; }
+        .btn:hover:not(:disabled) { background: var(--neon-blue); color: black; box-shadow: 0 0 15px var(--neon-blue); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .btn.correct { background: #39ff14 !important; border-color: #39ff14 !important; color: black !important; box-shadow: 0 0 15px #39ff14 !important; }
+        .btn.wrong { background: #ff003c !important; border-color: #ff003c !important; color: white !important; box-shadow: 0 0 15px #ff003c !important; }
+
+        .btn-premium { border-color: var(--neon-gold); color: var(--neon-gold); text-shadow: 0 0 5px var(--neon-gold); box-shadow: 0 0 10px rgba(255, 234, 0, 0.3); margin-top: 15px; padding: 15px; font-size: 1.1rem;}
+        .btn-premium:hover:not(:disabled) { background: var(--neon-gold); color: black; box-shadow: 0 0 20px var(--neon-gold); text-shadow: none;}
+
+        .btn-locked { border-color: #555; color: #888; border-style: dashed; }
+        .btn-locked:hover:not(:disabled) { background: #222; box-shadow: none; border-color: #777; color: white; }
+
+        .btn-voltar { border-color: #555; color: #ccc; margin-top: 25px; font-size: 0.9rem; padding: 10px; }
+        .btn-voltar:hover { background: #333; box-shadow: none; border-color: #777; color: white; }
+
+        #question-text { font-size: 1.25rem; text-align: center; margin-bottom: 30px; min-height: 80px; font-weight: 500; line-height: 1.5;}
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; }
+        
+        .status-bar { width: 100%; display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.1rem; color: var(--neon-pink); font-weight: bold;}
+        
+        .score-bar { width: 100%; display: flex; justify-content: space-between; background: #111; padding: 10px 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #333; font-size: 0.95rem; font-weight: bold;}
+        .s-acertos { color: #39ff14; }
+        .s-erros { color: #ff003c; }
+        .s-porcento { color: var(--neon-blue); }
+
+        #options-container { display: flex; gap: 15px; width: 100%; }
+        .option-btn { flex: 1; padding: 20px; font-size: 1.3rem;}
+        
+        @media (max-width: 500px) {
+            #options-container { flex-direction: column; }
+        }
+    
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>MEGA ESTUDO <span style="color: var(--neon-pink);">INSS</span></h1>
+        <p>Preparatório Gamificado CEBRASPE</p>
+    </header>
+
+    <div id="screen-start" class="screen active">
+        <h3 style="margin: 15px 0; font-size: 1.2rem; color: white;">Selecione a Disciplina:</h3>
+        <div class="menu-grid">
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Seguridade Social')">Seguridade Social</button>
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Língua Portuguesa')">Língua Portuguesa</button>
+        </div>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="status-bar">
+            <span id="materia-titulo">Disciplina</span>
+            <span id="contador-questao">1/10</span>
+        </div>
+        
+        <div class="score-bar">
+            <span class="s-acertos">Acertos: <span id="qtd-acertos">0</span></span>
+            <span class="s-erros">Erros: <span id="qtd-erros">0</span></span>
+            <span class="s-porcento">% Acertos: <span id="qtd-porcento">0%</span></span>
+        </div>
+        
+        <div id="question-text">Carregando pergunta...</div>
+        <div id="options-container"></div>
+        
+        <button class="btn btn-voltar" onclick="voltarInicio()">🔙 Voltar ao Menu</button>
+    </div>
+
+    <div id="screen-result" class="screen">
+        <h2 style="font-size: 2.2rem; color: var(--neon-blue); text-align: center;">TESTE CONCLUÍDO!</h2>
+        <div id="score-display" style="font-size: 4rem; font-weight: bold; margin: 10px 0;">0/10</div>
+        <p style="color: #ccc; margin-bottom: 10px; text-align: center;">(Pontuação Líquida CEBRASPE)</p>
+        
+        <p id="final-message" style="margin-bottom: 25px; text-align: center; font-size: 1.2rem; font-weight: bold;"></p>
+        <button class="btn btn-voltar" onclick="voltarInicio()">🔙 Voltar ao Menu</button>
+    </div>
+
+    <audio id="audio-bg" loop src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=tension-103701.mp3"></audio>
+    <audio id="audio-correct" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=success-1-6297.mp3"></audio>
+    <audio id="audio-wrong" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3?filename=error-126627.mp3"></audio>
+
+<script>
+    const bancoLocal = {
+      "Seguridade Social": [
+        {"q": "(CEBRASPE) A seguridade social compreende um conjunto integrado de ações de iniciativa dos poderes públicos e da sociedade, destinadas a assegurar os direitos relativos à saúde, à previdência e à assistência social.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) A saúde é direito de todos e dever do Estado, garantido mediante políticas sociais e econômicas que visem à redução do risco de doença.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O princípio da uniformidade e equivalência dos benefícios e serviços às populações urbanas e rurais é aplicável à seguridade social.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O financiamento da seguridade social é de responsabilidade exclusiva da União, dos estados, do DF e dos municípios.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) As contribuições sociais do empregador incidem sobre a folha de salários, o faturamento e o lucro.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O trabalhador rural que atua em regime de economia familiar, sem empregados permanentes, é considerado segurado especial.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O menor de 16 anos não pode filiar-se ao RGPS, salvo na condição de menor aprendiz, a partir dos 14 anos.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) A dona de casa que não exerce atividade remunerada pode se filiar ao RGPS como segurada facultativa.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O BPC da LOAS pode ser acumulado com pensão por morte recebida pelo INSS.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) O princípio da seletividade e distributividade aplica-se apenas aos benefícios da Previdência Social.", "o": ["Certo", "Errado"], "c": 1}
+      ],
+      "Língua Portuguesa": [
+        {"q": "(CEBRASPE) O emprego do sinal indicativo de crase em 'às pressas' justifica-se por ser uma locução adverbial feminina.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) Na oração 'Faz dez anos que não o vejo', o verbo 'fazer' é impessoal, devendo permanecer no singular.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) Em 'Houveram muitos acidentes na rodovia', a concordância verbal está correta segundo a norma-padrão.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) A substituição da conjunção 'embora' por 'conquanto' altera o sentido original e a correção gramatical do texto.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) O termo 'que', em 'A casa que comprei', classifica-se morfologicamente como pronome relativo.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) O uso da vírgula é obrigatório para separar o sujeito do predicado quando o sujeito for composto por mais de dois núcleos.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) A palavra 'juiz' não recebe acento gráfico, mas o seu plural 'juízes' é acentuado devido à regra dos hiatos.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) Em 'Assisti ao filme', o verbo assistir, empregado no sentido de ver ou presenciar, exige a preposição 'a'.", "o": ["Certo", "Errado"], "c": 0},
+        {"q": "(CEBRASPE) A colocação pronominal na frase 'Nunca avisaram-me do ocorrido' está correta segundo a norma-padrão.", "o": ["Certo", "Errado"], "c": 1},
+        {"q": "(CEBRASPE) A palavra 'ideia' perdeu o acento agudo com o Novo Acordo Ortográfico por ser uma paroxítona com ditongo aberto.", "o": ["Certo", "Errado"], "c": 0}
+      ]
+    };
+
+    let questoesAtuais = [];
+    let qIndex = 0;
+    let score = 0; 
+    let qtdAcertos = 0;
+    let qtdErros = 0;
+
+    const audioBg = document.getElementById('audio-bg');
+    const audioCorrect = document.getElementById('audio-correct');
+    const audioWrong = document.getElementById('audio-wrong');
+
+    function iniciarQuiz(materia) {
+        questoesAtuais = [...bancoLocal[materia]].sort(() => Math.random() - 0.5);
+        qIndex = 0; score = 0; qtdAcertos = 0; qtdErros = 0;
+        
+        document.getElementById('qtd-acertos').innerText = "0";
+        document.getElementById('qtd-erros').innerText = "0";
+        document.getElementById('qtd-porcento').innerText = "0%";
+        
+        document.getElementById('screen-start').classList.remove('active');
+        document.getElementById('screen-quiz').classList.add('active');
+        document.getElementById('materia-titulo').innerText = materia;
+        
+        audioBg.volume = 0.1;
+        audioBg.play().catch(e => {});
+        mostrarQuestao();
+    }
+
+    function voltarInicio() {
+        audioBg.pause();
+        document.getElementById('screen-quiz').classList.remove('active');
+        document.getElementById('screen-result').classList.remove('active');
+        document.getElementById('screen-start').classList.add('active');
+    }
+
+    function mostrarQuestao() {
+        if(qIndex >= questoesAtuais.length) return finalizar();
+        
+        const q = questoesAtuais[qIndex];
+        document.getElementById('contador-questao').innerText = `${qIndex + 1}/${questoesAtuais.length}`;
+        document.getElementById('question-text').innerText = q.q;
+        
+        let html = "";
+        q.o.forEach((opt, i) => {
+            html += `<button class="btn option-btn" onclick="responder(${i}, this)">${opt}</button>`;
+        });
+        document.getElementById('options-container').innerHTML = html;
+    }
+
+    function responder(i, btnElement) {
+        const botoes = document.querySelectorAll('.option-btn');
+        botoes.forEach(b => b.disabled = true);
+        const corretoIndex = questoesAtuais[qIndex].c;
+        
+        if(i === corretoIndex) {
+            btnElement.classList.add('correct');
+            audioCorrect.play();
+            score++; qtdAcertos++;
+        } else {
+            btnElement.classList.add('wrong');
+            botoes[corretoIndex].classList.add('correct');
+            audioWrong.play();
+            score--; qtdErros++;
+        }
+
+        document.getElementById('qtd-acertos').innerText = qtdAcertos;
+        document.getElementById('qtd-erros').innerText = qtdErros;
+        let porcentagem = Math.round((qtdAcertos / (qtdAcertos + qtdErros)) * 100);
+        document.getElementById('qtd-porcento').innerText = porcentagem + "%";
+
+        setTimeout(() => { qIndex++; mostrarQuestao(); }, 1800);
+    }
+
+    function finalizar() {
+        audioBg.pause();
+        if(score < 0) score = 0;
+
+        
+
+        document.getElementById('screen-quiz').classList.remove('active');
+        document.getElementById('screen-result').classList.add('active');
+        document.getElementById('score-display').innerText = `${score} / 10`;
+
+        let liquidPercent = (score / 10) * 100;
+        let msg = liquidPercent >= 70 ? "🎉 Parabéns! Excelente desempenho." : liquidPercent >= 40 ? "⚠️ Médio! Cuidado com os chutes." : "❌ Precisa melhorar!";
+        document.getElementById('final-message').innerText = msg;
+    }
+</script>
+</body>
+</html>

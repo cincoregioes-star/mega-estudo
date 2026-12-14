@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gabarito Max - Morada Nova</title>
+    <style>
+        :root { --neon-blue: #00f3ff; --neon-pink: #ff00e6; --neon-gold: #ffea00; --bg-dark: #0a0a0c; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        ::-webkit-scrollbar { display: none; }
+        body { background: var(--bg-dark); color: white; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; touch-action: pan-y; }
+        
+        header { width: 100%; text-align: center; padding: 15px; border-bottom: 2px solid var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); background: rgba(0,0,0,0.9); flex-shrink: 0; }
+        
+        /* AJUSTE DOS TAMANHOS DE FONTE AQUI */
+        header h1 { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); font-size: 2rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 2px;}
+        header p { font-size: 1.5rem; margin-top: 8px; color: var(--neon-pink); font-weight: bold;}
+        header span.subtitle { display: block; font-size: 1.3rem; color: #fff; margin-top: 6px; font-weight: 500; text-shadow: 0 0 5px rgba(255,255,255,0.4); }
+        
+        .screen { display: none; width: 100%; max-width: 700px; padding: 20px 15px; flex-direction: column; align-items: center; }
+        .screen.active { display: flex; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn { width: 100%; padding: 15px; border: 2px solid var(--neon-blue); background: transparent; color: white; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.2s; margin-bottom: 12px; text-transform: uppercase; }
+        .btn:hover:not(:disabled) { background: var(--neon-blue); color: black; box-shadow: 0 0 15px var(--neon-blue); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .btn.correct { background: #39ff14 !important; border-color: #39ff14 !important; color: black !important; box-shadow: 0 0 15px #39ff14 !important; }
+        .btn.wrong { background: #ff003c !important; border-color: #ff003c !important; color: white !important; box-shadow: 0 0 15px #ff003c !important; }
+
+        .btn-premium { border-color: var(--neon-gold); color: var(--neon-gold); text-shadow: 0 0 5px var(--neon-gold); box-shadow: 0 0 10px rgba(255, 234, 0, 0.3); margin-top: 15px; padding: 15px; font-size: 1.1rem;}
+        .btn-premium:hover:not(:disabled) { background: var(--neon-gold); color: black; box-shadow: 0 0 20px var(--neon-gold); text-shadow: none;}
+
+        .btn-locked { border-color: #555; color: #888; border-style: dashed; }
+        .btn-locked:hover:not(:disabled) { background: #222; box-shadow: none; border-color: #777; color: white; }
+
+        .btn-voltar { border-color: #555; color: #ccc; margin-top: 25px; font-size: 0.9rem; padding: 10px; }
+        .btn-voltar:hover { background: #333; box-shadow: none; border-color: #777; color: white; }
+
+        .section-title { width: 100%; text-align: left; color: var(--neon-gold); font-size: 1rem; margin-top: 15px; margin-bottom: 8px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+
+        #question-text { font-size: 1.15rem; text-align: center; margin-bottom: 30px; min-height: 80px; font-weight: 500; line-height: 1.5;}
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 8px; width: 100%; }
+        
+        .status-bar { width: 100%; display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.1rem; color: var(--neon-pink); font-weight: bold;}
+        
+        .score-bar { width: 100%; display: flex; justify-content: space-between; background: #111; padding: 10px 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #333; font-size: 0.95rem; font-weight: bold;}
+        .s-acertos { color: #39ff14; text-shadow: 0 0 5px #39ff14; }
+        .s-erros { color: #ff003c; text-shadow: 0 0 5px #ff003c; }
+        .s-porcento { color: var(--neon-blue); text-shadow: 0 0 5px var(--neon-blue); }
+
+        #options-container { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+        .option-btn { padding: 15px; font-size: 1.1rem; text-transform: none; text-align: left; }
+        
+        @media (max-width: 500px) {
+            header h1 { font-size: 1.6rem; }
+            header p { font-size: 1.2rem; }
+            header span.subtitle { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+            </defs>
+            <polygon points="50,5 95,25 95,75 50,95 5,75 5,25" fill="none" stroke="#00f3ff" stroke-width="3" filter="url(#glow)"/>
+            <polygon points="50,18 80,33 80,67 50,82 20,67 20,33" fill="none" stroke="#ffea00" stroke-width="2" filter="url(#glow)"/>
+            <path d="M 35 50 L 45 60 L 70 35" fill="none" stroke="#39ff14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+        </svg>
+        <h1>GABARITO MAX <span style="color: var(--neon-gold); text-shadow: 0 0 15px var(--neon-gold);">CONCURSO</span></h1>
+        <p>Guarda Municipal e Agente de Trânsito</p>
+        <span class="subtitle">Prefeitura de Morada Nova - Banca Consulpam</span>
+    </header>
+
+    <div id="screen-start" class="screen active">
+        
+        <div class="section-title">Módulo Básico (Comum aos cargos)</div>
+        <div class="menu-grid">
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Morada Nova')">Conhec. Morada Nova (Livre)</button>
+            <button class="btn" style="border-color: #39ff14; color: #39ff14;" onclick="iniciarQuiz('Língua Portuguesa')">Língua Portuguesa (Livre)</button>
+            <button class="btn btn-locked" onclick="alertaBloqueio()">Matemática e Raciocínio Lógico 🔒</button>
+            <button class="btn btn-locked" onclick="alertaBloqueio()">Noções de Informática 🔒</button>
+        </div>
+
+        <div class="section-title">Módulos Específicos</div>
+        <div class="menu-grid">
+            <button class="btn btn-locked" onclick="alertaBloqueio()">Específicas - Guarda Municipal 🔒</button>
+            <button class="btn btn-locked" onclick="alertaBloqueio()">Específicas - Agente de Trânsito 🔒</button>
+        </div>
+
+        <button class="btn btn-premium" onclick="window.open('COLE_SEU_LINK_KIWIFY_AQUI', '_blank')">⭐ SEJA MEMBRO PREMIUM ⭐<br><span style="font-size: 0.8rem; font-weight: normal;">Desbloqueie o edital completo com 300 perguntas</span></button>
+    </div>
+
+    <div id="screen-quiz" class="screen">
+        <div class="status-bar">
+            <span id="materia-titulo">Disciplina</span>
+            <span id="contador-questao">1/5</span>
+        </div>
+        
+        <div class="score-bar">
+            <span class="s-acertos">Acertos: <span id="qtd-acertos">0</span></span>
+            <span class="s-erros">Erros: <span id="qtd-erros">0</span></span>
+            <span class="s-porcento">% Acertos: <span id="qtd-porcento">0%</span></span>
+        </div>
+        
+        <div id="question-text">Carregando pergunta...</div>
+        <div id="options-container"></div>
+        
+        <button class="btn btn-voltar" onclick="voltarInicio()">🔙 Voltar ao Menu</button>
+    </div>
+
+    <div id="screen-result" class="screen">
+        <h2 style="font-size: 2.2rem; color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue); text-align: center;">TESTE CONCLUÍDO!</h2>
+        <div id="score-display" style="font-size: 4rem; font-weight: bold; margin: 10px 0; color: white;">0/5</div>
+        <p style="color: #ccc; margin-bottom: 10px; text-align: center; font-size: 0.85rem;">(Pontuação Banca Consulpam)</p>
+        
+        <p id="final-message" style="margin-bottom: 25px; text-align: center; font-size: 1.2rem; font-weight: bold;"></p>
+        
+        <button class="btn btn-premium" onclick="window.open('COLE_SEU_LINK_KIWIFY_AQUI', '_blank')">⭐ ASSINE E LIBERE AS 300 PERGUNTAS ⭐</button>
+        <button class="btn btn-voltar" onclick="voltarInicio()">🔙 Voltar ao Menu</button>
+    </div>
+
+    <audio id="audio-bg" loop src="https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3?filename=tension-103701.mp3"></audio>
+    <audio id="audio-correct" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3?filename=success-1-6297.mp3"></audio>
+    <audio id="audio-wrong" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3?filename=error-126627.mp3"></audio>
+
+<script>
+    const bancoLocal = {
+      "Morada Nova": [
+        {"q": "(Consulpam) Em qual mesorregião do estado do Ceará o município de Morada Nova está localizado?", "o": ["A) Jaguaribe", "B) Sertões Cearenses", "C) Centro-Sul", "D) Metropolitana de Fortaleza"], "c": 0},
+        {"q": "(Consulpam) Qual é a principal bacia hidrográfica que banha o município de Morada Nova?", "o": ["A) Bacia do Acaraú", "B) Bacia do Curu", "C) Bacia do Banabuiú", "D) Bacia do Salgado"], "c": 2},
+        {"q": "(Consulpam) Morada Nova é conhecida tradicionalmente no Ceará como a terra do:", "o": ["A) Vaqueiro", "B) Sol", "C) Algodão", "D) Caju"], "c": 0},
+        {"q": "(Consulpam) O município de Morada Nova foi elevado à categoria de cidade no ano de:", "o": ["A) 1876", "B) 1890", "C) 1922", "D) 1851"], "c": 0},
+        {"q": "(Consulpam) Qual é o principal setor da economia de Morada Nova, historicamente ligado à sua cultura?", "o": ["A) Indústria Têxtil", "B) Mineração", "C) Agropecuária (bovinos e ovinos)", "D) Turismo de Praia"], "c": 2}
+      ],
+      "Língua Portuguesa": [
+        {"q": "(Consulpam) Assinale a alternativa em que a palavra destacada está acentuada corretamente:", "o": ["A) O juíz apitou o final.", "B) Ele construíu uma casa.", "C) O herói salvou o dia.", "D) A raíz da árvore é funda."], "c": 2},
+        {"q": "(Consulpam) Em 'Aquele aluno estuda muito', o termo 'muito' exerce função de:", "o": ["A) Adjetivo", "B) Advérbio de intensidade", "C) Substantivo", "D) Pronome"], "c": 1},
+        {"q": "(Consulpam) Assinale a frase com o uso correto do acento indicativo de crase:", "o": ["A) Fui à pé para casa.", "B) Entreguei o prêmio à vencedora.", "C) Começou à chover de repente.", "D) Comprei o material à prazo."], "c": 1},
+        {"q": "(Consulpam) No trecho 'Os guardas municipais chegaram rápido', o sujeito da oração é classificado como:", "o": ["A) Simples", "B) Composto", "C) Oculto", "D) Indeterminado"], "c": 0},
+        {"q": "(Consulpam) Indique a alternativa onde há ERRO de concordância verbal:", "o": ["A) Fazem dois anos que eu estudo.", "B) Houve muitos problemas aqui.", "C) Existem várias vagas no edital.", "D) Fui eu que fiz o trabalho."], "c": 0}
+      ]
+    };
+
+    let questoesAtuais = [];
+    let qIndex = 0;
+    
+    // Variáveis de Desempenho
+    let score = 0;
+    let qtdAcertos = 0;
+    let qtdErros = 0;
+
+    const audioBg = document.getElementById('audio-bg');
+    const audioCorrect = document.getElementById('audio-correct');
+    const audioWrong = document.getElementById('audio-wrong');
+
+    function alertaBloqueio() {
+        alert("🔒 Disciplina exclusiva para Membros Premium!\n\nClique no botão dourado abaixo para assinar e desbloquear o edital completo da Prefeitura de Morada Nova com mais de 300 perguntas focadas na banca Consulpam.");
+    }
+
+    function embaralharArray(array) {
+        let copia = [...array];
+        for (let i = copia.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    }
+
+    function iniciarQuiz(materia) {
+        questoesAtuais = embaralharArray(bancoLocal[materia]);
+        qIndex = 0;
+        score = 0;
+        qtdAcertos = 0;
+        qtdErros = 0;
+        
+        document.getElementById('qtd-acertos').innerText = "0";
+        document.getElementById('qtd-erros').innerText = "0";
+        document.getElementById('qtd-porcento').innerText = "0%";
+        
+        document.getElementById('screen-start').classList.remove('active');
+        document.getElementById('screen-quiz').classList.add('active');
+        document.getElementById('materia-titulo').innerText = materia;
+        
+        audioBg.volume = 0.1;
+        audioBg.play().catch(e => console.log("Áudio aguardando liberação."));
+        
+        mostrarQuestao();
+    }
+
+    function voltarInicio() {
+        audioBg.pause();
+        audioBg.currentTime = 0;
+        document.getElementById('screen-quiz').classList.remove('active');
+        document.getElementById('screen-result').classList.remove('active');
+        document.getElementById('screen-start').classList.add('active');
+    }
+
+    function mostrarQuestao() {
+        if(qIndex >= questoesAtuais.length) return finalizar();
+        
+        const q = questoesAtuais[qIndex];
+        document.getElementById('contador-questao').innerText = `${qIndex + 1}/${questoesAtuais.length}`;
+        document.getElementById('question-text').innerText = q.q;
+        
+        let html = "";
+        q.o.forEach((opt, i) => {
+            html += `<button class="btn option-btn" onclick="responder(${i}, this)">${opt}</button>`;
+        });
+        document.getElementById('options-container').innerHTML = html;
+    }
+
+    function responder(i, btnElement) {
+        const botoes = document.querySelectorAll('.option-btn');
+        botoes.forEach(b => b.disabled = true);
+
+        const corretoIndex = questoesAtuais[qIndex].c;
+        
+        if(i === corretoIndex) {
+            btnElement.classList.add('correct');
+            audioCorrect.currentTime = 0;
+            audioCorrect.play();
+            score++; 
+            qtdAcertos++;
+        } else {
+            btnElement.classList.add('wrong');
+            botoes[corretoIndex].classList.add('correct');
+            audioWrong.currentTime = 0;
+            audioWrong.play();
+            qtdErros++;
+        }
+
+        document.getElementById('qtd-acertos').innerText = qtdAcertos;
+        document.getElementById('qtd-erros').innerText = qtdErros;
+        
+        let totalRespondidas = qtdAcertos + qtdErros;
+        let porcentagem = Math.round((qtdAcertos / totalRespondidas) * 100);
+        document.getElementById('qtd-porcento').innerText = porcentagem + "%";
+
+        setTimeout(() => {
+            qIndex++;
+            mostrarQuestao();
+        }, 1800);
+    }
+
+    function finalizar() {
+        audioBg.pause();
+        
+        document.getElementById('screen-quiz').classList.remove('active');
+        document.getElementById('screen-result').classList.add('active');
+        document.getElementById('score-display').innerText = `${score} / 5`;
+
+        let liquidPercent = (score / questoesAtuais.length) * 100;
+        let mensagemFinal = "";
+        let corMensagem = "";
+
+        if (liquidPercent >= 80) {
+            mensagemFinal = "🎉 Excelente! Você está dominando o padrão da Consulpam.";
+            corMensagem = "#39ff14"; 
+        } else if (liquidPercent >= 60) {
+            mensagemFinal = "⚠️ Bom desempenho! Mas para garantir a vaga, é preciso gabaritar.";
+            corMensagem = "var(--neon-gold)"; 
+        } else {
+            mensagemFinal = "❌ Atenção! Você precisa estudar os pontos fracos do edital com urgência.";
+            corMensagem = "#ff003c"; 
+        }
+
+        const msgElement = document.getElementById('final-message');
+        msgElement.innerText = mensagemFinal;
+        msgElement.style.color = corMensagem;
+    }
+</script>
+</body>
+</html>
