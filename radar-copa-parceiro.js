@@ -232,14 +232,6 @@ RadarCopaParceiro.registrarSimulado({
         idSimulado
       });
     },
-    registrarPremium({pacotes = 10, descricao = "Compra premium confirmada. Bônus liberado no Radar Copa."} = {}) {
-      adicionarRecompensa({
-        tipo: "premium_10_pacotes",
-        descricao,
-        pacotes: Number(pacotes || 10),
-        idSimulado: "premium"
-      });
-    }
   };
 
   document.addEventListener("DOMContentLoaded", premiarAcesso);
